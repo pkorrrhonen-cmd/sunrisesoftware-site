@@ -3,28 +3,29 @@
 Sessiokohtainen muutosloki, uusin ensin. Tila on `BUILD_INFO.json`:ssa, avoimet asiat sen
 `next`-listassa, päätökset `decisions/`-kansiossa. Tämä tiedosto kertoo mitä tehtiin ja miksi.
 
-## Sessio 14, kierros BB (6.12.2026): §02:n näyttämön sirut kortin alle ja Luviamon ensimmäinen virke
+## Sessio 14, kierros BC (6.12.2026): §02:n näyttämön sirut kortin alle ja Luviamon ensimmäinen virke
 
 Näyttämön rakentamisesta jäi Petrille kolme asiaa (`BUILD_INFO.next`): vasen siru oli videon kuvan päällä, ja
-faktatarkistus oli nostanut kaksi sanamuotoa. Petri pyysi kierroksen ("Aloita kierros BB") ja päätti kaikki
-kolme laatikoilla suosituksen mukaan. Kierros on kirjattu `docs/design/look-2026-12.md`:hen (Round BB).
+faktatarkistus oli nostanut kaksi sanamuotoa. Petri pyysi kierroksen ("Aloita kierros BC") ja päätti kaikki
+kolme laatikoilla suosituksen mukaan. Kierros on kirjattu `docs/design/look-2026-12.md`:hen (Round BC). Laatikoissa
+kohdat olivat BB.1 to BB.3; karusellin sessio ehti käyttää tunnuksen BB mainissa (PR #49), joten kirjaus on BC.
 
-**BB.1, sirun paikka: C, kaksi alempaa sirua kortin alle.** Vasen siru oli kortin vasemmassa reunassa viidenneksen
+**BC.1, sirun paikka: C, kaksi alempaa sirua kortin alle.** Vasen siru oli kortin vasemmassa reunassa viidenneksen
 korkeudella ja peitti 5200 to 7900 px² kuvasta: Luviamon videon tekstitysrivin alun ja Somnuksen ja Atlaksen
 videoiden piirrettyä tekstiä. Kolme vaihtoehtoa kuvattiin rakennetulta sivulta (1440x900, vertailukuva
-`docs/mockups/flow-5/rounds/round-BB-chips.jpg`) ja mitattiin jokaisella näyttämökoolla. Valitussa vasen siru
+`docs/mockups/flow-5/rounds/round-BC-chips.jpg`) ja mitattiin jokaisella näyttämökoolla. Valitussa vasen siru
 on kortin alareunalla ja kolmas rivin alempana (`left:-14px;bottom:-18px` ja `right:7%;bottom:-60px`), koska
 Somnuksen kaksi sirua ovat yhdessä korttia leveämmät. Vaihtoehto B (ylemmäs vasempaan reunaan) olisi vain
 siirtänyt peiton kuvan keskelle.
 
-**BB.2, Luviamon ensimmäinen virke: luku pois, verbit jäävät.** Ennen: `Five rooms: ideate, plan, produce,
+**BC.2, Luviamon ensimmäinen virke: luku pois, verbit jäävät.** Ennen: `Five rooms: ideate, plan, produce,
 publish, track. A single platform that learns ...`. Nyt: `Ideate, plan, produce, publish, track: one platform
 that learns the brand voice and carries it through the whole lifecycle, publishing to Facebook, Instagram and
 newsletters. Built for Nordic small businesses.` (ehdotukseni, valittu). Luettu luviamo.appin englanninkieliseltä
 sivulta 6.12.2026: pääotsikko luettelee yhä viisi verbiä, ja ominaisuusosio sanoo `Six modules, one login.`
 (Ideate, Plan, Produce, Publish, Messaging, Track). "Rooms" oli tämän sivun oma sana. `copy-v3.md` kohta 2.23.
 
-**BB.3, Somnuksen viimeinen virke: ennallaan.** `In September 2026 its audio research became part of how
+**BC.3, Somnuksen viimeinen virke: ennallaan.** `In September 2026 its audio research became part of how
 MasterForge prepares a track.` on sama virke kuin kortilla pyörivän videon kohtauksessa 7 (AO.2) ja profiilin
 README:ssä (GH.19), ja sen perusta (spectralforge-api `tools/v19/README.md`: ääni-instrumentit kopioitiin
 Somnuksesta 29.8.2026) on ennallaan.
@@ -35,8 +36,85 @@ sirun ja tuoteviivan väli 31 to 46 px, yksikään siru ei osu viivaan, tekstiin
 reunaan, ei konsolivirheitä. Sama sovelluksen selainpaneelissa 1024x768: väli 66 px, ei osumia. Sarake (375x812, 1366x650 ja vähennetty liike): 12 sirua näkyvissä rivissä videon
 alla kuten ennen, ei vaakavieritystä. Ei vielä katsottu Cloudflaren esikatselusta eikä livestä.
 
-**Muut tiedostot:** SEED v5.1.0 kohta 3.7 (sirujen paikat), BUILD_INFO 5.20.4 (`next`: kaksi kohtaa suljettu).
+**Muut tiedostot:** SEED v5.2.0 kohta 3.7 (sirujen paikat), BUILD_INFO 5.21.1 (`next`: kaksi kohtaa suljettu).
 Mockupit `flow-1` to `flow-5` jäävät kierrostensa tallenteiksi vanhalla virkkeellä.
+
+**Main yhdistetty haaraan ennen mergeä:** PR #50 oli auki, kun main sai karusellin (PR #49, `0d2db2e`), ja Petrin
+sana mergelle ("Mergeä #50") osui ristiriitaan. Main yhdistettiin haaraan: `index.html` yhdistyi itsestään ja eroaa
+mainista vain tämän kierroksen kolmella rivillä; ristiriidat olivat kolmessa dokumentissa (tämä tiedosto,
+`look-2026-12.md`, BUILD_INFO), joissa molemmat puolet säilytettiin. Sirujen kuvaus siirtyi SEED v5.2.0:aan, ja
+arkistoitu v5.1.0 on kuten mainissa. Yhdistetyllä sivulla portti on vihreä ja näyttämön ja sarakkeen mittaukset
+antavat samat luvut kuin ennen yhdistämistä.
+
+## Sessio 14, V7:n toinen osa (6.12.2026): §03:n karuselli
+
+**Toimeksianto:** V7:n toinen osa rakennettiin omassa sessiossaan haaraan `claude/v7-carousel` (mainista
+`ff4f214`). Petri katsoi sivun ja antoi sanan commitille ja PR:lle. Ennen commitia haara sovitettiin mainin
+`f7b66f2` päälle: main oli saanut session aikana heron muutoksen ja sen deploy-kirjauksen (PR #47 ja #48, kierros
+BA.1).
+
+**Rakennettu `index.html`:ään (adr.sws.026, SEED 3.7):** §03 on kahdeksan lasikortin karuselli. Rivi vierittyy
+selaimen omalla vierityksellä ja snapilla, keskimmäinen kortti on lukijaa päin ja muut kääntyvät pois. Rivin alla
+on kaksi nappia ja kahdeksan nimen lista, ja niiden alla yksi lasipaneeli keskimmäisen kortin kappaleelle,
+faktoille ja linkeille. Osio sai lukunumeron 03 ja kaksi valokappaletta. Jokainen §03:n teksti on ennallaan:
+skripti siirsi nimet, tilat, yksiriviset, kappaleet, faktat ja linkit laatikoista kortteihin ja varmisti, ettei
+yhtään jäänyt pois. Ainoa pois jäänyt teksti on Salpan esikatselun kuvateksti (`salpa defence · access denied`),
+koska Salpan kuva ei aukea. Laatikoiden ja esikatselun tyylit ja skripti on poistettu, samoin kaikki
+canvas-piirrokset ja niitä piirtänyt jatkuva ruutuluuppi (Salpan kortti näyttää merkin ja leiman). Sivun
+vieritysluuppiin ei tullut toista luuppia: karuselli päivittyy oman rivinsä vierityksestä ja asettelun
+yhteydessä. §04 on ennallaan.
+
+**Tarkistimet:** `scripts/facts.mjs` lukee §03:n tuotteet korteista (nimi h3:sta, vuosi ja tila mono-riviltä;
+`docs/facts.json`:ssa paikka `card`). Sen itsetesti sai korttitapaukset ja tapauksen, joka todistaa, ettei vanhoja
+laatikoita enää lueta tuotteiksi. `check-site` seuraa `data-full`-viittausta (lightboxin täysikokoinen kuva), ja
+viittausten itsetestissä on sille oma rivi.
+
+**Tuotefaktat luettu uudelleen (apuagentti, vain luku; päälöydökset luettu sessiossa uudelleen samoista
+tiedostoista):** kymmenen repoa `origin/main` haun jälkeen ja livesivut. Hashit ja luetut tiedostot ovat
+`docs/facts.json`:ssa. Ultra Gravel, SF3D AI Lab ja ReviewGlass pitävät kokonaan. Viiden kortin sanamuotoja jäi
+epäilykseen (Salpa Defence, TilastoSilta, Virustutka, SpectralForge, HomeTeam; lista `BUILD_INFO.next`:ssä ja
+`docs/design/look-2026-12.md`:ssä). Yhtään ei muutettu. Se, mitä kunkin tuotteen repo sanoo tilalla, on session
+muistiossa Petrille eikä tässä julkisessa repossa.
+
+**Kierros BB (Petri, kaikki suosituksen mukaan):** BB.1 Ultra Gravelin kuvasta rajattiin otsikkorivi pois, koska
+lightbox teki sen build-merkkijonon luettavaksi. BB.2 SpectralForgen kuvasta rajattiin yläpalkki pois, koska siinä
+näkyi kirjautuneen tilin osoite. Uudet tiedostot saivat uudet nimet (`docs/mockups/carousel-pictures.py`), vanhat
+ja käyttämättömäksi jäänyt esikatselurajaus on poistettu, ja kolmen mockupin kuvapolut osoittavat uusiin. BB.3
+hero leikkaa muotokuvan hehkun (`overflow-x: clip`): puhelimella sivu oli 380 px leveä 375 px:n ruudulla, mainilla
+V6:sta asti. BB.4 epäilyksessä olevat sanamuodot päätetään omassa PR:ssään heti tämän jälkeen.
+
+**Tarkistettu:** `check-site --links --readme` vihreä (12 tuotetta, profiili-README täsmää). Erillinen Edge
+1440x900: napit, nuolinäppäimet, nimilista, raahaus, sivukortin klikkaus, lightbox kuvatekstillä ja Escape,
+ReviewGlassin täysikokoinen kuva, Salpan merkki ja leima. 375x812 kosketuksella: pyyhkäisy kortti kerrallaan,
+pystypyyhkäisy vierittää sivua, napautus avaa kuvan. Kaappaukset 1440x900, 1280x720, 375x812, vähennetyllä
+liikkeellä ja ilman JavaScriptiä: mikään ei piilossa, ei vaakavieritystä, puhelimella `innerWidth` 375, ei
+konsolivirheitä.
+
+**Mitattu (Lighthouse 13.7.0 mobiili, rakennettu sivu ja main samasta kansiosta samalla pakkaavalla palvelimella,
+kuusi ajoa kumpaakin vuorotellen, sovitettu sivu mainia `f7b66f2` vasten):** saavutettavuus, parhaat käytännöt ja
+SEO 100 ja CLS 0 jokaisessa ajossa kummallakin; suorituskyky 99 tai 100 (main 98 to 100); FCP ja LCP 0,89 to
+1,01 s ja suurin piirros ingressi jokaisessa ajossa (main 0,89 to 1,02 s, ja yhdessä ajossa 2,1 s heron otsikko
+suurimpana piirroksena, tunnettu ilmiö); sivun paino 209 kt (main 210 kt). Kolme aiempaa erää samana päivänä
+vanhaa mainia vasten antoi saman kuvan: sivu ennen kierrosta BB seitsemällä ajolla (heron leikkaus yksinään
+samoin), sen jälkeen kuudella (yhdessä suorituskyky 99) ja lightboxin kuvatekstin kanssa kuudella. Kaksi
+ensimmäistä erää hylättiin: rakennettu sivu tarjoiltiin työpuusta eri levyltä kuin main, ja sen palvelin vastasi
+välillä hitaasti (LESSONS). Vierityksen sujuvuutta
+oikealla puhelimella ei ole mitattu, eikä Firefoxia ja Safaria katsottu.
+
+**Rakentaessa tarkentui (SEED v5.2.0, kohta 0; v5.1.0 arkistoon):** nimilista on yhdellä rivillä 1024 px:stä;
+ilman JavaScriptiä napit, nimet ja paneeli eivät näy ja rivi alkaa sivun vasemmasta reunasta; lightbox avaa
+täysikokoisen kuvan, ja sen kuvateksti on koko ruudun levyinen ja keskitetty (pitkä kuvateksti rivittyi puhelimella
+puoleen leveyteen); kuvat haetaan ennakkoon vasta kun lukija kääntää riviä; rivi ei snappaa matkalla korttiin.
+
+**Löydetty ja kirjattu (LESSONS 6.12.2026, neljä merkintää):** mittauksen vertailtavat sivut tarjoiltiin eri
+levyiltä; puhelimen 380 px hyväksyttiin vertailulukuna kysymättä syytä; lightbox teki vanhojen kuvien pikkutekstin
+luettavaksi; main haettiin vain session alussa, joten kierros kysyttiin Petriltä kirjaimella BA, jonka main oli
+jo saanut (kirjauksissa kierros on BB), ja ensimmäinen mittaus tehtiin vanhaa mainia vasten. Mittaus ja
+tarkistukset tehtiin uudelleen sovitetulle sivulle uutta mainia vasten; yllä olevat luvut ovat siitä.
+
+**Avoinna:** Petrin sana commitille, PR:lle ja mergelle; sen jälkeen esikatselu, livetarkistus, deploy-kirjaus ja
+Atlaksen STATUS. Sanamuoto-PR heti perään (BB.4). Petrin päätettävänä erikseen: `source-assets/spectralforge.png`
+ja vanhojen kuvaosoitteiden reunavälimuisti. Sitten §04:n aikajana. BUILD_INFO 5.21.0.
 
 ## Sessio 14, deploy (6.12.2026): heron muutos livenä (PR #47)
 

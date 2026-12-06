@@ -240,7 +240,7 @@ nav.on-sea .links a.cta{border-color:rgba(255,253,249,.35)}
 .portrait[data-reveal-img].in{opacity:1;transform:none}
 
 /* ---------- Hero (tighter than Flow 1) ---------- */
-.hero{position:relative;z-index:1;min-height:88vh;display:flex;align-items:center;padding:120px 0 40px}
+.hero{position:relative;z-index:1;min-height:88vh;display:flex;align-items:center;padding:120px 0 40px;overflow-x:clip}   /* the portrait's glow is wider than a phone: without the clip the page is laid out 380 px wide on a 375 px screen (round BB.3) */
 .hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center;width:100%}
 .kicker{font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--sun-ink);margin-bottom:24px;display:flex;gap:12px;align-items:center}
 .kicker::before{content:'';width:22px;height:1px;background:var(--sun-deep)}
@@ -408,39 +408,73 @@ h3{font-family:var(--display);font-weight:400;font-size:clamp(28px,3.2vw,42px);l
 
 @keyframes pulse{50%{opacity:.35}}
 
-/* ---------- §03 drawers (Petri 18.9.: bigger preview, parked beside the plus, the plus grows as the pointer nears) ---------- */
-.drawers{margin-top:40px;border-top:1px solid var(--rule);position:relative}
-.drawer{border-bottom:1px solid var(--rule)}
-.drawer-h{all:unset;display:block}
-.drawer-head{all:unset;display:grid;grid-template-columns:76px 1.15fr 2fr 56px;gap:24px;align-items:center;width:100%;padding:18px 0;cursor:pointer;transition:transform .55s var(--ease)}
-.drawer:hover .drawer-head,.drawer.open .drawer-head{transform:translateX(12px)}
-.drawer-head .y{font:12px var(--mono);color:var(--text-meta)}
-.drawer-head .n{font-weight:500;color:var(--text);font-size:16px}
-.drawer-head .n small{font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--text-meta);margin-left:10px;font-weight:400}
-.drawer-head .d{color:var(--text-2);font-size:14px;font-weight:300}
-.plus{position:relative;width:48px;height:48px;justify-self:end;border-radius:50%;display:flex;align-items:center;justify-content:center;
-  transform:scale(.62);transition:transform .3s var(--ease),background .35s,box-shadow .35s;background:transparent;will-change:transform}
-.plus::before,.plus::after{content:'';position:absolute;width:16px;height:1.6px;background:var(--text-meta);transition:transform .5s var(--ease),background .3s}
-.plus::after{transform:rotate(90deg)}
-.drawer.near .plus{background:var(--paper);box-shadow:0 14px 30px -14px rgba(32,48,60,.5),0 0 0 1px var(--rule-strong)}
-.drawer.near .plus::before,.drawer.near .plus::after{background:var(--sun-deep)}
-.open .plus::after{transform:rotate(0)}.open .plus::before,.open .plus::after{background:var(--sun-deep)}
-.drawer-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .75s var(--ease)}
-.drawer.open .drawer-body{grid-template-rows:1fr}
-.drawer-inner{overflow:hidden;min-height:0}
-.drawer-inner>*{margin-left:100px}
-.drawer-inner p{max-width:60ch;color:var(--text-2);font-weight:300;padding-top:2px;font-size:15px}
+/* ---------- §03 the carousel (V7, the SEED, section 3.7): eight glass cards in a row that turns, and one panel for the middle card ---------- */
+.car-sec>.wrap{z-index:1}
+.car-sec .l-sun2{left:58%;right:auto;top:30%}
+.car-sec .l-sea{left:6%;bottom:14%}
+.car{position:relative;z-index:1;margin-top:10px}
+/* the row scrolls natively with snap, so touch, trackpad and keyboard work as the browser gives them; the side padding lets the first and the last card reach the middle */
+.car-track{--cw:clamp(270px,31vw,400px);position:relative;display:flex;gap:clamp(16px,2.2vw,30px);overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab;
+  padding:46px max(var(--gutter),calc(50% - var(--cw) / 2)) 70px}
+.car-track::-webkit-scrollbar{display:none}
+.car-track.dragging{cursor:grabbing}
+.car-track.dragging,.car-track.travel{scroll-snap-type:none}   /* no snapping while the mouse drags the row or a button sends it somewhere */
+.car-track:focus-visible{outline:2px solid var(--sun);outline-offset:-6px;border-radius:12px}
+/* --o is the card's place from the middle (set by the script), --a its distance: it turns away, sinks, shrinks and fades by it */
+.gcard{flex:0 0 var(--cw);scroll-snap-align:center;padding:10px 10px 4px;border-radius:22px;-webkit-user-select:none;user-select:none;cursor:pointer;
+  transform:perspective(1300px) rotateY(calc(var(--o,0) * -15deg)) translateY(calc(var(--a,0) * 20px)) scale(calc(1 - var(--a,0) * .085));
+  opacity:calc(1 - var(--a,0) * .24);will-change:transform}
+.gcard.is-active{cursor:default}
+.gcard-media{position:relative;aspect-ratio:16/10;border-radius:13px;overflow:hidden;background:var(--paper-2);box-shadow:0 0 0 1px rgba(32,48,60,.12)}
+.gcard.is-active .gcard-media{cursor:zoom-in}
+.gcard-media img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;pointer-events:none}
+.gcard-media.salpa-brand,.gcard.is-active .gcard-media.salpa-brand{background:#0A1810;cursor:not-allowed}
+.gcard-media.salpa-brand img{width:58%;height:auto;object-fit:contain}
+.gcard-media.salpa-brand .stamp{font-size:clamp(13px,1.5vw,18px);padding:7px 14px;border-width:2px}
+.gcard-body{padding:16px 10px 16px}
+.gcard-meta{display:flex;justify-content:space-between;align-items:center;font:500 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--text-meta)}
+.gcard-meta .st{display:inline-flex;align-items:center;gap:7px}
+.gcard-meta .st i{width:6px;height:6px;border-radius:50%;background:var(--sea)}
+.gcard-meta .st.live i{background:var(--live);box-shadow:0 0 0 3px rgba(78,152,124,.18)}
+.gcard h3{font-size:clamp(22px,2.1vw,27px);margin:10px 0 6px}
+.gcard .one{font-size:14px;font-weight:300;color:var(--text-2);line-height:1.5;min-height:3em}
+/* the card's own paragraph, facts and links: shown in the card without JavaScript, in the panel with it */
+.js .gcard-more{display:none}
+.gcard-more{padding:0 10px 14px;font-size:14px;color:var(--text-2);font-weight:300}
 .facts{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font:12px var(--mono);color:var(--text-2)}
-.drawer-inner .link{display:inline-block;margin-top:12px;margin-bottom:22px;font:500 13px var(--sans);color:var(--sun-ink);text-decoration:none;border-bottom:1px solid rgba(197,122,44,.4)}
-.dlinks{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:12px;margin-bottom:22px}
-.dlinks .link{margin:0}
-.drawer-inner .big{margin-left:100px;margin-right:0;margin-bottom:26px;aspect-ratio:16/9;max-width:820px;border-radius:8px;overflow:hidden;background:var(--paper-2);box-shadow:0 30px 60px -34px rgba(32,48,60,.5),0 0 0 1px var(--rule);position:relative}
-.drawer-inner .big img,.drawer-inner .big canvas{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
-/* the preview: twice the size of Flow 1, parked at the row's right edge next to the plus, not following the pointer */
-#peek{position:absolute;z-index:30;right:80px;width:min(540px,46vw);aspect-ratio:16/10;border-radius:8px;overflow:hidden;pointer-events:none;opacity:0;
-  transform:translateY(-50%) translateX(12px) scale(.97);transition:opacity .35s var(--ease),transform .45s var(--ease);box-shadow:0 44px 80px -34px rgba(32,48,60,.6),0 0 0 1px var(--rule);background:var(--paper-2)}
-#peek.show{opacity:1;transform:translateY(-50%) translateX(0)}
-#peek img,#peek canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.gcard-more .link,.car-detail .link{display:inline-block;margin-top:12px;font:500 13px var(--sans);color:var(--sun-ink);text-decoration:none;border-bottom:1px solid rgba(197,122,44,.4);overflow-wrap:anywhere}
+.dlinks{display:flex;flex-wrap:wrap;gap:0 24px}
+html:not(.js) .car-ui,html:not(.js) .car-detail{display:none}   /* the buttons and the panel are the script's */
+html:not(.js) .car-track{padding-left:var(--gutter);padding-right:var(--gutter);scroll-padding:0 var(--gutter);scroll-snap-type:x proximity}   /* without it the row starts at the page's left edge */
+html:not(.js) .gcard{scroll-snap-align:start}
+/* under the row: previous, the eight names, next */
+.car-ui{display:flex;align-items:center;justify-content:center;gap:10px 18px;flex-wrap:wrap;margin-top:-34px;position:relative;z-index:2}
+.car-btn{all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--text);
+  background:rgba(255,253,249,.8);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  box-shadow:0 14px 28px -16px rgba(36,59,74,.6),inset 0 0 0 1px rgba(255,255,255,.72),inset 0 1px 0 0 #fff,0 0 0 1px rgba(32,48,60,.07);transition:transform .35s var(--ease)}
+.car-btn:hover{transform:translateY(-2px)}
+.car-btn:focus-visible,.car-name:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
+.car-btn[disabled]{opacity:.35;cursor:default;transform:none}
+.car-names{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;max-width:900px}   /* the eight names on one row from 1024 px */
+.car-name{all:unset;cursor:pointer;font:500 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--text-meta);padding:7px 10px;border-radius:999px;transition:color .3s,background .3s}
+.car-name:hover{color:var(--sun-ink)}
+.car-name.on{color:var(--text);background:rgba(255,253,249,.8);box-shadow:inset 0 0 0 1px rgba(255,255,255,.72),inset 0 1px 0 0 #fff,0 0 0 1px rgba(32,48,60,.07)}
+/* the detail panel: the middle card's paragraph on the left, its facts and links on the right */
+.car-detail{margin:30px auto 0;max-width:1000px;padding:28px 32px 30px;display:grid;grid-template-columns:1.35fr 1fr;gap:38px;align-items:start;border-radius:20px;transition:opacity .22s}
+.car-detail.swap{opacity:0}
+.car-detail h4{font:400 22px/1.1 var(--display);letter-spacing:-.02em;margin-bottom:10px;color:var(--text)}
+.car-detail h4 small{font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--text-meta);margin-left:10px}
+.car-detail p{max-width:60ch;color:var(--text-2);font-weight:300;font-size:15px}
+.car-detail .facts{display:block;margin:0}
+.car-detail .facts span{display:block;padding:9px 0;border-bottom:1px solid var(--rule)}
+.car-detail .facts span:first-child{border-top:1px solid var(--rule)}
+.car-detail .link{margin:14px 18px 0 0}
+.car-detail .dlinks{display:block}
+@media(max-width:999px){
+  .car-detail{grid-template-columns:1fr;gap:20px;padding:22px 20px 24px}
+  .car-names{display:none}
+}
 /* ---------- §04 Recent: dated entries, newest first (the SEED, section 3.6) ---------- */
 .recent{list-style:none;margin-top:40px;border-top:1px solid var(--rule);max-width:980px}
 .entry{display:grid;grid-template-columns:140px 1fr;gap:24px;padding:28px 0 30px;border-bottom:1px solid var(--rule)}
@@ -450,8 +484,6 @@ h3{font-family:var(--display);font-weight:400;font-size:clamp(28px,3.2vw,42px);l
 .entry .pill{display:inline-block;margin-top:16px;text-decoration:none;background:var(--paper);color:var(--text);font:500 12px var(--sans);padding:8px 13px;border-radius:999px;box-shadow:0 12px 26px -14px rgba(0,0,0,.45),0 0 0 1px var(--rule);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
 .entry .pill:hover{transform:translateY(-2px);box-shadow:0 16px 30px -14px rgba(0,0,0,.5),0 0 0 1px var(--rule-strong)}
 @media(max-width:900px){.entry{grid-template-columns:1fr;gap:6px}.entry .when{padding-top:0}}
-
-#peek .cap{position:absolute;left:12px;bottom:10px;font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--text-2);background:rgba(255,253,249,.86);padding:4px 8px;border-radius:3px}
 
 /* ---------- Cryo chamber: SF3D behind a button (Petri 18.9.) ---------- */
 .cryo-head{position:relative;z-index:1;padding:clamp(56px,7vw,90px) 0 0}
@@ -540,7 +572,7 @@ h3{font-family:var(--display);font-weight:400;font-size:clamp(28px,3.2vw,42px);l
 .lightbox.open{display:flex;opacity:1}
 .lightbox img{max-width:100%;max-height:86vh;border-radius:4px;box-shadow:0 40px 80px -20px rgba(0,0,0,.7);transform:scale(.96);transition:transform .5s var(--ease)}
 .lightbox.open img{transform:none}
-.lightbox .cap{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font:11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:rgba(223,243,255,.7)}
+.lightbox .cap{position:absolute;left:20px;right:20px;bottom:22px;text-align:center;font:11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:rgba(223,243,255,.7)}
 
 
 /* ---------- Responsive ---------- */
@@ -550,10 +582,6 @@ h3{font-family:var(--display);font-weight:400;font-size:clamp(28px,3.2vw,42px);l
   .portrait{max-width:320px;margin:0 auto}
   .meta{grid-template-columns:1fr 1fr}
   .grid4{grid-template-columns:1fr 1fr;gap:26px}
-  .drawer-head{grid-template-columns:64px 1fr 48px;row-gap:4px}
-  .drawer-head .d{grid-column:2/3}
-  .drawer-inner>*,.drawer-inner .big{margin-left:0}
-  #peek{display:none}
   .cryo-head .row{grid-template-columns:1fr}
   .chamber .top{grid-template-columns:1fr}
   .rec{grid-template-columns:1fr}
@@ -579,7 +607,7 @@ h3{font-family:var(--display);font-weight:400;font-size:clamp(28px,3.2vw,42px);l
 .static .orb{top:-200px}
 .static .sea{padding-top:260px}
 .static .cryo{grid-template-rows:1fr}
-.static .plus{transform:scale(.85)!important}
+.static .gcard,.reduced .gcard{transform:none;opacity:1}
 </style>
 </head>
 <body>
@@ -762,94 +790,136 @@ h3{font-family:var(--display);font-weight:400;font-size:clamp(28px,3.2vw,42px);l
   </div>
 </section>
 
-<!-- ============ §03 drawers ============ -->
-<section class="sec" id="cabinet" style="padding-top:20px">
+<!-- ============ §03 the carousel (V7, the SEED, section 3.7; the texts are copy-v3 3.1 to 3.39 and copy-v4-pages 3.40 to 3.46, unchanged) ============ -->
+<section class="sec car-sec" id="cabinet">
+  <div class="lights" aria-hidden="true"><i class="l-sun2"></i><i class="l-sea"></i></div>
   <div class="wrap">
+    <span class="ghost" aria-hidden="true">03</span>
     <span class="num" data-reveal>§03 · Also in production</span>
     <h2 class="words" data-reveal data-split>More products, tools and instruments.</h2>
+  </div>
 
-    <div class="drawers" id="drawers">
-      <div id="peek" aria-hidden="true"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><canvas></canvas><span class="cap"></span></div>
+  <div class="car" id="car" role="region" aria-roledescription="carousel" aria-label="More products, tools and instruments">
+    <div class="car-track" id="carTrack" tabindex="0">
 
-      <article class="drawer" data-peek="images/shot-virustutka.webp" data-cap="virustutka.app · the situation map">
-        <h3 class="drawer-h"><button class="drawer-head" aria-expanded="false"><span class="y">2026 →</span><span class="n">Virustutka<small>live</small></span><span class="d">Open, login-free respiratory-virus situation monitor for Finland.</span><span class="plus"></span></button></h3>
-        <div class="drawer-body"><div class="drawer-inner">
+      <article class="gcard glass">
+        <div class="gcard-media" data-zoom data-cap="virustutka.app · the situation map"><img src="images/shot-virustutka.webp" alt="Virustutka: a map of Finland with each wellbeing region coloured by its respiratory-virus light, most amber, three red" loading="lazy" draggable="false"></div>
+        <div class="gcard-body">
+          <div class="gcard-meta"><span>2026 →</span><span class="st live"><i></i>live</span></div>
+          <h3>Virustutka</h3>
+          <p class="one">Open, login-free respiratory-virus situation monitor for Finland.</p>
+        </div>
+        <div class="gcard-more">
           <p>Thirteen pathogens across twenty-three wellbeing regions from THL clinical and wastewater signals, a traffic-light state per region, opt-in email alerts. The light was redefined in September 2026 from a four-season backtest. Installable, works offline.</p>
           <div class="facts"><span>13 pathogens · 23 regions</span><span>Email alerts for your region</span><span>Works offline, installable</span></div>
           <a class="link" href="https://virustutka.app">virustutka.app ↗</a>
-          <div class="big"><img src="images/shot-virustutka.webp" alt="Virustutka: a map of Finland with each wellbeing region coloured by its respiratory-virus light, most amber, three red" loading="lazy"></div>
-        </div></div>
+        </div>
       </article>
 
-      <article class="drawer" data-peek="images/shot-ultragravel-preview.webp" data-cap="ultragravel.app · a 67 km loop, planned">
-        <h3 class="drawer-h"><button class="drawer-head" aria-expanded="false"><span class="y">2026 →</span><span class="n">Ultra Gravel<small>live</small></span><span class="d">Finland-wide gravel route planner and navigator on authoritative data.</span><span class="plus"></span></button></h3>
-        <div class="drawer-body"><div class="drawer-inner">
+      <article class="gcard glass">
+        <div class="gcard-media" data-zoom data-cap="ultragravel.app · a 67 km loop, planned"><img src="images/shot-ultragravel-loop.webp" alt="Ultra Gravel: a planned 67 km gravel loop around Tampere drawn on the map, with distance, climb, gravel share and an elevation profile" loading="lazy" draggable="false"></div>
+        <div class="gcard-body">
+          <div class="gcard-meta"><span>2026 →</span><span class="st live"><i></i>live</span></div>
+          <h3>Ultra Gravel</h3>
+          <p class="one">Finland-wide gravel route planner and navigator on authoritative data.</p>
+        </div>
+        <div class="gcard-more">
           <p>Built on MML Maastotietokanta and Digiroad rather than OSM, so gravel and small forest roads are known across the whole country. Turn-by-turn with Finnish voice guidance, GPX and FIT export, loop planning, hill-aware routing.</p>
           <div class="facts"><span>Whole of Finland</span><span>Finnish voice guidance</span><span>GPX and FIT export</span></div>
           <a class="link" href="https://ultragravel.app">ultragravel.app ↗</a>
-          <div class="big"><img src="images/shot-ultragravel.webp" alt="Ultra Gravel: a planned 67 km gravel loop around Tampere drawn on the map, with distance, climb, gravel share and an elevation profile" loading="lazy"></div>
-        </div></div>
+        </div>
       </article>
 
-      <article class="drawer" data-peek="images/shot-tilastosilta.webp" data-cap="tilastosilta.fi">
-        <h3 class="drawer-h"><button class="drawer-head" aria-expanded="false"><span class="y">2026 →</span><span class="n">TilastoSilta<small>live</small></span><span class="d">Free Finnish statistics visualisation from eight-plus public sources.</span><span class="plus"></span></button></h3>
-        <div class="drawer-body"><div class="drawer-inner">
+      <article class="gcard glass">
+        <div class="gcard-media" data-zoom data-cap="tilastosilta.fi"><img src="images/shot-tilastosilta.webp" alt="TilastoSilta: the front page with a statistics search and featured charts" loading="lazy" draggable="false"></div>
+        <div class="gcard-body">
+          <div class="gcard-meta"><span>2026 →</span><span class="st live"><i></i>live</span></div>
+          <h3>TilastoSilta</h3>
+          <p class="one">Free Finnish statistics visualisation from eight-plus public sources.</p>
+        </div>
+        <div class="gcard-more">
           <p>Semantic search over eight-plus public sources, shareable SVG, CSV and PNG export. No login, no ads.</p>
           <div class="facts"><span>Eight-plus sources</span><span>Semantic search</span><span>No login, no ads</span></div>
           <a class="link" href="https://tilastosilta.fi">tilastosilta.fi ↗</a>
-          <div class="big"><img src="images/shot-tilastosilta.webp" alt="TilastoSilta: the front page with a statistics search and featured charts" loading="lazy"></div>
-        </div></div>
+        </div>
       </article>
 
-      <article class="drawer" data-peek="images/shot-sf3d.webp" data-cap="sf3d.fi">
-        <h3 class="drawer-h"><button class="drawer-head" aria-expanded="false"><span class="y">2026 →</span><span class="n">SF3D AI Lab<small>live</small></span><span class="d">Independent research lab site: multi-agent cognition on AMD RDNA4.</span><span class="plus"></span></button></h3>
-        <div class="drawer-body"><div class="drawer-inner">
+      <article class="gcard glass">
+        <div class="gcard-media" data-zoom data-cap="sf3d.fi"><img src="images/shot-sf3d.webp" alt="SF3D AI Lab: the front page with lab notes and the research feed" loading="lazy" draggable="false"></div>
+        <div class="gcard-body">
+          <div class="gcard-meta"><span>2026 →</span><span class="st live"><i></i>live</span></div>
+          <h3>SF3D AI Lab</h3>
+          <p class="one">Independent research lab site: multi-agent cognition on AMD RDNA4.</p>
+        </div>
+        <div class="gcard-more">
           <p>Lab notes, an autonomous news agent under a hard cost cap, and the SF3D heritage: from world records to world models.</p>
           <div class="facts"><span>Lab notes</span><span>Curated AI research feed</span><span>From world records to world models</span></div>
           <a class="link" href="https://sf3d.fi">sf3d.fi ↗</a>
-          <div class="big"><img src="images/shot-sf3d.webp" alt="SF3D AI Lab: the front page with lab notes and the research feed" loading="lazy"></div>
-        </div></div>
+        </div>
       </article>
 
-      <article class="drawer" data-peek="images/reviewglass-mockup.webp" data-cap="reviewglass · its own windows over a staged session">
-        <h3 class="drawer-h"><button class="drawer-head" aria-expanded="false"><span class="y">2026 →</span><span class="n">ReviewGlass<small>pre-alpha · daily use</small></span><span class="d">Windows desktop companion for AI-assisted coding sessions.</span><span class="plus"></span></button></h3>
-        <div class="drawer-body"><div class="drawer-inner">
+      <article class="gcard glass">
+        <div class="gcard-media" data-zoom data-cap="reviewglass · its own windows over a staged session" data-full="images/reviewglass-mockup.webp"><img src="images/reviewglass-mockup-820.webp" alt="ReviewGlass over two coding sessions: at the top the glass shows the newest edit at 200 percent, the diff window on its left marks the edit's nine new lines in yellow, an orange ring marks the pointer, and the dock in the corner shows the quota at 38 percent." loading="lazy" draggable="false"></div>
+        <div class="gcard-body">
+          <div class="gcard-meta"><span>2026 →</span><span class="st"><i></i>pre-alpha · daily use</span></div>
+          <h3>ReviewGlass</h3>
+          <p class="one">Windows desktop companion for AI-assisted coding sessions.</p>
+        </div>
+        <div class="gcard-more">
           <p>A magnifier over any part of the screen, a panel of every running coding session with its quota and burn rate, and the agent's edits as a live diff. Built for my own daily use. Open source, Apache-2.0.</p>
           <div class="facts"><span>Magnifier · sessions · live diff</span><span>Screen pixels never leave the machine</span><span>Open source, Apache-2.0</span></div>
           <div class="dlinks"><a class="link" href="/reviewglass/">How the glass works →</a><a class="link" href="https://github.com/Sunrisesoftware-app/reviewglass">github.com/Sunrisesoftware-app/reviewglass ↗</a></div>
-          <div class="big"><img src="images/reviewglass-mockup.webp" srcset="images/reviewglass-mockup-820.webp 820w, images/reviewglass-mockup-1240.webp 1240w, images/reviewglass-mockup.webp 1640w" sizes="(max-width: 900px) calc(100vw - 40px), 820px" alt="ReviewGlass over two coding sessions: at the top the glass shows the newest edit at 200 percent, the diff window on its left marks the edit's nine new lines in yellow, an orange ring marks the pointer, and the dock in the corner shows the quota at 38 percent." loading="lazy"></div>
-        </div></div>
+        </div>
       </article>
 
-      <article class="drawer" data-peek="images/shot-hometeam.webp" data-cap="hometeam · a child's today, a design mockup">
-        <h3 class="drawer-h"><button class="drawer-head" aria-expanded="false"><span class="y">2026 →</span><span class="n">HomeTeam<small>in use · my own family</small></span><span class="d">The application my family runs the week on.</span><span class="plus"></span></button></h3>
-        <div class="drawer-body"><div class="drawer-inner">
+      <article class="gcard glass">
+        <div class="gcard-media" data-zoom data-cap="hometeam · a child's today, a design mockup"><img src="images/shot-hometeam.webp" alt="A phone screen in a comic style: a greeting, a progress bar and six task cards on coloured notes, each with its coin value." loading="lazy" draggable="false"></div>
+        <div class="gcard-body">
+          <div class="gcard-meta"><span>2026 →</span><span class="st"><i></i>in use · my own family</span></div>
+          <h3>HomeTeam</h3>
+          <p class="one">The application my family runs the week on.</p>
+        </div>
+        <div class="gcard-more">
           <p>A shared Today view for the day's tasks and the family calendar, and an economy each family sets for itself: HomeCoin or euros, a weekly allowance, a loan, rewards, a savings goal. Adults sign in with a code sent to their address; children use nickname profiles on devices an adult has paired. A change appears on the other devices at once.</p>
           <div class="facts"><span>Installable, works on every device</span><span>Children sign in without an address</span><span>The family's data stays in the EU</span></div>
           <a class="link" href="/hometeam/">How my family uses it →</a>
-          <div class="big"><img src="images/shot-hometeam.webp" alt="A phone screen in a comic style: a greeting, a progress bar and six task cards on coloured notes, each with its coin value." loading="lazy"></div>
-        </div></div>
+        </div>
       </article>
 
-      <article class="drawer" data-live="salpa" data-cap="salpa defence · access denied">
-        <h3 class="drawer-h"><button class="drawer-head" aria-expanded="false"><span class="y">2026 →</span><span class="n">Salpa Defence<small>venture</small></span><span class="d">Local AI appliance for environments cloud services cannot legally reach.</span><span class="plus"></span></button></h3>
-        <div class="drawer-body"><div class="drawer-inner">
+      <article class="gcard glass">
+        <div class="gcard-media salpa-brand"><img src="images/salpa-defence-logo-horizontal-dark.svg" alt="Salpa Defence wordmark" loading="lazy" draggable="false"><span class="stamp" aria-hidden="true">ACCESS DENIED</span></div>
+        <div class="gcard-body">
+          <div class="gcard-meta"><span>2026 →</span><span class="st"><i></i>venture</span></div>
+          <h3>Salpa Defence</h3>
+          <p class="one">Local AI appliance for environments cloud services cannot legally reach.</p>
+        </div>
+        <div class="gcard-more">
           <p>Finnish defence subcontractors first. The vendor never touches the customer's classified material. Sales demo in production since August 2026; product core under way.</p>
           <div class="facts"><span>Runs inside the customer's network</span><span>No outbound connection</span><span>The vendor never sees inside</span></div>
-          <div class="big salpa-brand"><img src="images/salpa-defence-logo-horizontal-dark.svg" alt="Salpa Defence wordmark" loading="lazy"><span class="stamp" aria-hidden="true">ACCESS DENIED</span></div>
-        </div></div>
+        </div>
       </article>
 
-      <article class="drawer" data-peek="images/product-spectralforge.webp" data-cap="spectral.masterforge.app · repair before mastering">
-        <h3 class="drawer-h"><button class="drawer-head" aria-expanded="false"><span class="y">2026 →</span><span class="n">SpectralForge<small>closed beta</small></span><span class="d">Spectral repair for AI-generated and codec-damaged audio, companion to MasterForge.</span><span class="plus"></span></button></h3>
-        <div class="drawer-body"><div class="drawer-inner">
+      <article class="gcard glass">
+        <div class="gcard-media" data-zoom data-cap="spectral.masterforge.app · repair before mastering"><img src="images/product-spectralforge-view.webp" alt="SpectralForge: a spectrogram with per-band scores and the repair pipeline controls" loading="lazy" draggable="false"></div>
+        <div class="gcard-body">
+          <div class="gcard-meta"><span>2026 →</span><span class="st"><i></i>closed beta</span></div>
+          <h3>SpectralForge</h3>
+          <p class="one">Spectral repair for AI-generated and codec-damaged audio, companion to MasterForge.</p>
+        </div>
+        <div class="gcard-more">
           <p>Repairs what AI generation and codecs break in audio, before mastering. Four repair stages and a Surgical De-tone panel for stubborn artifacts.</p>
           <div class="facts"><span>Companion to MasterForge</span><span>Four-stage repair pipeline</span><span>Surgical De-tone</span></div>
           <a class="link" href="https://spectral.masterforge.app">spectral.masterforge.app ↗</a>
-          <div class="big"><img src="images/product-spectralforge.webp" alt="SpectralForge: a spectrogram with per-band scores and the repair pipeline controls" loading="lazy"></div>
-        </div></div>
+        </div>
       </article>
     </div>
+
+    <div class="car-ui">
+      <button class="car-btn" id="carPrev" type="button" aria-label="Previous product">←</button>
+      <div class="car-names" id="carNames"></div>
+      <button class="car-btn" id="carNext" type="button" aria-label="Next product">→</button>
+    </div>
+    <div class="wrap"><div class="car-detail glass" id="carDetail" aria-live="polite"></div></div>
   </div>
 </section>
 
@@ -1110,145 +1180,7 @@ h3{font-family:var(--display);font-weight:400;font-size:clamp(28px,3.2vw,42px);l
     step();
   }
 
-  /* ---------- living plates: small canvas sketches, one glance and the idea lands ---------- */
-  const SUN = '#E8A54E', SUN_D = '#C57A2C', SEA = '#627F92', SEA_D = '#243B4A', PAPER = '#F9F7F1', INK = '#20303C';
-  const sketches = {};
-  function fit(cv) {
-    const r = cv.getBoundingClientRect(); const dpr = Math.min(devicePixelRatio || 1, 2);
-    const w = Math.max(2, Math.round(r.width * dpr)), h = Math.max(2, Math.round(r.height * dpr));
-    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
-    return { ctx: cv.getContext('2d'), w, h, dpr };
-  }
-  /* Quaesitor: three streams converging into one assembler line */
-  sketches.quaesitor = (cv, t) => {
-    const { ctx, w, h } = fit(cv);
-    ctx.fillStyle = '#131C2A'; ctx.fillRect(0, 0, w, h);
-    const cols = ['#E8A54E', '#8FD8FF', '#9FE0B9'];
-    for (let s = 0; s < 3; s++) {
-      ctx.strokeStyle = cols[s]; ctx.globalAlpha = .9; ctx.lineWidth = Math.max(1.5, w / 600); ctx.beginPath();
-      for (let x = 0; x <= w * 0.62; x += 4) {
-        const f = x / (w * 0.62);
-        const base = h * (0.28 + s * 0.22);
-        const y = base + Math.sin(f * 9 + t * 0.0012 + s * 2) * h * 0.05 * (1 - f * 0.6) + (h * 0.5 - base) * Math.pow(f, 2.2);
-        x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
-      }
-      ctx.stroke();
-      /* a moving thought */
-      const f = ((t * 0.00025 + s * 0.33) % 1);
-      const x = f * w * 0.62, base = h * (0.28 + s * 0.22);
-      const y = base + Math.sin(f * 9 + t * 0.0012 + s * 2) * h * 0.05 * (1 - f * 0.6) + (h * 0.5 - base) * Math.pow(f, 2.2);
-      ctx.fillStyle = cols[s]; ctx.beginPath(); ctx.arc(x, y, Math.max(3, w / 220), 0, 7); ctx.fill();
-    }
-    ctx.globalAlpha = 1;
-    ctx.strokeStyle = PAPER; ctx.lineWidth = Math.max(2, w / 400); ctx.beginPath(); ctx.moveTo(w * 0.62, h * 0.5); ctx.lineTo(w * 0.94, h * 0.5); ctx.stroke();
-    const pulse = 0.5 + 0.5 * Math.sin(t * 0.002);
-    ctx.fillStyle = `rgba(232,165,78,${0.5 + pulse * 0.5})`; ctx.beginPath(); ctx.arc(w * 0.62, h * 0.5, Math.max(5, w / 90), 0, 7); ctx.fill();
-    ctx.fillStyle = 'rgba(223,243,255,.6)'; ctx.font = `${Math.round(h * 0.045)}px JetBrains Mono, monospace`;
-    ctx.fillText('ALPHA', w * 0.04, h * 0.24); ctx.fillText('BETA', w * 0.04, h * 0.46); ctx.fillText('GAMMA', w * 0.04, h * 0.68); ctx.fillText('ASSEMBLER', w * 0.66, h * 0.44);
-  };
-  /* Virustutka: a map of blobs, green spreading to orange and back */
-  sketches.virustutka = (cv, t) => {
-    const { ctx, w, h } = fit(cv);
-    ctx.fillStyle = '#0F1720'; ctx.fillRect(0, 0, w, h);
-    const cols = 5, rows = 4;
-    for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
-      const cx = w * (0.16 + i * 0.17) + Math.sin(i * 3 + j) * w * 0.02, cy = h * (0.16 + j * 0.23) + Math.cos(i + j * 2) * h * 0.02;
-      const wave = 0.5 + 0.5 * Math.sin(t * 0.0009 - (i * 0.9 + j * 0.6));
-      const r = Math.round(60 + wave * 170), g = Math.round(170 - wave * 60), b = Math.round(100 - wave * 60);
-      ctx.fillStyle = `rgb(${r},${g},${b})`;
-      ctx.beginPath();
-      for (let a = 0; a <= 6.3; a += 0.35) { const rad = Math.min(w, h) * (0.075 + 0.02 * Math.sin(a * 3 + i + j)); const x = cx + Math.cos(a) * rad, y = cy + Math.sin(a) * rad * 0.85; a === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); }
-      ctx.closePath(); ctx.fill();
-    }
-    ctx.fillStyle = 'rgba(223,243,255,.65)'; ctx.font = `${Math.round(h * 0.045)}px JetBrains Mono, monospace`;
-    ctx.fillText('13 PATHOGENS × 23 REGIONS · THE LIGHT SPREADING', w * 0.04, h * 0.95);
-  };
-  /* Ultra Gravel: a route being drawn over contour lines */
-  sketches.ultragravel = (cv, t) => {
-    const { ctx, w, h } = fit(cv);
-    ctx.fillStyle = '#F1ECE3'; ctx.fillRect(0, 0, w, h);
-    ctx.strokeStyle = 'rgba(98,127,146,.35)'; ctx.lineWidth = 1;
-    for (let k = 0; k < 9; k++) { ctx.beginPath(); for (let x = 0; x <= w; x += 6) { const y = h * (0.1 + k * 0.1) + Math.sin(x / w * 5 + k) * h * 0.04 + Math.sin(x / w * 13 + k * 2) * h * 0.015; x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); } ctx.stroke(); }
-    const prog = (t * 0.00012) % 1.3;
-    ctx.strokeStyle = SUN_D; ctx.lineWidth = Math.max(3, w / 300); ctx.lineCap = 'round'; ctx.beginPath();
-    let last = null;
-    for (let f = 0; f <= Math.min(1, prog); f += 0.01) {
-      const x = w * (0.08 + f * 0.84), y = h * 0.55 + Math.sin(f * 7) * h * 0.2 + Math.sin(f * 19) * h * 0.05;
-      f === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); last = [x, y];
-    }
-    ctx.stroke();
-    if (last) { ctx.fillStyle = SUN; ctx.beginPath(); ctx.arc(last[0], last[1], Math.max(5, w / 110), 0, 7); ctx.fill(); }
-    ctx.fillStyle = INK; ctx.font = `${Math.round(h * 0.045)}px JetBrains Mono, monospace`;
-    ctx.fillText(`${(Math.min(1, prog) * 42.6).toFixed(1)} km · gravel 68 %`, w * 0.04, h * 0.95);
-  };
-  /* Salpa: a sealed box, nothing leaves */
-  sketches.salpa = (cv, t) => {
-    const { ctx, w, h } = fit(cv);
-    ctx.fillStyle = '#1B2B36'; ctx.fillRect(0, 0, w, h);
-    const bx = w * 0.3, by = h * 0.25, bw = w * 0.4, bh = h * 0.5;
-    ctx.strokeStyle = SUN; ctx.lineWidth = Math.max(2, w / 300); ctx.strokeRect(bx, by, bw, bh);
-    for (let i = 0; i < 14; i++) {
-      const a = t * 0.0004 + i * 0.45, rad = Math.min(w, h) * 0.42;
-      const x = w * 0.5 + Math.cos(a) * rad, y = h * 0.5 + Math.sin(a) * rad * 0.7;
-      const inside = x > bx && x < bx + bw && y > by && y < by + bh;
-      ctx.fillStyle = inside ? 'rgba(232,165,78,.9)' : 'rgba(143,216,255,.35)';
-      ctx.beginPath(); ctx.arc(x, y, Math.max(2, w / 240), 0, 7); ctx.fill();
-    }
-    ctx.fillStyle = 'rgba(232,165,78,.9)'; ctx.font = `${Math.round(h * 0.06)}px JetBrains Mono, monospace`; ctx.fillText('TL IV', w * 0.5 - h * 0.09, h * 0.53);
-    ctx.fillStyle = 'rgba(223,243,255,.6)'; ctx.font = `${Math.round(h * 0.045)}px JetBrains Mono, monospace`; ctx.fillText('NO OUTBOUND NETWORK · THE VENDOR NEVER SEES INSIDE', w * 0.06, h * 0.95);
-  };
-  /* Security: findings entering a function, verdicts leaving */
-  sketches.security = (cv, t) => {
-    const { ctx, w, h } = fit(cv);
-    ctx.fillStyle = '#F1ECE3'; ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = INK; ctx.font = `${Math.round(h * 0.13)}px JetBrains Mono, monospace`; ctx.fillText('f(x)', w * 0.42, h * 0.56);
-    for (let i = 0; i < 9; i++) {
-      const f = ((t * 0.0002 + i * 0.11) % 1);
-      const x = w * f, y = h * (0.25 + (i % 4) * 0.16);
-      const past = f > 0.5;
-      ctx.fillStyle = past ? (i % 3 === 0 ? '#C0392B' : '#4E987C') : 'rgba(98,127,146,.6)';
-      ctx.beginPath(); past ? ctx.rect(x - 5, y - 5, 10, 10) : ctx.arc(x, y, 5, 0, 7); ctx.fill();
-    }
-    ctx.fillStyle = INK; ctx.font = `${Math.round(h * 0.045)}px JetBrains Mono, monospace`; ctx.fillText('FINDINGS IN · VERDICTS OUT · 0 € PER RUN', w * 0.06, h * 0.95);
-  };
-  /* VitalTrack: a PMC-style chart drawing */
-  sketches.vitaltrack = (cv, t) => {
-    const { ctx, w, h } = fit(cv);
-    ctx.fillStyle = '#F1ECE3'; ctx.fillRect(0, 0, w, h);
-    const prog = (t * 0.00015) % 1.2;
-    const lines = [[SEA, 0.05, 1], [SUN_D, 0.09, 1.6]];
-    lines.forEach(([c, amp, fr]) => { ctx.strokeStyle = c; ctx.lineWidth = Math.max(2, w / 350); ctx.beginPath(); for (let f = 0; f <= Math.min(1, prog); f += 0.01) { const x = w * (0.06 + f * 0.88), y = h * (0.6 - f * 0.25) + Math.sin(f * 12 * fr) * h * amp; f === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); } ctx.stroke(); });
-    ctx.fillStyle = INK; ctx.font = `${Math.round(h * 0.045)}px JetBrains Mono, monospace`; ctx.fillText('CTL · ATL · TSB · A SEASON', w * 0.06, h * 0.95);
-  };
-  /* Internal tools: seven tiles lighting in turn */
-  sketches.tools = (cv, t) => {
-    const { ctx, w, h } = fit(cv);
-    ctx.fillStyle = '#F6F0E6'; ctx.fillRect(0, 0, w, h);
-    const names = ['SCC', 'BREATH', 'MV3D', 'PROMO', 'PHOTO', 'VIDEO', 'SONG'];
-    names.forEach((n, i) => { const on = Math.floor(t * 0.0008) % 7 === i; ctx.fillStyle = on ? SUN : 'rgba(32,48,60,.08)'; ctx.fillRect(w * (0.06 + i * 0.13), h * 0.3, w * 0.11, h * 0.4); ctx.fillStyle = on ? PAPER : INK; ctx.font = `${Math.round(h * 0.04)}px JetBrains Mono, monospace`; ctx.fillText(n, w * (0.07 + i * 0.13), h * 0.52); });
-  };
-
-
-  /* run every visible live canvas on one rAF loop */
-  const liveCanvases = new Map();
-  function registerCanvas(cv, kind) { if (sketches[kind]) liveCanvases.set(cv, kind); }
-  document.querySelectorAll('.drawer-inner canvas[data-live]').forEach(cv => registerCanvas(cv, cv.dataset.live));
-  let t0 = performance.now(), lastRaf = 0;
-  function drawLive(t, all) {
-    for (const [cv, kind] of liveCanvases) {
-      const r = cv.getBoundingClientRect();
-      if (r.width === 0) continue;
-      if (!all && (r.bottom < -100 || r.top > innerHeight + 100)) continue;
-      try { sketches[kind](cv, MOVE ? t : 2600); } catch (e) { console.error(kind, e); }
-    }
-  }
-  function loop(now) { lastRaf = now; drawLive(now - t0, false); if (MOVE) requestAnimationFrame(loop); }
-  drawLive(2600, true);                     /* every plate gets a first frame at once (static captures, hidden tabs) */
-  requestAnimationFrame(loop);
-  if (MOVE) setInterval(() => { if (performance.now() - lastRaf > 250) drawLive(performance.now() - t0, false); }, 200);
-
-
-  /* ---------- V7 (the SEED, section 3.7): the glass, the §02 stage, the chapter numeral and the sun rail ---------- */
+  /* ---------- V7 (the SEED, section 3.7): the glass, the §02 stage, the §03 carousel, the chapter numerals and the sun rail ---------- */
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 
@@ -1414,57 +1346,111 @@ h3{font-family:var(--display);font-weight:400;font-size:clamp(28px,3.2vw,42px);l
     rail.classList.toggle('on-sea', p > 0.88);
   }
 
-  /* the page's own scroll loop calls this (update, above); a change of size lays the stage and the rail out again */
+  /* §03 the carousel: the row scrolls natively with snap; the card nearest the middle faces the reader, and one panel under the row
+     carries its paragraph, facts and links. With reduced motion and in static capture the row is flat and nothing eases. */
+  const track = document.getElementById('carTrack');
+  const cards = Array.from(track.querySelectorAll('.gcard'));
+  const carNames = document.getElementById('carNames'), detail = document.getElementById('carDetail');
+  const carPrev = document.getElementById('carPrev'), carNext = document.getElementById('carNext');
+  let cur = -1, swapT = null, travelT = null, carHalf = 0, carStep = 1;
+  cards.forEach((c, i) => {
+    c._name = c.querySelector('h3').textContent; c._status = c.querySelector('.st').textContent;
+    c._more = c.querySelector('.gcard-more'); c._img = c.querySelector('img');
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'car-name'; b.textContent = c._name; b.setAttribute('aria-label', 'Show ' + c._name);
+    b.addEventListener('click', () => go(i)); carNames.appendChild(b);
+  });
+  const nameBtns = Array.from(carNames.children);
+  const settle = () => { clearTimeout(travelT); track.classList.remove('travel'); };
+  function go(i) {
+    i = clamp(i, 0, cards.length - 1);
+    track.classList.add('travel');                                          /* no snapping while the row travels */
+    track.scrollTo({ left: cards[i]._c - carHalf, behavior: MOVE ? 'smooth' : 'auto' });
+    clearTimeout(travelT); travelT = setTimeout(settle, 1100);
+  }
+  function showDetail(i) {
+    const c = cards[i];
+    const fill = () => {
+      const h = document.createElement('h4'), s = document.createElement('small'), left = document.createElement('div'), right = document.createElement('div');
+      h.textContent = c._name; s.textContent = c._status; h.appendChild(s);
+      left.appendChild(h);
+      Array.from(c._more.children).forEach(n => (n.tagName === 'P' ? left : right).appendChild(n.cloneNode(true)));
+      detail.replaceChildren(left, right);
+      detail.classList.remove('swap');
+    };
+    clearTimeout(swapT);
+    if (!MOVE || cur === -1) return fill();
+    detail.classList.add('swap'); swapT = setTimeout(fill, 200);
+  }
+  function carUpdate() {
+    const x = track.scrollLeft + carHalf;
+    let best = 0, bd = 1e9;
+    cards.forEach((c, i) => {
+      const o = (c._c - x) / carStep, a = Math.abs(o);
+      if (a < bd) { bd = a; best = i; }
+      if (MOVE) { c.style.setProperty('--o', clamp(o, -2.4, 2.4).toFixed(3)); c.style.setProperty('--a', Math.min(a, 2.4).toFixed(3)); }
+    });
+    if (best !== cur) {
+      const first = cur === -1;
+      showDetail(best); cur = best;
+      cards.forEach((c, i) => {
+        c.classList.toggle('is-active', i === best);
+        if (!first && c._img && Math.abs(i - best) <= 2) c._img.loading = 'eager';   /* once the reader turns the row, the next pictures are fetched ahead of their cards */
+      });
+      nameBtns.forEach((b, i) => { b.classList.toggle('on', i === best); if (i === best) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+      carPrev.disabled = best === 0; carNext.disabled = best === cards.length - 1;
+    }
+  }
+  function carLayout() {
+    carHalf = track.clientWidth / 2;
+    cards.forEach(c => { c._c = c.offsetLeft + c.offsetWidth / 2; });
+    carStep = cards.length > 1 ? Math.max(1, cards[1]._c - cards[0]._c) : 1;
+    carUpdate();
+  }
+  let carTick = false;
+  track.addEventListener('scroll', () => { if (!carTick) { carTick = true; requestAnimationFrame(() => { carTick = false; carUpdate(); }); } }, { passive: true });
+  if ('onscrollend' in window) track.addEventListener('scrollend', settle);
+  carPrev.addEventListener('click', () => go(cur - 1)); carNext.addEventListener('click', () => go(cur + 1));
+  track.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+  });
+  /* the mouse drags the row; a click on a card that is not in the middle brings it there, and the middle card's picture opens in the lightbox */
+  let carDown = false, carX = 0, carLeft = 0, carMoved = 0;
+  track.addEventListener('pointerdown', e => { carMoved = 0; if (e.pointerType !== 'mouse' || e.button !== 0) return; carDown = true; carX = e.clientX; carLeft = track.scrollLeft; });
+  addEventListener('pointermove', e => {
+    if (!carDown) return;
+    const dx = e.clientX - carX; carMoved = Math.max(carMoved, Math.abs(dx));
+    if (carMoved > 4) { track.classList.add('dragging'); track.scrollLeft = carLeft - dx; }
+  }, { passive: true });
+  const carDragEnd = () => { if (!carDown) return; carDown = false; if (carMoved > 4) go(cur); track.classList.remove('dragging'); };
+  addEventListener('pointerup', carDragEnd); addEventListener('pointercancel', carDragEnd);
+  track.addEventListener('click', e => {
+    const c = e.target.closest('.gcard'); if (!c) return;
+    if (carMoved > 4) { e.preventDefault(); e.stopPropagation(); return; }
+    const i = cards.indexOf(c);
+    if (i !== cur) { e.preventDefault(); e.stopPropagation(); go(i); }
+  }, true);
+
+  /* the page's own scroll loop calls this (update, above); a change of size lays the stage, the carousel and the rail out again */
   let laidW = 0, laidH = 0;
   /* a screen that changed size without a resize event is laid out again before anything is drawn on it */
   v7 = p => { if (innerWidth !== laidW || innerHeight !== laidH) { relayout(); return; } railUpdate(p); if (!MOVE) return; stageUpdate(); ghostUpdate(); };
-  const relayout = () => { laidW = innerWidth; laidH = innerHeight; layoutStage(); railLayout(); onScroll(); };
+  const relayout = () => { laidW = innerWidth; laidH = innerHeight; layoutStage(); carLayout(); railLayout(); onScroll(); };
   addEventListener('resize', relayout);
   addEventListener('load', relayout);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
-  if ('ResizeObserver' in window) new ResizeObserver(railLayout).observe(document.getElementById('main'));   /* a drawer or the chamber opening moves the chapters */
+  if ('ResizeObserver' in window) new ResizeObserver(railLayout).observe(document.getElementById('main'));   /* the detail panel changing its height or the chamber opening moves the chapters */
   relayout();
-
-  /* ---------- drawers: parked preview beside the plus, the plus grows as the pointer nears ---------- */
-  const peek = document.getElementById('peek'), peekImg = peek.querySelector('img'), peekCv = peek.querySelector('canvas'), peekCap = peek.querySelector('.cap');
-  let peekKind = null;
-  function showPeek(d) {
-    if (d.classList.contains('open')) return hidePeek();
-    const head = d.querySelector('.drawer-head');
-    const dr = document.getElementById('drawers').getBoundingClientRect(), hr = head.getBoundingClientRect();
-    peek.style.top = `${hr.top - dr.top + hr.height / 2}px`;
-    peekCap.textContent = d.dataset.cap || d.querySelector('.n').firstChild.textContent.trim();
-    if (d.dataset.live && sketches[d.dataset.live]) { peekImg.style.display = 'none'; peekCv.style.display = 'block'; peekKind = d.dataset.live; liveCanvases.set(peekCv, peekKind); }
-    else { peekCv.style.display = 'none'; liveCanvases.delete(peekCv); peekImg.style.display = 'block'; peekImg.src = d.dataset.peek || ''; }
-    peek.classList.add('show');
-  }
-  function hidePeek() { peek.classList.remove('show'); }
-  document.querySelectorAll('.drawer').forEach(d => {
-    const btn = d.querySelector('.drawer-head');
-    btn.addEventListener('click', () => {
-      const open = !d.classList.contains('open');
-      document.querySelectorAll('.drawer.open').forEach(o => { if (o !== d) { o.classList.remove('open'); o.querySelector('.drawer-head').setAttribute('aria-expanded', 'false'); } });
-      d.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open));
-      if (open) hidePeek();
-    });
-    if (MOVE && FINE) {
-      d.addEventListener('mouseenter', () => showPeek(d));
-      d.addEventListener('mouseleave', () => { hidePeek(); d.classList.remove('near'); d.querySelector('.plus').style.removeProperty('transform'); });
-      d.addEventListener('mousemove', e => {
-        /* the plus grows as the pointer approaches it */
-        const plus = d.querySelector('.plus'); const r = plus.getBoundingClientRect();
-        const dist = Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2));
-        const near = Math.max(0, 1 - dist / 320);
-        plus.style.transform = `scale(${(0.62 + near * 0.78).toFixed(3)})`;
-        d.classList.toggle('near', near > 0.35);
-      });
-    }
-  });
-  if (STATIC) { const first = document.querySelector('.drawer'); if (first) first.classList.add('open'); }
 
   /* ---------- cryo chamber ---------- */
   const cryo = document.getElementById('cryo'), cryoBtn = document.getElementById('cryoBtn'), cryoClose = document.getElementById('cryoClose');
   const fog = document.getElementById('fog'); let fogOn = false;
+  function fit(cv) {
+    const r = cv.getBoundingClientRect(); const dpr = Math.min(devicePixelRatio || 1, 2);
+    const w = Math.max(2, Math.round(r.width * dpr)), h = Math.max(2, Math.round(r.height * dpr));
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    return { ctx: cv.getContext('2d'), w, h, dpr };
+  }
   function fogLoop(now) {
     if (!fogOn) return;
     const { ctx, w, h } = fit(fog);
@@ -1500,7 +1486,7 @@ h3{font-family:var(--display);font-weight:400;font-size:clamp(28px,3.2vw,42px);l
   const lb = document.getElementById('lightbox'), lbImg = document.getElementById('lightboxImg'), lbCap = document.getElementById('lightboxCap');
   document.addEventListener('click', e => {
     const z = e.target.closest('[data-zoom]');
-    if (z) { const img = z.querySelector('img'); if (!img) return; lbImg.src = img.src; lbCap.textContent = z.dataset.cap || ''; lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false'); return; }
+    if (z) { const img = z.querySelector('img'); if (!img) return; lbImg.src = z.dataset.full || img.src; lbCap.textContent = z.dataset.cap || ''; lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false'); return; }
     if (e.target === lb || e.target === lbImg) { lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); }
   });
   addEventListener('keydown', e => { if (e.key === 'Escape') { lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); } });
