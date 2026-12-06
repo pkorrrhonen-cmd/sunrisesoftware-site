@@ -226,7 +226,7 @@
       "Atlas board card Virustutka · v0.24 (now autumn season)"
     ]
   },
-  "atlas_status": "sw-sivusto.STATUS v54, 2026-12-06, through the OAuth connector: session 14, round BC live (PR #50), on top of the carousel's v53 (PR #49)",
+  "atlas_status": "sw-sivusto.STATUS v55, 2026-12-06, through the OAuth connector: session 14, round BC live (PR #50), on top of the carousel's v53 (PR #49); v55 corrects v54's line on the open pull requests",
   "atlas_proposals_2026_11_15": {
     "read": "model sw-sivusto 15.11.2026: decisions adr.sws.001 and 002, modules sws.site and sws.deployment; no sws proposal in the channel (82 rows)",
     "creates": {

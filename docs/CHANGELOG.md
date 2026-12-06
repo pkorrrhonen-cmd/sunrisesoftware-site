@@ -26,8 +26,8 @@ kirjaus on BC (LESSONS 6.12.2026). Karusellin deploy-kirjaus (PR #51, `c51fc2d`)
 kirjauksen ollessa auki; main yhdistettiin tähän haaraan. BUILD_INFOn `deploy`-lohko kantaa uusimman tuotantoon
 menneen PR:n eli #50:n, ja karusellin oma livetarkistus on sen merkinnässä alla ja `next`-listassa.
 
-**Atlas:** `sw-sivusto.STATUS` v54, kirjoitettu karusellin v53:n päälle niin, että sen sisältö säilyi. BUILD_INFO
-5.21.3. Sivua ei muutettu tässä PR:ssä.
+**Atlas:** `sw-sivusto.STATUS` v55. V54 kirjoitettiin karusellin v53:n päälle niin, että sen sisältö säilyi; v55
+korjasi avoimien PR:ien rivin, kun PR #51 oli mergetty. BUILD_INFO 5.21.3. Sivua ei muutettu tässä PR:ssä.
 
 ## Sessio 14, kierros BC (6.12.2026): §02:n näyttämön sirut kortin alle ja Luviamon ensimmäinen virke
 
