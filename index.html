@@ -234,6 +234,10 @@ nav.on-sea .links a.cta{border-color:rgba(255,253,249,.35)}
 .words .w>span{display:inline-block}
 .js .words .w>span{transform:translateY(112%);transition:transform .9s var(--ease)}
 .words.in .w>span{transform:none}
+/* the portrait fades in once its image has arrived, not with the other reveals (round BA.1): an image that arrives in the
+   middle of a fade is counted as the largest paint, late; one that is drawn while the figure is still clear is not */
+.js .portrait[data-reveal-img]{opacity:0;transform:translateY(20px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.portrait[data-reveal-img].in{opacity:1;transform:none}
 
 /* ---------- Hero (tighter than Flow 1) ---------- */
 .hero{position:relative;z-index:1;min-height:88vh;display:flex;align-items:center;padding:120px 0 40px}
@@ -561,6 +565,7 @@ h3{font-family:var(--display);font-weight:400;font-size:clamp(28px,3.2vw,42px);l
 
 /* ---------- Static capture and reduced motion ---------- */
 .static [data-reveal],.reduced [data-reveal]{opacity:1;transform:none;transition:none}
+.static .portrait[data-reveal-img],.reduced .portrait[data-reveal-img]{opacity:1;transform:none;transition:none}
 .static .words .w>span,.reduced .words .w>span{transform:none;transition:none}
 .static .item::before,.static .rule::after,.reduced .item::before,.reduced .rule::after{transform:none}
 .static .orb,.static .glint,.static .cryo-btn .dot,
@@ -625,7 +630,7 @@ h3{font-family:var(--display);font-weight:400;font-size:clamp(28px,3.2vw,42px);l
         <div><b>Email</b><a href="mailto:pete@sunrisesoftware.app">pete@<wbr>sunrisesoftware.app</a></div>
       </div>
     </div>
-    <figure class="portrait" data-reveal style="transition-delay:.15s" id="portrait">
+    <figure class="portrait" data-reveal-img id="portrait">
       <img src="images/petri-cutout.webp" srcset="images/petri-cutout-440.webp 440w, images/petri-cutout-640.webp 640w, images/petri-cutout.webp 798w" sizes="(max-width: 900px) 320px, 440px" alt="Petri Korhonen, founder of Sunrise Software, arms folded, in a dark polo shirt" fetchpriority="high">
       <figcaption>Petri Korhonen</figcaption>
     </figure>
@@ -1009,6 +1014,20 @@ h3{font-family:var(--display);font-weight:400;font-size:clamp(28px,3.2vw,42px);l
     requestAnimationFrame(firstScreen);
     addEventListener('load', firstScreen);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) firstScreen(); });
+  }
+
+  /* ---------- the portrait's fade waits for its image (round BA.1) ----------
+     The image is drawn once while the figure is still clear, then the figure fades in. Without motion it simply shows. */
+  const portraitFig = document.getElementById('portrait');
+  if (portraitFig) {
+    const pimg = portraitFig.querySelector('img');
+    const showPortrait = () => portraitFig.classList.add('in');
+    if (!MOVE) showPortrait();
+    else {
+      const afterDrawn = () => requestAnimationFrame(() => requestAnimationFrame(showPortrait));
+      if (pimg.complete && pimg.naturalWidth) afterDrawn();
+      else { pimg.addEventListener('load', afterDrawn, { once: true }); pimg.addEventListener('error', showPortrait, { once: true }); }
+    }
   }
 
   /* ---------- scroll: progress, nav, parallax, the reading light ---------- */
