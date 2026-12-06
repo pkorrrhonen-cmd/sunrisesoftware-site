@@ -2,6 +2,22 @@
 
 Opitut virheet ja estosäännöt, jotta niitä ei toisteta. Uusin ensin.
 
+## 6.12.2026: otanta ei näyttänyt, toimiiko korjaus; pakotettu koe näytti syyn ja kaksi aukkoa
+
+**Mitä tapahtui:** heron myöhäistä muotokuvaa (kierros BA.1) yritettiin todentaa Lighthouse-otannalla: nykyinen
+julkaisu ja korjauksen esikatselu vuorotellen, 14 ajoa kumpaakin. Kaikki 28 olivat puhtaita, eli otanta ei kertonut
+mitään. Kun muotokuvan kuvaa viivästettiin tahallaan ja selaimen omat `largest-contentful-paint`-merkinnät luettiin,
+nykyinen sivu laski muotokuvan joka kerta, ja korjauksen kaksi ensimmäistä rakennusta paljastuivat vajaiksi: kumpikin
+päästi heti saapuneen kuvan läpi osassa latauksista. Kolmas rakennus piti 24 latauksessa 24:stä. Otannalla
+ensimmäinen rakennus olisi mergetty toimivana.
+
+**Estosääntö:**
+- Kun vika on kilpailu (kumpi ehtii ensin), se testataan pakottamalla häviävä järjestys ja lukemalla selaimen oma
+  merkintä, ei toistamalla mittausta ja toivomalla, että vika osuu kohdalle.
+- Pakotettu koe ajetaan molemmille järjestyksille (resurssi heti ja myöhässä), koska korjaus voi sulkea toisen ja
+  avata toisen. Koe on repossa: `docs/mockups/hero-lcp/lcp-forced.py`.
+- Usean sekunnin merkintä on jumissa ollut kone, ei tulos: koe toistetaan, kun samalla koneella ei mitata muuta.
+
 ## 6.12.2026: kolme ajoa ei näyttänyt vaihtelua, joka tapahtuu joka neljännessä
 
 **Mitä tapahtui:** V7:n ensimmäisen osan mittauksessa kolme Lighthouse-ajoa uudelle sivulle ja kolme mainille olivat

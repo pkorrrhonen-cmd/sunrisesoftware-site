@@ -3,6 +3,51 @@
 Sessiokohtainen muutosloki, uusin ensin. Tila on `BUILD_INFO.json`:ssa, avoimet asiat sen
 `next`-listassa, päätökset `decisions/`-kansiossa. Tämä tiedosto kertoo mitä tehtiin ja miksi.
 
+## Sessio 14, heron suurin piirros (6.12.2026): kierros BA.1, muotokuvan häivytys odottaa kuvaa
+
+**Petri:** "Näytä vaihtoehdot". V7:n mittauksessa löytynyt heron satunnainen hidas LCP (99 pistettä, 1,7 to 2,2 s)
+vietiin päätettäväksi. Tätä kirjoitettaessa muutos on haarassa `claude/hero-lcp` commitoimatta.
+
+**Syy:** ingressi näkyy ensimmäisestä piirrosta ja lasketaan siinä. Otsikko ja muotokuva ovat läpinäkyviä, kunnes
+skripti aloittaa häivytyksen, eikä selain laske elementtiä, jonka ensimmäinen piirto on läpinäkyvä. Kun kuva saapuu
+vasta häivytyksen alettua, sen ensimmäinen piirto näkyy ja se lasketaan suurimmaksi piirrokseksi, myöhään.
+
+**Viisi vaihtoehtoa mitattu ennen kysymistä** (`docs/mockups/hero-lcp/build.mjs`, Lighthouse 13.7.0 mobiili,
+paikallinen palvelin, viisi ajoa kutakin vuorotellen): A sivu sellaisenaan: LCP 0,93 to 1,07 s neljässä, 1,73 s
+yhdessä. B otsikko ja muotokuva ilman häivytystä ja C muotokuva ilman häivytystä: 1,73 s kaikissa viidessä, koska
+muotokuva on silloin aina suurin piirros. E muotokuvan häivytys odottaa kuvaa: 0,89 to 0,97 s kaikissa viidessä.
+F otsikko ilman häivytystä: 0,88 to 1,02 s kaikissa viidessä, mutta ei koske muotokuvaa. Häivytyksen poisto olisi
+siis tehnyt jokaisesta ajosta hitaan.
+
+**Kierros BA.1 (Petri, suosituksen mukaan):** muotokuvan häivytys odottaa kuvaa. Rakennettu `index.html`:ään:
+kuvio ei ole enää skriptin yleisissä paljastuksissa (`data-reveal-img`), ja häivytys alkaa kaksi ruutua kuvan
+saapumisen jälkeen, heti jos kuva epäonnistuu, eikä lainkaan ilman liikettä. Otsikon sanojen nousu on ennallaan:
+sen myöhäinen piirto nähtiin vain paikallisella palvelimella, ei kertaakaan Cloudflaren 33 ajossa.
+
+**Tarkistettu:** `check-site` vihreä, skripti jäsentyy. Muotokuva päätyy täysin näkyväksi liikkeellä (412 ja 1440
+px), vähennetyllä liikkeellä, staattisessa kaappauksessa, kuvan saapuessa 1,5 s myöhässä, kuvan epäonnistuessa ja
+ilman JavaScriptiä. Lighthouse paikallisesti, nykyinen ja rakennettu vuorotellen, kuusi ajoa kumpaakin:
+100/100/100/100 ja ingressi suurimpana piirroksena kaikissa kahdessatoista (hidasta ajoa ei sattunut tähän erään
+kummallekaan). Varsinainen todiste on PR:n esikatselu Cloudflaressa, joka mitataan ennen mergeä.
+
+**Esikatselussa (PR #47):** otanta ei erottanut sivuja: nykyinen julkaisu ja esikatselu vuorotellen, 14 ajoa
+kumpaakin, olivat kaikki puhtaita (LCP 1,06 to 1,19 s, ingressi, 100, CLS 0). Siksi kilpailu pakotettiin: muotokuvan
+kuvaa viivästettiin ja selaimen omat `largest-contentful-paint`-merkinnät luettiin. Nykyinen julkaisu laskee
+muotokuvan aina, kun kuva on myöhässä (0,74 s ja 1,66 s viiveillä 0,6 s ja 1,5 s): syy on näytetty, ei päätelty.
+Ensimmäinen rakennus sulki sen mutta avasi pienemmän aukon: jo saapunut mutta purkamaton kuva piirtyi ensimmäisen
+kerran häivytyksen alettua (muotokuva kahdessa latauksessa kolmesta, kun kuva tuli heti). **Tarkennus:** häivytys
+odottaa kuvan purkua (`img.decode()`), ja läpinäkyvä kuvio on omalla tasollaan (`will-change: opacity`).
+Tarkennettuna ingressi oli paikallisesti suurin piirros 18 latauksessa 18:sta, mutta Cloudflaressa heti saapunut
+kuva laskettiin yhä kahdesti kuudesta: häivytys ehti alkaa ennen sivun ensimmäistä näytettyä ruutua. **Kolmas
+rakennus:** häivytys alkaa, kun kuva on purettu ja selain on raportoinut ensimmäisen piirron
+(`first-contentful-paint`), kaksi ruutua myöhemmin, ja siinä on sama 0,15 s viive kuin ennen muutosta. Cloudflaressa
+ingressi 24 latauksessa 24:stä (kuva heti, 0,6 s ja 1,5 s myöhässä), paikallisesti 24/24, ja muotokuva päätyi
+näkyväksi jokaisessa; nykyinen julkaisu laski samassa kokeessa myöhäisen muotokuvan 8/8. Yli viiden sekunnin
+merkintää (kone jumissa, kun karusellisessio mittasi samaan aikaan) ei lasketa tulokseksi.
+
+**Mitä muutos ei tee:** se ei tuo muotokuvaa ihmiselle aiemmin. Se poistaa mittauksesta sattuman. SEED v5.1.0
+kohdat 3.3 ja 5.5. BUILD_INFO 5.20.0.
+
 ## Sessio 14, deploy (6.12.2026): V7:n ensimmäinen osa livenä (PR #45)
 
 **Deploy:** PR #45 squash-mergetty Petrin sanalla ("Mergeä #45") 16:40:57Z (`037a3d3`), Site checks ja Cloudflare

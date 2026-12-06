@@ -27,3 +27,6 @@ docs/mockups/*.png
 docs/mockups/shots/
 docs/mockups/media/masterforge-eq.mp4
 docs/mockups/media/petri-cutout.webp
+
+# --- Hero variants for round BA.1: written by docs/mockups/hero-lcp/build.mjs, five copies of the front page ---
+docs/mockups/hero-lcp-*.html
