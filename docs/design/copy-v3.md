@@ -119,7 +119,7 @@ Each row has: year, name, status tag, one-line description, drawer paragraph, fa
 | 3.2 | Title | `More products, tools and instruments.` (Petri 18.9. evening: "Smaller" was not decided together; "instruments" covers SpectralForge as a callable service in the MasterForge ecosystem, Salpa and the lab, same word as the §02 group) | OK (edit 18.9.) |
 | **Virustutka** | | | |
 | 3.3 | Row | `2026 → · Virustutka · live · Open, login-free respiratory-virus situation monitor for Finland.` (version dropped 20.9., adr.sws.015) | OK (edit 20.9.) |
-| 3.4 | Drawer | `Thirteen pathogens across twenty-three wellbeing regions from THL clinical and wastewater signals, a traffic-light state per region, opt-in email alerts. The light was redefined in September 2026 from a four-season backtest. Installable, works offline.` | OK |
+| 3.4 | Drawer | `Thirteen pathogens across twenty-three wellbeing regions from THL clinical and wastewater signals, a traffic-light state per region, opt-in email alerts. The light was redefined in September 2026 from a four-season backtest. Installable, works offline.` | OK; `from a backtest over three seasons` since 6.12.2026 (copy-v4-pages 3.53, round BE.3) |
 | 3.5 | Facts | `13 pathogens · 23 regions` / `Email alerts for your region` / `Works offline, installable` | OK (edit 18.9.: no tech) |
 | 3.6 | Link | `virustutka.app ↗` | OK |
 | **Ultra Gravel** | | | |
@@ -128,9 +128,9 @@ Each row has: year, name, status tag, one-line description, drawer paragraph, fa
 | 3.9 | Facts | `Whole of Finland` / `Finnish voice guidance` / `GPX and FIT export` | OK (edit 18.9.: no tech) |
 | 3.10 | Link | `ultragravel.app ↗` | OK |
 | **TilastoSilta** | | | |
-| 3.11 | Row | `2026 → · TilastoSilta · live · Free Finnish statistics visualisation from eight-plus public sources.` (17.11.: 2024 became 2026, profile-readme GH.9) | OK (edit 17.11.) |
-| 3.12 | Drawer | `Semantic search over eight-plus public sources, shareable SVG, CSV and PNG export. No login, no ads.` | OK (edit 18.9.: no cutover mention) |
-| 3.13 | Facts | `Eight-plus sources` / `Semantic search` / `No login, no ads` | OK (edit 18.9.: no tech) |
+| 3.11 | Row | `2026 → · TilastoSilta · live · Free Finnish statistics visualisation from eight-plus public sources.` (17.11.: 2024 became 2026, profile-readme GH.9) | OK (edit 17.11.); the one-liner is `Free visualisation of Finland's official statistics and Eurostat's EU comparisons.` since 6.12.2026 (copy-v4-pages 3.51, round BE.1) |
+| 3.12 | Drawer | `Semantic search over eight-plus public sources, shareable SVG, CSV and PNG export. No login, no ads.` | OK (edit 18.9.: no cutover mention); since 6.12.2026 `Semantic search over the official sources, PNG, CSV and Excel export. No login, no ads.` (copy-v4-pages 3.51 and 3.52, rounds BE.1 and BE.2) |
+| 3.13 | Facts | `Eight-plus sources` / `Semantic search` / `No login, no ads` | OK (edit 18.9.: no tech); the first fact is `Official sources and Eurostat` since 6.12.2026 (copy-v4-pages 3.51, round BE.1) |
 | 3.14 | Link | `tilastosilta.fi ↗` | OK |
 | **SF3D AI Lab** | | | |
 | 3.15 | Row | `2026 → · SF3D AI Lab · live · Independent research lab site: multi-agent cognition on AMD RDNA4.` | OK |
@@ -145,9 +145,9 @@ Each row has: year, name, status tag, one-line description, drawer paragraph, fa
 | 3.24 | Facts | `Magnifier · sessions · live diff` / `Nothing leaves the machine` / `Open source, Apache-2.0` | OK (edit 19.9.); the second fact is `Screen pixels never leave the machine` since 13.11.2026 (copy-v4-pages RG.15) |
 | 3.24b | Link (added 19.9.) | `github.com/Sunrisesoftware-app/reviewglass ↗` | OK; `How the glass works →` to `/reviewglass/` stands before it since 13.11.2026 (copy-v4-pages RG.14, X.2) |
 | **Salpa Defence** | | | |
-| 3.25 | Row | `2026 → · Salpa Defence · venture · Local AI appliance for environments cloud services cannot legally reach.` | OK |
-| 3.26 | Drawer | `Finnish defence subcontractors first. The vendor never touches the customer's classified material. Sales demo in production since August 2026; product core under way.` | OK |
-| 3.27 | Facts | `Runs inside the customer's network` / `No outbound connection` / `The vendor never sees inside` | OK (edit 18.9.: no tech) |
+| 3.25 | Row | `2026 → · Salpa Defence · venture · Local AI appliance for environments cloud services cannot legally reach.` | OK; the one-liner is `Local AI for companies whose material cannot leave the building.` since 6.12.2026 (copy-v4-pages 3.47, round BD.1) |
+| 3.26 | Drawer | `Finnish defence subcontractors first. The vendor never touches the customer's classified material. Sales demo in production since August 2026; product core under way.` | OK; since 6.12.2026 `Meant for smaller companies; a defence subcontractor is the strictest case. The vendor never touches the customer's classified material. Sales demo in production since July 2026. The product's final form is not decided.` (copy-v4-pages 3.48 and 3.49, rounds BD.2 and BD.3) |
+| 3.27 | Facts | `Runs inside the customer's network` / `No outbound connection` / `The vendor never sees inside` | OK (edit 18.9.: no tech); the second fact is `Nothing leaves unchecked` since 6.12.2026 (copy-v4-pages 3.50, round BD.4) |
 | **Kalastus (kal.app)** | | | |
 | 3.28 | Row, drawer, facts | (as in Flow 2) | drop (Petri 18.9.: not in use) |
 | **Quaesitor Security** | | | |

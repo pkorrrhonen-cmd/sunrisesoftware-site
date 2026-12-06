@@ -3,6 +3,49 @@
 Sessiokohtainen muutosloki, uusin ensin. Tila on `BUILD_INFO.json`:ssa, avoimet asiat sen
 `next`-listassa, päätökset `decisions/`-kansiossa. Tämä tiedosto kertoo mitä tehtiin ja miksi.
 
+## Sessio 14, §03:n sanamuodot (6.12.2026): kierrokset BD, BE ja BF
+
+**Tausta:** karusellin faktaluku (6.12.2026) asetti viiden §03:n kortin sanamuotoja epäilykseen, ja Petri päätti
+kierroksella BB.4, että ne päätetään omassa PR:ssään heti karusellin jälkeen, tuote kerrallaan, Salpa ensin.
+Petri katsoi sivun ja antoi sanan commitille ja PR:lle.
+
+**Luettu uudelleen ennen ehdotuksia (sessiossa itse, `origin/main` haun jälkeen ja livesivut):** salpa-defence
+`b7e507a` ja salpa-demo `5c76a5e`; tilastosilta `61f3ae9` ja se, mitä `tilastosilta.fi` tarjoaa; virustutka
+`f0d2dfd` (päätöskirjaukset ja muutosloki); spectralforge `9902ce1` (sovelluksen säätimet); hometeam `1e6e2bb`.
+Se, mitä kunkin tuotteen repo sanoo, kerrottiin Petrille laatikoissa eikä sitä ole kirjoitettu tähän julkiseen
+repoon.
+
+**Päätetty (yksitoista laatikkoa, kaikki suosituksen mukaan; `docs/design/copy-v4-pages.md` kohta A4 ja kierrosten
+kirjaus):**
+- **Salpa Defence (BD.1 to BD.4):** yksirivinen `Local AI for companies whose material cannot leave the building.`;
+  kappaleen ensimmäinen virke `Meant for smaller companies; a defence subcontractor is the strictest case.`;
+  viimeinen virke `Sales demo in production since July 2026. The product's final form is not decided.`; toinen
+  fakta `Nothing leaves unchecked`. Tila `venture` säilyy.
+- **TilastoSilta (BE.1, BE.2):** lähteiden määrä ilman lukua kolmessa kohdassa
+  (`Free visualisation of Finland's official statistics and Eurostat's EU comparisons.`,
+  `Semantic search over the official sources, ...`, `Official sources and Eurostat`) ja vientimuodot
+  `PNG, CSV and Excel export`. Yksirivinen on sama myös rakenteisessa datassa.
+- **Virustutka (BE.3):** `from a backtest over three seasons`.
+- **SpectralForge (BE.4):** korjausvaiheiden luku säilyy; kortin oma kuva näyttää neljä vaihetta päällä.
+- **HomeTeam (BF.1, BF.2):** `Adults sign in through an email sent to their address; ...` ja fakta
+  `Installable on a phone, a tablet or a computer`. Alasivu `/hometeam/` ei kanna kumpaakaan sanamuotoa, joten
+  se ei muutu.
+- **Salpan rivi profiili-READMEssa (BF.3):** kortin sanat. `docs/facts.json` kantaa uuden tekstin; README
+  kirjoitetaan siitä uudelleen ja pushataan Petrin sanalla tämän PR:n mergen jälkeen.
+
+**Rakennettu:** `index.html` (neljän kortin tekstit ja TilastoSillan kuvaus rakenteisessa datassa), `docs/facts.json`
+(Salpan README-teksti ja viiden kortin `checked`-merkinnät). Muut §03:n tekstit ovat ennallaan. Sivun päiväys on
+jo 6.12.2026.
+
+**Tarkistettu:** `check-site` vihreä. `--readme` näyttää odotetun eron: profiili-READMEn taulukko eroaa
+faktatiedostosta Salpan rivillä, kunnes README on kirjoitettu uudelleen.
+
+**Löydetty ja kirjattu (LESSONS 6.12.2026):** faktatiedoston `checked`-merkintä kertoi kolmesta tuotteesta vain,
+että osoite vastaa, ei sitä, mitä väitteitä luettiin.
+
+**Avoinna:** esikatselun katsominen ja Petrin sana mergelle; sitten livetarkistus, deploy-kirjaus ja
+profiili-READMEn taulukko. BUILD_INFO 5.21.4.
+
 ## Sessio 14, deploy (6.12.2026): kierros BC livenä (PR #50)
 
 **Deploy:** Petrin sana ("Mergeä #50") osui ensin ristiriitaan, koska main oli saanut karusellin (PR #49, `0d2db2e`,

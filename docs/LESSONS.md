@@ -22,6 +22,23 @@ PR:n korjatusta otsikosta.
 - Kun PR:n otsikko on muuttunut avaamisen jälkeen, squash-mergelle annetaan otsikko itse (`gh pr merge --squash
   --subject`), koska monen commitin PR:ssä GitHub voi ottaa otsikon ensimmäisestä commitista.
 
+## 6.12.2026: "tarkistettu" tarkoitti, että osoite vastaa, ei että väite luettiin
+
+**Mitä tapahtui:** `docs/facts.json` kantaa jokaiselle tuotteelle `checked`-merkinnän. Kolmella §03:n tuotteella
+se sanoi 15.11.2026 vain, että osoite vastaa 200 (TilastoSilta, SF3D AI Lab, SpectralForgella lisäksi portin
+teksti). Kortin väitteitä ei luettu lähteestä: TilastoSillan `eight-plus` ja `shareable SVG`, Virustutkan
+`four-season`, HomeTeamin kirjautumisvirke ja Salpan neljä sanamuotoa olivat sivulla, vaikka tuotteiden omat
+repot tai livesivut sanoivat toista, osa syyskuusta asti. Ne löytyivät vasta 6.12.2026, kun karusellin
+toimeksianto vaati jokaisen väitteen lukemista.
+
+**Estosääntö:**
+- `checked` kirjaa, mitkä väitteet luettiin ja mistä (repo, tiedosto, hash tai livesivun kohta). Pelkkä
+  vastauskoodi ei ole tarkistus.
+- Faktaluku käy kortin läpi väite kerrallaan: jokainen luku, päivämäärä ja ominaisuus luetaan lähteestä, ja
+  väite, jota ei löydy, kirjataan epäilykseen eikä ohiteta.
+- Luku, joka vanhenee tuotteen seuraavassa versiossa, kirjoitetaan sivulle ilman lukua tai muutetaan samassa
+  PR:ssä kuin tuote.
+
 ## 6.12.2026: main haettiin vain session alussa, ja se liikkui kesken työn
 
 **Mitä tapahtui:** Karuselli-sessio haki mainin alussa (`ff4f214`) ja työskenteli sen päällä useita tunteja. Sillä
