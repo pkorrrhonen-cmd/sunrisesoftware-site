@@ -2,6 +2,69 @@
 
 Opitut virheet ja estosäännöt, jotta niitä ei toisteta. Uusin ensin.
 
+## 6.12.2026: kierroskirjain törmäsi kolmannen kerran, koska sääntö luki vain sen, mikä oli jo työnnetty
+
+**Mitä tapahtui:** Aikajanan kierros nimettiin BD:ksi sen jälkeen, kun originin avoimet haarat oli luettu, kuten
+saman päivän aiempi sääntö käski. Sanamuotosessio päätti samaan aikaan omia kierroksiaan BD, BE ja BF haarassa,
+jota ei ollut vielä työnnetty, joten luku ei nähnyt niitä. Sen PR #53 ehti mainiin ensin, ja aikajanan kierros
+nimettiin kirjauksissa BG:ksi ennen PR:ää. Petri näki laatikoissa BD.1 to BD.4 kahdesta eri asiasta saman illan
+aikana. Aiemmassa säännössä luki myös "kirjain kysytään toiselta sessiolta", eikä sitä tehty: tiedossa oli, että
+sanamuoto-PR oli tulossa.
+
+**Estosääntö:**
+- Originin lukeminen ei riitä, kun toinen sessio tekee töitä samaan aikaan: sen työntämätön haara ei näy. Ennen
+  kuin kierros nimetään, linkitetyltä sessiolta kysytään viestillä, mitä kirjaimia se on varannut tai varaamassa.
+- Kun rinnakkaista sessiota ei voi kysyä, laatikon tunnus kertoo ketjun eikä vain kirjainta (esimerkiksi
+  "aikajana 1" to "aikajana 4"), ja kirjain annetaan vasta kirjauksessa, kun haara on sovitettu mainiin.
+- Kirjaus nimeää aina myös laatikoissa näkyneen tunnuksen, jos se poikkeaa kirjatusta.
+
+## 6.12.2026: vertailtavat sivut tarjoiltiin alikansioista, ja molemmat mittasivat saman väärän luvun
+
+**Mitä tapahtui:** V7:n kolmannen osan mittauksessa main ja rakennettu sivu kopioitiin samalle levylle (saman
+päivän aiempi oppi) mutta saman palvelimen kahteen alikansioon, `/main/` ja `/new/`. Sivun juuripolut (fontit,
+manifest, kuvakkeet) vastasivat silloin 404, ja kumpikin sivu mittasi kuudessa ajossa LCP 1,95 s ja best practices
+96. Luvut olivat keskenään samat, joten vertailu näytti puhtaalta. Virhe huomattiin vain siksi, että mainin luvut
+tunnetaan (LCP noin 0,9 s, 100/100/100/100): mainin ei kuulu mitata 1,95 s. Erä hylättiin, ja kumpikin sivu
+tarjoiltiin oman palvelimensa juuresta.
+
+**Estosääntö:**
+- Vertailtava sivu tarjoillaan palvelimen juuresta, ei alikansiosta: yksi palvelin ja portti kutakin sivua kohden,
+  samalta levyltä.
+- Vertailun pohjaluku tarkistetaan ensin tunnettua lukua vasten. Jos main ei mittaa omia lukujaan, järjestely on
+  rikki, vaikka molemmat sivut mittaisivat saman.
+- Ajon `errors-in-console` luetaan ennen kuin lukuja käytetään: 404 omalta palvelimelta on järjestelyn vika.
+
+## 6.12.2026: hitaan ajon syy oli kirjattu arvauksena, vaikka ajo itse kertoi sen
+
+**Mitä tapahtui:** Heron otsikko on joissakin Lighthouse-ajoissa suurin piirros (LCP 2,1 s). Syyksi oli kirjattu
+"selain pudottaa ruutuja sanojen noustessa", eikä sitä ollut luettu mistään. Aikajanan mittauksessa kaksi
+rakennetun sivun 24 ajosta oli tällaisia eikä yksikään mainin 24:stä, mikä näytti aikajanan tekemältä. Ajojen
+omat kirjaukset kertoivat syyn: molemmissa ingressi siirtyi 0,0002 syystä `Web font loaded`, ja fontteja pyydettiin
+35 ja 77 ms:n kohdalla, kun puhtaassa ajossa 15 ms:n. Fontit saapuivat ensimmäisen piirron jälkeen, joten otsikko
+piirrettiin uudelleen omalla kirjasimellaan ja laskettiin myöhään. Aikajanalla ei ole siinä osaa. Suora laskenta
+selaimen omista LCP-merkinnöistä (30 latausta kumpaakin, myös nelinkertaisesti hidastettuna) antoi ingressin 30/30
+molemmille.
+
+**Estosääntö:**
+- Poikkeavasta ajosta luetaan sen omat kirjaukset (`layout-shifts` syineen, `network-requests` aikoineen) ja
+  verrataan puhtaaseen ajoon, ennen kuin syy kirjataan mihinkään.
+- Kirjattu syy, jota ei ole luettu ajosta, merkitään arvaukseksi.
+- Kun otanta näyttää eron (2/24 vastaan 0/24), asia lasketaan suoraan suuremmalla määrällä latauksia ennen kuin
+  ero pannaan muutoksen syyksi tai kuitataan sattumaksi.
+
+## 6.12.2026: lightbox jäi pimeäksi, kun iso kuva ei saapunut
+
+**Mitä tapahtui:** Aikajanan kuvat avautuvat lightboxiin omasta isosta tiedostostaan (`data-full`). Ensimmäisessä
+tarkistusajossa yhden ison kuvan haku epäonnistui kerran, ja lightbox näytti pelkän kuvatekstin tummalla pohjalla;
+uusi avaus samalla sivulla ei hakenut kuvaa uudelleen. Vika ei toistunut kolmessa uudessa ajossa, mutta polku oli
+olemassa ja koski myös karusellin ReviewGlass-korttia. Lightbox näyttää nyt pienen kuvan, jos iso ei saavu, ja se
+on tarkistettu pakottamalla haku epäonnistumaan.
+
+**Estosääntö:**
+- Kun näkymä riippuu toisesta hausta (iso kuva, video, fontti), sen epäonnistuminen pakotetaan kerran ja katsotaan,
+  mitä lukija näkee.
+- Kerran nähtyä vikaa ei kuitata satunnaiseksi ennen kuin on katsottu, mihin tilaan sivu siitä jää.
+
 ## 6.12.2026: sama kierroskirjain varattiin toisen kerran, koska avoimia haaroja ei luettu
 
 **Mitä tapahtui:** Pääsessio aloitti kierroksen BB §02:n näyttämöstä heti `git fetch origin` jälkeen, kun main oli

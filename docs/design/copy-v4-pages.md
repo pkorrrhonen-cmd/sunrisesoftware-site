@@ -45,17 +45,18 @@ in the footer and the structured data, no employer's product names (adr.sws.006)
 | 4.9 | Entry 2, name (h3) | `As Prescribed, for the AMD Developer Hackathon` | decided 11.11.2026 |
 | 4.10 | Entry 2, body | `Five days on the health track. It turns a physiotherapy session into the patient's home program in the patient's own language, and it checks the therapist's prescription rather than the patient: every line is traced back to the words in the session, checked against the restrictions already on file, and translated back before anyone sees it. A conflict stops the program. Synthetic data only, and it was never opened to the public.` | decided 11.11.2026; the last sentence replaced on 6.12.2026 by 4.20 |
 | 4.11 | Entry 2, link | none: there is no public surface and no public repository | decided 11.11.2026; **the reason is wrong** (checked 6.12.2026, below), see 4.21 |
-| 4.12 | Entry 0 (the newest, V7's timeline), date | `29 Nov 2026`, the Sunday the winners were announced | proposed 6.12.2026, shown with round AZ in the mockup and not asked separately |
-| 4.13 | Entry 0, event line (mono, behind the sun dot) | `12th CASSINI Hackathon · Espoo` | proposed 6.12.2026, shown with round AZ in the mockup and not asked separately |
+| 4.12 | Entry 0 (the newest, V7's timeline), date | `29 Nov 2026`, the Sunday the winners were announced | **decided 6.12.2026 (BG.1)**: the day of the result, as in the other two entries |
+| 4.13 | Entry 0, event line (mono, behind the sun dot) | `12th CASSINI Hackathon · Espoo` | **decided 6.12.2026 (BG.2)** |
 | 4.14 | Entry 0, name (h3) | `GridGuard, second place at the CASSINI Hackathon in Finland` | **decided 6.12.2026 (AZ.1)** |
 | 4.15 | Entry 0, body | `One weekend in Espoo, every line written there. GridGuard watches the power grid's line corridors on every free satellite pass. Public registers explain the changes that are already known, so a crew or a paid satellite image is used only where nothing explains a change. Of the teams on Fingrid's challenge, ours was placed first. I built the data and the engine, Janne Piiroinen the service and the interface, and Timo Oiva and Sami Malmi the pitch.` | **decided 6.12.2026 (AZ.2)**, with the sentence on Fingrid's challenge and the three names. The source of that sentence is Petri's word of 6.12.2026: the organiser's page does not carry it |
-| 4.16 | Entry 0, link | pill `Try the demo ↗` to `https://gridguard.sunrisesoftware.app` | proposed 6.12.2026 |
+| 4.16 | Entry 0, link | pill `Try the demo ↗` to `https://gridguard.sunrisesoftware.app` | **decided 6.12.2026 (BG.3)**; the address answered 200 the same day |
 | 4.17 | Entry 0, pictures | the team in front of the organiser's backdrop (caption `The GridGuard team at the CASSINI Hackathon · Espoo`) and a still of the demo's control room (caption `gridguard.sunrisesoftware.app · the control room`) | **decided 6.12.2026 (AZ.3)**; the captions as shown in the mockup |
 | 4.18 | Entry 1, picture | the Since AI certificate of achievement without its number and its signature blocks (caption `Since AI 2026 · certificate of achievement`) | **decided 6.12.2026 (AZ.3)** |
 | 4.19 | Entry 2, pictures | the title frame of the As Prescribed demo video (caption `As Prescribed · the demo video's title frame`) and the AMD ACT III certificate of completion, cut to its face (caption `AMD Developer Hackathon ACT III · certificate of completion`) | **decided 6.12.2026 (AZ.3)** |
 | 4.20 | Entry 2, body, last sentence | now `Synthetic data only, and it was never opened to the public.`, which is wrong. Proposal: `Synthetic data only. The code is public, and so is the demo.` | **decided 6.12.2026 (AZ.4)** as proposed; built into the front page the same day |
 | 4.21 | Entry 2, link | now none. Proposal: pill `Try the demo ↗` to `https://asprescribed.sunrisesoftware.app`; the repository `github.com/Sunrisesoftware-app/as-prescribed` as the second choice | **decided 6.12.2026 (AZ.4)**: the pill to the demo; built into the front page the same day |
-| 4.22 | Entries 1 and 2, event lines (V7's timeline) | `Since AI 2026 · Turku` and `AMD Developer Hackathon ACT III` | proposed 6.12.2026 |
+| 4.22 | Entries 1 and 2, event lines (V7's timeline) | `Since AI 2026 · Turku` and `AMD Developer Hackathon ACT III` | **decided 6.12.2026 (BG.2)** |
+| 4.23 | The five pictures' alt texts | the team: `The GridGuard team: four men wearing event lanyards, side by side in front of the organiser's backdrop`; the still: `GridGuard's control room: counts of spans with a change, explained and unexplained, a maintenance queue, and a map with one power line drawn in grey with green and red marks`; the Since AI certificate: `A dark certificate of achievement from Since AI 2026, made out to Petri Korhonen: place 3 in Elisa's challenge for Silent context, Turku, 6 to 8 November 2026`; the title frame: `The title frame of the As Prescribed demo: its name and one sentence on a dark green ground, and three cards marked supported, conflict and proposal`; the AMD certificate: `A dark blue certificate of completion for the AMD Developer Hackathon ACT III, awarded to Petri Korhonen` | **decided 6.12.2026 (BG.4)**: the team's alt names the team (my proposal, chosen), the other four as in the mockup |
 
 Checked for 4.4 to 4.11 on 11.11.2026, from Atlas `SINCEAI-2026-HACKATHON-TAKEAWAY` v1 and the
 `as-prescribed` system description, and from GitHub:
@@ -1620,3 +1621,20 @@ says today, and the proposals verbatim.
 Built into `index.html` and `docs/facts.json` the same day. Not asked: Salpa's state tag `venture` (kept, the
 scale's word for a venture that is not a product yet) and SpectralForge's `codec-damaged`, which the reading
 found to hold in the narrow sense the product's documents give it.
+
+### Round BG, section 04: what the timeline still had as proposals (6.12.2026)
+
+Asked when the timeline was built into `index.html` (branch `claude/v7-timeline`), with captures of the built
+section at 1440 and 375 px beside the boxes. These four were shown in the mockup during round AZ and not asked
+then. Petri chose the recommended option in all four. The boxes carried the labels BD.1 to BD.4: the letter was
+read from `origin` and its open branches first, but the session deciding the §03 wordings at the same time had not
+pushed yet, and its rounds BD to BF (above) reached `main` first. The record uses BG (LESSONS 6.12.2026).
+
+| # | Question | Decision |
+|---|---|---|
+| BG.1 | The CASSINI entry's date (4.12) | **`29 Nov 2026`**, the day of the result, as the other two entries carry the last day of their event. Not chosen: `27 to 29 Nov 2026` |
+| BG.2 | The event lines above the three headings (4.13, 4.22) | **as proposed**: `12th CASSINI Hackathon · Espoo`, `Since AI 2026 · Turku`, `AMD Developer Hackathon ACT III`. The edition and the place are from the organiser's page (read 6.12.2026). Not chosen: no event lines |
+| BG.3 | The CASSINI entry's link (4.16) | **the pill `Try the demo ↗` to `https://gridguard.sunrisesoftware.app`**. Not chosen: a pill to the organiser's result page; no link |
+| BG.4 | The five pictures' alt texts (4.23) | **the team's alt names the team** (my proposal, chosen): `The GridGuard team: four men wearing event lanyards, side by side in front of the organiser's backdrop`; the other four as in the mockup. Not chosen: all five as in the mockup |
+
+With these every text of the timeline is decided (items 4.1 to 4.23).

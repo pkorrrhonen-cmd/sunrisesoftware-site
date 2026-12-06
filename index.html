@@ -475,15 +475,53 @@ html:not(.js) .gcard{scroll-snap-align:start}
   .car-detail{grid-template-columns:1fr;gap:20px;padding:22px 20px 24px}
   .car-names{display:none}
 }
-/* ---------- §04 Recent: dated entries, newest first (the SEED, section 3.6) ---------- */
-.recent{list-style:none;margin-top:40px;border-top:1px solid var(--rule);max-width:980px}
-.entry{display:grid;grid-template-columns:140px 1fr;gap:24px;padding:28px 0 30px;border-bottom:1px solid var(--rule)}
-.entry .when{font:12px var(--mono);letter-spacing:.06em;color:var(--text-meta);padding-top:9px}
-.entry h3{font-size:clamp(22px,2.4vw,30px);line-height:1.12;margin:0 0 10px}
-.entry p{max-width:62ch;color:var(--text-2);font-weight:300;font-size:15.5px}
-.entry .pill{display:inline-block;margin-top:16px;text-decoration:none;background:var(--paper);color:var(--text);font:500 12px var(--sans);padding:8px 13px;border-radius:999px;box-shadow:0 12px 26px -14px rgba(0,0,0,.45),0 0 0 1px var(--rule);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
-.entry .pill:hover{transform:translateY(-2px);box-shadow:0 16px 30px -14px rgba(0,0,0,.5),0 0 0 1px var(--rule-strong)}
-@media(max-width:900px){.entry{grid-template-columns:1fr;gap:6px}.entry .when{padding-top:0}}
+/* ---------- §04 Recent, the timeline: dated entries, newest first, on a line the sun travels (the SEED, section 3.7) ----------
+   As written here the line is full, every node is lit and the cards lie flat: that is the page without its script,
+   with reduced motion and in static capture. The script marks the list .live only when the page moves. */
+.tl-sec>.wrap{z-index:1}
+.tl-sec .l-sun{left:auto;right:4%;top:8%}
+.tl-sec .l-sea{left:10%;bottom:6%}
+.tl{position:relative;margin-top:46px;max-width:1060px;--x:148px;--node:33px}
+.tl ol{list-style:none}
+.tl::before{content:'';position:absolute;left:var(--x);top:10px;bottom:34px;width:1px;background:var(--rule-strong)}
+.tl-fill{position:absolute;left:var(--x);top:10px;bottom:34px;width:1px;background:linear-gradient(180deg,var(--sun),var(--sun-deep));transform-origin:top;pointer-events:none}
+.tl-sun{display:none;position:absolute;left:var(--x);top:10px;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--sun);pointer-events:none;z-index:2;
+  box-shadow:0 0 0 5px rgba(232,165,78,.18),0 0 22px rgba(232,165,78,.85);transform:translate3d(0,var(--tly,0px),0);will-change:transform}
+.tl-item{position:relative;display:grid;grid-template-columns:var(--x) minmax(0,1fr);padding-bottom:30px}
+.tl-item time{font:12px var(--mono);letter-spacing:.06em;color:var(--text-meta);padding-top:31px}
+.tl-item::before{content:'';position:absolute;left:var(--x);top:var(--node);width:9px;height:9px;margin-left:-5px;border-radius:50%;z-index:1;
+  background:var(--sun);border:1px solid var(--sun-deep);box-shadow:0 0 0 4px rgba(232,165,78,.18);transition:background .5s,border-color .5s,box-shadow .5s}
+.tl.live .tl-fill{transform:scaleY(var(--tl,0))}
+.tl.live .tl-sun{display:block}
+.tl.live .tl-item:not(.reached)::before{background:var(--base);border-color:var(--rule-strong);box-shadow:none}
+.tl-card{margin-left:38px;padding:26px 30px 28px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:start;border-radius:20px}
+.tl.live .tl-card{transform:perspective(1400px) rotateX(calc((1 - var(--e,1)) * 9deg)) translateY(calc((1 - var(--e,1)) * 44px));opacity:calc(.25 + var(--e,1) * .75);transform-origin:50% 100%}
+.tl-card .ev{display:inline-flex;align-items:center;gap:8px;font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--text-2);margin-bottom:12px}
+.tl-card .ev i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 3px rgba(232,165,78,.2)}
+.tl-card h3{font-size:clamp(22px,2.4vw,30px);line-height:1.12;margin:0 0 10px}
+.tl-card p{max-width:60ch;color:var(--text-2);font-weight:300;font-size:15.5px}
+.tl-card .pill{display:inline-block;margin-top:16px;text-decoration:none;background:var(--paper);color:var(--text);font:500 12px var(--sans);padding:8px 13px;border-radius:999px;box-shadow:0 12px 26px -14px rgba(0,0,0,.45),0 0 0 1px var(--rule);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.tl-card .pill:hover{transform:translateY(-2px);box-shadow:0 16px 30px -14px rgba(0,0,0,.5),0 0 0 1px var(--rule-strong)}
+.tl-media{display:grid;justify-items:start;align-content:start;width:240px;padding-top:6px}
+/* a picture of an entry: a small tilted card that opens in the lightbox, a button so that the keyboard reaches it */
+.tl-pic{all:unset;box-sizing:border-box;display:block;position:relative;cursor:zoom-in;width:206px;border-radius:8px;overflow:hidden;background:var(--paper-2);
+  box-shadow:0 22px 34px -22px rgba(36,59,74,.65),0 0 0 1px rgba(32,48,60,.14);transform:rotate(-2.5deg);transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.tl-pic img{display:block;width:100%;height:auto;pointer-events:none}
+.tl-pic+.tl-pic{margin:-20px 0 0 34px;transform:rotate(2deg)}
+.tl-pic.paper{width:188px}
+.tl-pic.tall{width:128px}
+.tl-pic.tall:not(:first-child){margin:-34px 0 0 98px}
+.tl-pic:hover,.tl-pic:focus-visible{transform:rotate(0deg) scale(1.05);z-index:2;box-shadow:0 30px 44px -22px rgba(36,59,74,.7),0 0 0 1px rgba(32,48,60,.2)}
+.tl-pic:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
+@media(max-width:999px){
+  .tl{--x:7px;--node:3px}
+  .tl-item{grid-template-columns:minmax(0,1fr);padding-left:30px}
+  .tl-item time{padding-top:0;margin-bottom:10px}
+  .tl-card{margin-left:0;grid-template-columns:minmax(0,1fr);gap:18px;padding:22px 20px 24px}
+  .tl-media{display:flex;align-items:flex-start;gap:12px;width:auto;padding-top:0}   /* an entry's two pictures stay side by side on a phone, each at its own height */
+  .tl-pic,.tl-pic.paper{flex:1 1 0;width:auto;max-width:150px}.tl-pic.tall{flex:0 0 104px}
+  .tl-pic+.tl-pic,.tl-pic.tall:not(:first-child){margin:0}
+}
 
 /* ---------- Cryo chamber: SF3D behind a button (Petri 18.9.) ---------- */
 .cryo-head{position:relative;z-index:1;padding:clamp(56px,7vw,90px) 0 0}
@@ -923,29 +961,63 @@ html:not(.js) .gcard{scroll-snap-align:start}
   </div>
 </section>
 
-<!-- ============ §04 Recent (the SEED, section 2; copy-v4-pages.md items 4.1 to 4.11) ============ -->
-<section class="sec" id="recent">
+<!-- ============ §04 Recent, the timeline (the SEED, section 3.7; copy-v4-pages.md items 4.1 to 4.22) ============ -->
+<section class="sec tl-sec" id="recent">
+  <div class="lights" aria-hidden="true"><i class="l-sun"></i><i class="l-sea"></i></div>
   <div class="wrap">
+    <span class="ghost" aria-hidden="true">04</span>
     <span class="num" data-reveal>§04 · Recent</span>
     <h2 class="words" data-reveal data-split>What I have been building, with dates.</h2>
-    <ol class="recent">
-      <li class="entry" data-reveal>
-        <time class="when" datetime="2026-11-08">8 Nov 2026</time>
-        <div class="what">
-          <h3>Third of fifteen at Since AI 2026</h3>
-          <p>Elisa's challenge in Turku, built alone over three days with AI tools. Silent context reads a maintenance conversation and binds every claim to the words it came from, with two clocks on each one, so you can ask what was known at any moment. The code is public.</p>
-          <a class="pill" href="/silent-context/">Read the whole thing ↗</a>
-        </div>
-      </li>
-      <li class="entry" data-reveal>
-        <time class="when" datetime="2026-10-18">18 Oct 2026</time>
-        <div class="what">
-          <h3>As Prescribed, for the AMD Developer Hackathon</h3>
-          <p>Five days on the health track. It turns a physiotherapy session into the patient's home program in the patient's own language, and it checks the therapist's prescription rather than the patient: every line is traced back to the words in the session, checked against the restrictions already on file, and translated back before anyone sees it. A conflict stops the program. Synthetic data only. The code is public, and so is the demo.</p>
-          <a class="pill" href="https://asprescribed.sunrisesoftware.app">Try the demo ↗</a>
-        </div>
-      </li>
-    </ol>
+    <div class="tl" id="tl">
+      <i class="tl-fill" aria-hidden="true"></i>
+      <i class="tl-sun" aria-hidden="true"></i>
+      <ol>
+        <li class="tl-item">
+          <time datetime="2026-11-29">29 Nov 2026</time>
+          <article class="tl-card glass">
+            <div>
+              <span class="ev"><i></i>12th CASSINI Hackathon · Espoo</span>
+              <h3>GridGuard, second place at the CASSINI Hackathon in Finland</h3>
+              <p>One weekend in Espoo, every line written there. GridGuard watches the power grid's line corridors on every free satellite pass. Public registers explain the changes that are already known, so a crew or a paid satellite image is used only where nothing explains a change. Of the teams on Fingrid's challenge, ours was placed first. I built the data and the engine, Janne Piiroinen the service and the interface, and Timo Oiva and Sami Malmi the pitch.</p>
+              <a class="pill" href="https://gridguard.sunrisesoftware.app">Try the demo ↗</a>
+            </div>
+            <div class="tl-media">
+              <button class="tl-pic" type="button" data-zoom data-cap="The GridGuard team at the CASSINI Hackathon · Espoo" data-full="images/recent-cassini-team.webp"><img src="images/recent-cassini-team-420.webp" width="420" height="266" alt="The GridGuard team: four men wearing event lanyards, side by side in front of the organiser's backdrop" loading="lazy" draggable="false"></button>
+              <button class="tl-pic" type="button" data-zoom data-cap="gridguard.sunrisesoftware.app · the control room" data-full="images/recent-gridguard-control-room.webp"><img src="images/recent-gridguard-control-room-420.webp" width="420" height="262" alt="GridGuard's control room: counts of spans with a change, explained and unexplained, a maintenance queue, and a map with one power line drawn in grey with green and red marks" loading="lazy" draggable="false"></button>
+            </div>
+          </article>
+        </li>
+        <li class="tl-item">
+          <time datetime="2026-11-08">8 Nov 2026</time>
+          <article class="tl-card glass">
+            <div>
+              <span class="ev"><i></i>Since AI 2026 · Turku</span>
+              <h3>Third of fifteen at Since AI 2026</h3>
+              <p>Elisa's challenge in Turku, built alone over three days with AI tools. Silent context reads a maintenance conversation and binds every claim to the words it came from, with two clocks on each one, so you can ask what was known at any moment. The code is public.</p>
+              <a class="pill" href="/silent-context/">Read the whole thing ↗</a>
+            </div>
+            <div class="tl-media">
+              <button class="tl-pic paper" type="button" data-zoom data-cap="Since AI 2026 · certificate of achievement" data-full="images/recent-since-ai-certificate.webp"><img src="images/recent-since-ai-certificate-380.webp" width="380" height="269" alt="A dark certificate of achievement from Since AI 2026, made out to Petri Korhonen: place 3 in Elisa's challenge for Silent context, Turku, 6 to 8 November 2026" loading="lazy" draggable="false"></button>
+            </div>
+          </article>
+        </li>
+        <li class="tl-item">
+          <time datetime="2026-10-18">18 Oct 2026</time>
+          <article class="tl-card glass">
+            <div>
+              <span class="ev"><i></i>AMD Developer Hackathon ACT III</span>
+              <h3>As Prescribed, for the AMD Developer Hackathon</h3>
+              <p>Five days on the health track. It turns a physiotherapy session into the patient's home program in the patient's own language, and it checks the therapist's prescription rather than the patient: every line is traced back to the words in the session, checked against the restrictions already on file, and translated back before anyone sees it. A conflict stops the program. Synthetic data only. The code is public, and so is the demo.</p>
+              <a class="pill" href="https://asprescribed.sunrisesoftware.app">Try the demo ↗</a>
+            </div>
+            <div class="tl-media">
+              <button class="tl-pic" type="button" data-zoom data-cap="As Prescribed · the demo video's title frame" data-full="images/recent-as-prescribed-title.webp"><img src="images/recent-as-prescribed-title-420.webp" width="420" height="236" alt="The title frame of the As Prescribed demo: its name and one sentence on a dark green ground, and three cards marked supported, conflict and proposal" loading="lazy" draggable="false"></button>
+              <button class="tl-pic tall" type="button" data-zoom data-cap="AMD Developer Hackathon ACT III · certificate of completion" data-full="images/recent-amd-act3-certificate.webp"><img src="images/recent-amd-act3-certificate-260.webp" width="260" height="292" alt="A dark blue certificate of completion for the AMD Developer Hackathon ACT III, awarded to Petri Korhonen" loading="lazy" draggable="false"></button>
+            </div>
+          </article>
+        </li>
+      </ol>
+    </div>
   </div>
 </section>
 
@@ -1431,10 +1503,33 @@ html:not(.js) .gcard{scroll-snap-align:start}
     if (i !== cur) { e.preventDefault(); e.stopPropagation(); go(i); }
   }, true);
 
+  /* ---------- §04: the timeline ----------
+     The line fills down to where the reader is, with the sun at the end of the fill; a node lights when the sun
+     reaches it, and each card tilts up into place as it is scrolled to. Only when the page moves: without .live
+     the styles show the line full, every node lit and the cards flat. */
+  const tl = document.getElementById('tl');
+  const tlItems = tl ? Array.from(tl.querySelectorAll('.tl-item')).map(li => ({ li, card: li.querySelector('.tl-card') })) : [];
+  if (tl && MOVE) tl.classList.add('live');
+  function tlUpdate() {
+    if (!tl) return;
+    const r = tl.getBoundingClientRect(), vh = innerHeight;
+    if (r.bottom < -100 || r.top > vh + 100) return;
+    const len = Math.max(1, r.height - 44);   /* the line runs from 10 px under the list's top to 34 px above its end */
+    const y = clamp(vh * 0.52 - (r.top + 10), 0, len);
+    const node = innerWidth >= 1000 ? 33 : 3;   /* a node's place on its entry: --node in the styles */
+    tl.style.setProperty('--tl', (y / len).toFixed(4));
+    tl.style.setProperty('--tly', `${y.toFixed(1)}px`);
+    tlItems.forEach(it => {
+      const ir = it.li.getBoundingClientRect();
+      it.li.classList.toggle('reached', ir.top + node - (r.top + 10) <= y + 2);
+      it.card.style.setProperty('--e', smooth(0, 1, (vh * 0.97 - ir.top) / (vh * 0.42)).toFixed(3));
+    });
+  }
+
   /* the page's own scroll loop calls this (update, above); a change of size lays the stage, the carousel and the rail out again */
   let laidW = 0, laidH = 0;
   /* a screen that changed size without a resize event is laid out again before anything is drawn on it */
-  v7 = p => { if (innerWidth !== laidW || innerHeight !== laidH) { relayout(); return; } railUpdate(p); if (!MOVE) return; stageUpdate(); ghostUpdate(); };
+  v7 = p => { if (innerWidth !== laidW || innerHeight !== laidH) { relayout(); return; } railUpdate(p); if (!MOVE) return; stageUpdate(); ghostUpdate(); tlUpdate(); };
   const relayout = () => { laidW = innerWidth; laidH = innerHeight; layoutStage(); carLayout(); railLayout(); onScroll(); };
   addEventListener('resize', relayout);
   addEventListener('load', relayout);
@@ -1486,7 +1581,10 @@ html:not(.js) .gcard{scroll-snap-align:start}
   const lb = document.getElementById('lightbox'), lbImg = document.getElementById('lightboxImg'), lbCap = document.getElementById('lightboxCap');
   document.addEventListener('click', e => {
     const z = e.target.closest('[data-zoom]');
-    if (z) { const img = z.querySelector('img'); if (!img) return; lbImg.src = z.dataset.full || img.src; lbCap.textContent = z.dataset.cap || ''; lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false'); return; }
+    if (z) { const img = z.querySelector('img'); if (!img) return;
+      /* a full picture that does not arrive leaves the small one, which the page already has */
+      lbImg.onerror = z.dataset.full ? () => { lbImg.onerror = null; lbImg.src = img.currentSrc || img.src; } : null;
+      lbImg.src = z.dataset.full || img.src; lbCap.textContent = z.dataset.cap || ''; lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false'); return; }
     if (e.target === lb || e.target === lbImg) { lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); }
   });
   addEventListener('keydown', e => { if (e.key === 'Escape') { lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); } });
