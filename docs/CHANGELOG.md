@@ -3,6 +3,30 @@
 Sessiokohtainen muutosloki, uusin ensin. Tila on `BUILD_INFO.json`:ssa, avoimet asiat sen
 `next`-listassa, päätökset `decisions/`-kansiossa. Tämä tiedosto kertoo mitä tehtiin ja miksi.
 
+## Sessio 14, deploy (6.12.2026): heron muutos livenä (PR #47)
+
+**Deploy:** PR #47 squash-mergetty Petrin sanalla ("Mergeä #47") 18:08:04Z (`2ceed72`), Site checks ja Cloudflare
+Pages vihreinä. Livenä 18:08:21Z. Sekuntia myöhemmin tehty haku sai vielä edellisen sivun toiselta
+reunapalvelimelta; muutaman minuutin päästä kolme hakua kolmesta kantoi muutoksen.
+
+**Todennettu livestä:** etusivu eroaa mainista vain analytiikkaskriptillä, `sitemap.xml` on tavulleen mainin, neljä
+alasivua eroavat kahdella rivillä kuten ennenkin. Pakotettu koe liveosoitteessa
+(`docs/mockups/hero-lcp/lcp-forced.py`, kahdeksan latausta kutakin): kuva heti: ingressi seitsemän kertaa ja otsikko
+kerran; kuva 0,6 s ja 1,5 s myöhässä: ingressi 8/8 kummassakin. Muotokuva ei ollut suurin piirros yhdessäkään 24
+latauksesta ja päätyi näkyväksi jokaisessa. Heron seitsemän tilannetta toimivat livessä, ja näyttämö videoineen
+toimii kaikilla koilla kuten ennen muutosta.
+
+**Mitattu livestä (Lighthouse 13.7.0 mobiili, kuusi ajoa):** 100/100/100/100, FCP ja LCP 1,06 to 1,16 s, CLS 0
+kaikissa kuudessa.
+
+**Tiedossa ja jätetty ennalleen:** otsikko voi olla suurin piirros, jos selain pudottaa ruutuja sanojen noustessa
+(kerran 24 pakotetusta latauksesta livessä, noin 0,6 s:ssa; ei kertaakaan päivän 75 Lighthouse-ajossa
+Cloudflaressa). Kierroksen vaihtoehto F sulkisi sen sanojen nousun hinnalla; Petrin ratkaistava, jos se näkyy
+mittauksessa.
+
+**Atlas:** `sw-sivusto.STATUS` v52. BUILD_INFO 5.20.3. Sivua ei muutettu tässä PR:ssä. Karusellisessiolle
+(oma haaransa) on kerrottu, että main siirtyi ja että se yhdistää mainin ennen omaa PR:äänsä.
+
 ## Sessio 14, heron suurin piirros (6.12.2026): kierros BA.1, muotokuvan häivytys odottaa kuvaa
 
 **Petri:** "Näytä vaihtoehdot". V7:n mittauksessa löytynyt heron satunnainen hidas LCP (99 pistettä, 1,7 to 2,2 s)
