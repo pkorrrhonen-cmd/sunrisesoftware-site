@@ -236,7 +236,7 @@ nav.on-sea .links a.cta{border-color:rgba(255,253,249,.35)}
 .words.in .w>span{transform:none}
 /* the portrait fades in once its image has arrived, not with the other reveals (round BA.1): an image that arrives in the
    middle of a fade is counted as the largest paint, late; one that is drawn while the figure is still clear is not */
-.js .portrait[data-reveal-img]{opacity:0;transform:translateY(20px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js .portrait[data-reveal-img]{opacity:0;transform:translateY(20px);transition:opacity .9s var(--ease),transform .9s var(--ease);will-change:opacity}   /* its own layer, so the clear figure is drawn */
 .portrait[data-reveal-img].in{opacity:1;transform:none}
 
 /* ---------- Hero (tighter than Flow 1) ---------- */
@@ -1024,9 +1024,11 @@ h3{font-family:var(--display);font-weight:400;font-size:clamp(28px,3.2vw,42px);l
     const showPortrait = () => portraitFig.classList.add('in');
     if (!MOVE) showPortrait();
     else {
+      /* arrived is not yet drawn: wait until the image is decoded, then two frames, so its first drawing is the clear one */
       const afterDrawn = () => requestAnimationFrame(() => requestAnimationFrame(showPortrait));
-      if (pimg.complete && pimg.naturalWidth) afterDrawn();
-      else { pimg.addEventListener('load', afterDrawn, { once: true }); pimg.addEventListener('error', showPortrait, { once: true }); }
+      const decoded = () => (pimg.decode ? pimg.decode().catch(() => {}) : Promise.resolve()).then(afterDrawn);
+      if (pimg.complete && pimg.naturalWidth) decoded();
+      else { pimg.addEventListener('load', decoded, { once: true }); pimg.addEventListener('error', showPortrait, { once: true }); }
     }
   }
 

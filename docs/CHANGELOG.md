@@ -30,6 +30,17 @@ ilman JavaScriptiä. Lighthouse paikallisesti, nykyinen ja rakennettu vuorotelle
 100/100/100/100 ja ingressi suurimpana piirroksena kaikissa kahdessatoista (hidasta ajoa ei sattunut tähän erään
 kummallekaan). Varsinainen todiste on PR:n esikatselu Cloudflaressa, joka mitataan ennen mergeä.
 
+**Esikatselussa (PR #47):** otanta ei erottanut sivuja: nykyinen julkaisu ja esikatselu vuorotellen, 14 ajoa
+kumpaakin, olivat kaikki puhtaita (LCP 1,06 to 1,19 s, ingressi, 100, CLS 0). Siksi kilpailu pakotettiin: muotokuvan
+kuvaa viivästettiin ja selaimen omat `largest-contentful-paint`-merkinnät luettiin. Nykyinen julkaisu laskee
+muotokuvan aina, kun kuva on myöhässä (0,74 s ja 1,66 s viiveillä 0,6 s ja 1,5 s): syy on näytetty, ei päätelty.
+Ensimmäinen rakennus sulki sen mutta avasi pienemmän aukon: jo saapunut mutta purkamaton kuva piirtyi ensimmäisen
+kerran häivytyksen alettua (muotokuva kahdessa latauksessa kolmesta, kun kuva tuli heti). **Tarkennus:** häivytys
+odottaa kuvan purkua (`img.decode()`), ja läpinäkyvä kuvio on omalla tasollaan (`will-change: opacity`).
+Tarkennettuna ingressi oli suurin piirros 18 latauksessa 18:sta (kuva heti, 0,6 s ja 1,5 s myöhässä). Yksi
+paikallinen ajo kuorman alla, kun karusellisessio mittasi samalla koneella, näytti otsikon ja kerran muotokuvan
+sekunteja myöhässä; hiljaisella koneella toistettuna ei.
+
 **Mitä muutos ei tee:** se ei tuo muotokuvaa ihmiselle aiemmin. Se poistaa mittauksesta sattuman. SEED v5.1.0
 kohdat 3.3 ja 5.5. BUILD_INFO 5.20.0.
 
