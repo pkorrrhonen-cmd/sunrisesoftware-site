@@ -3,6 +3,31 @@
 Sessiokohtainen muutosloki, uusin ensin. Tila on `BUILD_INFO.json`:ssa, avoimet asiat sen
 `next`-listassa, päätökset `decisions/`-kansiossa. Tämä tiedosto kertoo mitä tehtiin ja miksi.
 
+## Sessio 14, deploy (6.12.2026): §03:n sanamuodot livenä (PR #53)
+
+**Deploy:** PR #53 squash-mergetty Petrin sanalla ("Mergeä #53") 19:33:38Z (`d0475e2`), Site checks ja Cloudflare
+Pages vihreinä. Livenä 19:33:59Z. Ennen mergeä esikatselu `a5b51341.sunrisesoftware-site.pages.dev` verrattiin
+haaraan (etusivu erosi vain analytiikkaskriptillä), ja neljä muuttunutta korttia paneeleineen katsottiin siitä
+erillisellä Edgellä 1440 ja 375 px:n leveydellä. Käsin esikatselua ei selattu.
+
+**Todennettu livestä:** etusivu eroaa mainista vain analytiikkaskriptillä, `sitemap.xml` on tavulleen mainin ja
+neljä alasivua eroavat kahdella rivillä (analytiikka, kuten ennenkin). Kaikki kymmenen uutta sanamuotoa ovat
+sivulla, TilastoSillan yksirivinen myös rakenteisessa datassa, ja seitsemän vanhaa on poissa (`eight-plus`,
+`four-season`, `No outbound connection`, `August 2026`, `every device`,
+`Finnish defence subcontractors first`). Neljä muuttunutta korttia liveosoitteessa erillisellä Edgellä 1440 ja
+375 px:n leveydellä: tekstit paikallaan, puhelimella `innerWidth` 375, ei konsolivirheitä. Lighthousea ei ajettu
+tekstimuutokselle; viimeisin mittaus on PR #49:n jälkeen.
+
+**Profiili-README:** Salpan rivi on `docs/facts.json`:ssa kortin sanoin (BF.3), joten `check-site --readme`
+näyttää yhden eron, kunnes README-taulukko on kirjoitettu uudelleen ja pushattu profiilirepoon. Se tehdään
+Petrin sanalla.
+
+**Atlaksen peili:** `sw-sivusto.STATUS` v56. BUILD_INFO 5.21.5. Sivua ei muutettu tässä PR:ssä.
+
+**Seuraavaksi:** profiili-READMEn taulukko Petrin sanalla, sitten §04:n aikajana kuvineen. Petrin päätettävänä
+yhä: vanhojen kuvaosoitteiden purge ja `source-assets/spectralforge.png`. Katsottavaksi: lasin kiiltoviiva
+vaalentaa karusellin paneelin otsikkoa ja kappaleen alkua.
+
 ## Sessio 14, §03:n sanamuodot (6.12.2026): kierrokset BD, BE ja BF
 
 **Tausta:** karusellin faktaluku (6.12.2026) asetti viiden §03:n kortin sanamuotoja epäilykseen, ja Petri päätti
