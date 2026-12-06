@@ -3,6 +3,41 @@
 Sessiokohtainen muutosloki, uusin ensin. Tila on `BUILD_INFO.json`:ssa, avoimet asiat sen
 `next`-listassa, päätökset `decisions/`-kansiossa. Tämä tiedosto kertoo mitä tehtiin ja miksi.
 
+## Sessio 14, kierros BB (6.12.2026): §02:n näyttämön sirut kortin alle ja Luviamon ensimmäinen virke
+
+Näyttämön rakentamisesta jäi Petrille kolme asiaa (`BUILD_INFO.next`): vasen siru oli videon kuvan päällä, ja
+faktatarkistus oli nostanut kaksi sanamuotoa. Petri pyysi kierroksen ("Aloita kierros BB") ja päätti kaikki
+kolme laatikoilla suosituksen mukaan. Kierros on kirjattu `docs/design/look-2026-12.md`:hen (Round BB).
+
+**BB.1, sirun paikka: C, kaksi alempaa sirua kortin alle.** Vasen siru oli kortin vasemmassa reunassa viidenneksen
+korkeudella ja peitti 5200 to 7900 px² kuvasta: Luviamon videon tekstitysrivin alun ja Somnuksen ja Atlaksen
+videoiden piirrettyä tekstiä. Kolme vaihtoehtoa kuvattiin rakennetulta sivulta (1440x900, vertailukuva
+`docs/mockups/flow-5/rounds/round-BB-chips.jpg`) ja mitattiin jokaisella näyttämökoolla. Valitussa vasen siru
+on kortin alareunalla ja kolmas rivin alempana (`left:-14px;bottom:-18px` ja `right:7%;bottom:-60px`), koska
+Somnuksen kaksi sirua ovat yhdessä korttia leveämmät. Vaihtoehto B (ylemmäs vasempaan reunaan) olisi vain
+siirtänyt peiton kuvan keskelle.
+
+**BB.2, Luviamon ensimmäinen virke: luku pois, verbit jäävät.** Ennen: `Five rooms: ideate, plan, produce,
+publish, track. A single platform that learns ...`. Nyt: `Ideate, plan, produce, publish, track: one platform
+that learns the brand voice and carries it through the whole lifecycle, publishing to Facebook, Instagram and
+newsletters. Built for Nordic small businesses.` (ehdotukseni, valittu). Luettu luviamo.appin englanninkieliseltä
+sivulta 6.12.2026: pääotsikko luettelee yhä viisi verbiä, ja ominaisuusosio sanoo `Six modules, one login.`
+(Ideate, Plan, Produce, Publish, Messaging, Track). "Rooms" oli tämän sivun oma sana. `copy-v3.md` kohta 2.23.
+
+**BB.3, Somnuksen viimeinen virke: ennallaan.** `In September 2026 its audio research became part of how
+MasterForge prepares a track.` on sama virke kuin kortilla pyörivän videon kohtauksessa 7 (AO.2) ja profiilin
+README:ssä (GH.19), ja sen perusta (spectralforge-api `tools/v19/README.md`: ääni-instrumentit kopioitiin
+Somnuksesta 29.8.2026) on ennallaan.
+
+**Tarkistettu paikallisesti:** `node scripts/check-site.mjs` vihreä (5 sivua, 12 tuotetta faktoja vasten), sivun
+skriptit jäsentyvät. Näyttämö mitattu 1920x1080, 1440x900, 1280x720 ja 1100x700, neljä tuotetta kullakin: alimman
+sirun ja tuoteviivan väli 31 to 46 px, yksikään siru ei osu viivaan, tekstiin, toiseen siruun eikä ikkunan
+reunaan, ei konsolivirheitä. Sama sovelluksen selainpaneelissa 1024x768: väli 66 px, ei osumia. Sarake (375x812, 1366x650 ja vähennetty liike): 12 sirua näkyvissä rivissä videon
+alla kuten ennen, ei vaakavieritystä. Ei vielä katsottu Cloudflaren esikatselusta eikä livestä.
+
+**Muut tiedostot:** SEED v5.1.0 kohta 3.7 (sirujen paikat), BUILD_INFO 5.20.4 (`next`: kaksi kohtaa suljettu).
+Mockupit `flow-1` to `flow-5` jäävät kierrostensa tallenteiksi vanhalla virkkeellä.
+
 ## Sessio 14, deploy (6.12.2026): heron muutos livenä (PR #47)
 
 **Deploy:** PR #47 squash-mergetty Petrin sanalla ("Mergeä #47") 18:08:04Z (`2ceed72`), Site checks ja Cloudflare

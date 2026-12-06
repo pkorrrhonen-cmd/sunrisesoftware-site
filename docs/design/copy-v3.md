@@ -91,7 +91,7 @@ order inside them is confirmed in the app-view round. Texts below are per produc
 | 2.20 | Status line | `Live · 2026 →` (one status scale; version dropped 20.9., adr.sws.015) | OK (edit 20.9.) |
 | 2.21 | Name | `Luviamo` | OK |
 | 2.22 | Tagline | `One brand voice. The whole marketing lifecycle: ideation, copy, visuals, scheduling, publishing and measurement in one place.` (the tool classes named instead of an unanchored count, feedback item 12) | OK (edit 19.9.) |
-| 2.23 | Body | `Five rooms: ideate, plan, produce, publish, track. A single platform that learns the brand voice and carries it through the whole lifecycle, publishing to Facebook, Instagram and newsletters. Built for Nordic small businesses.` | OK (edit 18.9.: no billing mention) |
+| 2.23 | Body | `Ideate, plan, produce, publish, track: one platform that learns the brand voice and carries it through the whole lifecycle, publishing to Facebook, Instagram and newsletters. Built for Nordic small businesses.` | OK (edit 18.9.: no billing mention; edit 6.12., round BB.2: the count `Five rooms` left, because Luviamo's own page names six modules and "rooms" was this page's word) |
 | 2.24 | Spec strip | `Brand voice, learned once` / `Facebook · Instagram · newsletters` / `Solo · Team · Business` (no tech names) | OK (edit 18.9.) |
 | 2.25 | Button | `luviamo.app →` | OK |
 | **Atlas** | | | |
