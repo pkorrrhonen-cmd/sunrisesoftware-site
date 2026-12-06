@@ -2,6 +2,66 @@
 
 Opitut virheet ja estosäännöt, jotta niitä ei toisteta. Uusin ensin.
 
+## 6.12.2026: main haettiin vain session alussa, ja se liikkui kesken työn
+
+**Mitä tapahtui:** Karuselli-sessio haki mainin alussa (`ff4f214`) ja työskenteli sen päällä useita tunteja. Sillä
+välin main sai heron muutoksen (PR #47), jonka päätöskierros oli BA. Sessio kysyi Petriltä omat neljä asiaansa
+samalla kirjaimella BA, mittasi sivun vanhaa mainia vasten ja pyysi commit-luvan. Liikkunut main huomattiin vasta
+commitin alla. Mitään ei ehditty viedä: haara sovitettiin uuden mainin päälle, kierros nimettiin kirjauksissa
+BB:ksi, ja tarkistukset ja mittaus tehtiin uudelleen. Sama virhetyyppi kirjattiin 15.11.2026 päätösnumeroista.
+
+**Estosääntö:**
+- `git fetch origin` ajetaan uudelleen ennen jokaista päätöskierrosta, ennen mittausta ja ennen commit-kysymystä,
+  ei vain session alussa. Jos main on liikkunut, haara sovitetaan sen päälle ennen kuin mitään kysytään tai mitataan.
+- Kierroksen kirjain ja päätösnumero varataan mainilta ja avoimilta haaroilta sillä hetkellä luettuna.
+
+## 6.12.2026: vertailtavat sivut tarjoiltiin eri levyiltä, ja huono ajo näytti sivun vialta
+
+**Mitä tapahtui:** V7:n toisen osan mittauksessa rakennettu sivu tarjoiltiin työpuusta ja main väliaikaiskansiosta,
+jotka ovat eri levyillä. Ensimmäisessä erässä yksi rakennetun sivun seitsemästä ajosta oli huono (FCP 2,6 s), ja
+ajoin samaan aikaan itse kuvanrajausta ja skriptejä. Toisessa erässä, jonka aikana mitään muuta ei ajettu, kuusi
+rakennetun sivun kahdeksasta ajosta oli huonoja (suorituskyky 66 to 97, FCP jopa 3,9 s) ja mainin kaikki kahdeksan
+puhtaita. Se näytti karusellin aiheuttamalta. Ajon `network-requests` kertoi toista: rakennetun sivun dokumentti
+saapui 370 to 840 ms:ssa ja fontit 2,5 s:ssa, mainin 3 ms:ssa. Viive oli työpuuta tarjoilevan palvelimen
+vastauksissa, ei sivussa; sen syytä (levy, virustarkistus) ei selvitetty. Samasta paikasta samalla palvelimella
+tarjoiltuna rakennettu sivu ja main mittasivat saman.
+
+**Estosääntö:**
+- Vertailtavat sivut kopioidaan samaan paikkaan samalle levylle ja tarjoillaan samalla palvelimella. Työpuusta
+  suoraan tarjoiltu sivu ei ole vertailukelpoinen muualta tarjoillun kanssa.
+- Mittauserän aikana ei ajeta mitään muuta, ei omia skriptejä eikä kaappauksia.
+- Huonosta ajosta luetaan ensin `network-requests`: jos dokumentti tai fontit saapuvat hitaasti paikalliselta
+  palvelimelta, vika on mittausjärjestelyssä.
+
+## 6.12.2026: vertailuluku hyväksyttiin, vaikka se oli itse väärä
+
+**Mitä tapahtui:** Puhelintarkistus antoi rakennetulle sivulle `innerWidth 380` laitteella, jonka leveys on 375 px.
+Saman päivän aiempi oppi käski verrata lukua edellisen version lukuun, ja V6:n luvuksi oli kirjattu 380, joten luku
+näytti hyväksytyltä. Kukaan ei kysynyt, miksi 375 px:n ruutu antaa 380. Syy on heron muotokuvan hehkussa
+(`.portrait::before`, 120 % muotokuvan 320 px:stä): se ulottuu 4,5 px oikean reunan yli, ja sivu asetellaan 380 px
+leveäksi. Vika on ollut sivulla V6:sta asti.
+
+**Estosääntö:**
+- Puhelimella `innerWidth` on laitteen leveys. Edellisen version luku kertoo vain, onko vika uusi, ei sitä, onko
+  luku oikea.
+- Kun luku poikkeaa laitteen leveydestä, levittävä elementti haetaan (myös pseudoelementit ja muunnokset) ennen
+  kuin lukua käytetään vertailuna.
+
+## 6.12.2026: suurennos teki vanhan kuvan pikkutekstin luettavaksi
+
+**Mitä tapahtui:** Karusellissa keskimmäisen kortin kuva aukeaa lightboxiin täydessä koossaan. Laatikoissa samat
+kuvat näkyivät enintään 820 px leveinä. Kun kuvat katsottiin täydessä koossa, kahdesta löytyi tekstiä, joka ei
+kuulu sivulle: Ultra Gravelin kaappauksen paneelin otsikossa on build-merkkijono (adr.sws.015 pitää tuoteversiot
+poissa sivulta) ja SpectralForgen kaappauksen yläpalkissa kirjautuneen tilin sähköpostiosoite. Kuvat ovat olleet
+sivulla 18.9.2026 alkaen. Sääntö kuvan tekstin lukemisesta syntyi 14.11.2026, eikä sitä vanhempia kuvia luettu
+silloin uudelleen.
+
+**Estosääntö:**
+- Kun muutos näyttää olemassa olevan kuvan suurempana tai uudessa paikassa, kuvan jokainen teksti luetaan
+  uudelleen siinä koossa, jossa lukija sen näkee.
+- Kaappauksesta rajataan pois otsikko- ja tilirivit (versio, käyttäjätunnus, osoite) ennen kuin siitä tehdään
+  sivun kuva.
+
 ## 6.12.2026: otanta ei näyttänyt, toimiiko korjaus; pakotettu koe näytti syyn ja kaksi aukkoa
 
 **Mitä tapahtui:** heron myöhäistä muotokuvaa (kierros BA.1) yritettiin todentaa Lighthouse-otannalla: nykyinen

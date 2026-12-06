@@ -33,7 +33,7 @@ export function validateFacts(facts) {
   if (!Array.isArray(facts.groups) || facts.groups.length === 0) return ['docs/facts.json has no groups'];
   const seen = new Set();
   for (const g of facts.groups) {
-    if (!g.name || !['plate', 'drawer'].includes(g.place)) errors.push(`facts group ${JSON.stringify(g.name)}: needs a name and a place (plate or drawer)`);
+    if (!g.name || !['plate', 'card'].includes(g.place)) errors.push(`facts group ${JSON.stringify(g.name)}: needs a name and a place (plate or card)`);
     for (const p of g.products || []) {
       const at = `facts ${p.name || '(no name)'}`;
       if (!p.name) errors.push(`${at}: no name`);
@@ -66,23 +66,24 @@ export function parseStatus(text) {
 }
 
 // The products on the front page, in document order: the plates of section 02 under their group
-// labels and the drawers of section 03.
+// labels and the cards of section 03's carousel (the drawers until 6.12.2026, V7). A card carries
+// its year and its state in its mono row, the state behind a dot, and its name as the h3.
 export function readFrontPage(html) {
   const found = [];
   let group = null;
-  const re = /<div class="group"[^>]*>([^<]+)<\/div>|<span class="num"[^>]*>§03 · ([^<]+)<\/span>|<article class="(plate|drawer)[^"]*"[^>]*>([\s\S]*?)<\/article>/g;
+  const re = /<div class="group"[^>]*>([^<]+)<\/div>|<span class="num"[^>]*>§03 · ([^<]+)<\/span>|<article class="(plate|gcard)(?=[ "])[^"]*"[^>]*>([\s\S]*?)<\/article>/g;
   for (const m of html.matchAll(re)) {
     if (m[1] || m[2]) { group = strip(m[1] || m[2]); continue; }
-    const place = m[3];
+    const place = m[3] === 'plate' ? 'plate' : 'card';
     const block = m[4];
+    const name = block.match(/<h3[^>]*>([^<]+)<\/h3>/);
     if (place === 'plate') {
-      const name = block.match(/<h3[^>]*>([^<]+)<\/h3>/);
       const status = block.match(/<span class="status[^"]*"[^>]*>([\s\S]*?)<\/span>/);
       found.push({ name: name ? strip(name[1]) : null, group, place, status: status ? parseStatus(status[1]) : null, block });
     } else {
-      const head = block.match(/<span class="y">([^<]*)<\/span><span class="n">([^<]+)<small>([^<]*)<\/small><\/span>/);
-      const year = head ? parseStatus(head[1]).year : null;
-      found.push({ name: head ? strip(head[2]) : null, group, place, status: head ? { year, words: parseStatus(head[3]).words } : null, block });
+      const meta = block.match(/<div class="gcard-meta"[^>]*><span[^>]*>([^<]*)<\/span><span class="st[^"]*"[^>]*>([\s\S]*?)<\/span><\/div>/);
+      const year = meta ? parseStatus(meta[1]).year : null;
+      found.push({ name: name ? strip(name[1]) : null, group, place, status: meta ? { year, words: parseStatus(meta[2]).words } : null, block });
     }
   }
   return found;
@@ -170,38 +171,48 @@ export function readmeBlock(readme) {
   return { start: a, end: b + END.length, text: readme.slice(a, b + END.length) };
 }
 
-// The self-test. A small page with one plate group and one drawer, and facts for it; every case
-// names what it proves. check-site fails when any case gives the wrong answer.
+// The self-test. A small page with one plate group and one carousel card, and facts for it; every
+// case names what it proves. check-site fails when any case gives the wrong answer.
 export function selfTest() {
   const facts = {
     groups: [
       { name: 'Commercial products', place: 'plate', products: [
         { name: 'Alpha', state: 'Live', detail: 'paying customers', since: 2026, where: { label: 'alpha.app', href: 'https://alpha.app' }, text: 't', checked: 'c' },
       ] },
-      { name: 'Also in production', place: 'drawer', products: [
+      { name: 'Also in production', place: 'card', products: [
         { name: 'Beta', state: 'Closed beta', since: 2026, where: { label: 'beta.app', href: 'https://beta.app' }, text: 't', checked: 'c' },
       ] },
     ],
   };
-  const page = (alpha, beta, extra = '') => `<div class="group" data-reveal>Commercial products</div>
+  const plate = (alpha) => `<div class="group" data-reveal>Commercial products</div>
 <article class="plate"><div><span class="status" data-reveal><i></i>${alpha}</span><h3 data-reveal>Alpha</h3><a class="btn" href="https://alpha.app">alpha.app</a></div></article>
 <span class="num" data-reveal>§03 · Also in production</span>
-<article class="drawer"><button class="drawer-head"><span class="y">${beta[0]}</span><span class="n">Beta<small>${beta[1]}</small></span></button><a class="link" href="https://beta.app">beta.app</a></article>${extra}`;
+`;
+  const card = (name, year, state, link = '') => `<article class="gcard glass"><div class="gcard-media"><img src="images/x.webp" alt="x"></div><div class="gcard-body"><div class="gcard-meta"><span>${year}</span><span class="st"><i></i>${state}</span></div><h3>${name}</h3><p class="one">One line.</p></div><div class="gcard-more"><p>More.</p>${link}</div></article>`;
+  const betaLink = '<a class="link" href="https://beta.app">beta.app</a>';
+  const page = (alpha, beta, extra = '') => `${plate(alpha)}${card('Beta', beta[0], beta[1], betaLink)}${extra}`;
+  // the markup the page had until 6.12.2026: no longer read, so a page that still carries it has no Beta
+  const drawer = (beta) => `<article class="drawer"><button class="drawer-head"><span class="y">${beta[0]}</span><span class="n">Beta<small>${beta[1]}</small></span></button>${betaLink}</article>`;
   const withPending = JSON.parse(JSON.stringify(facts));
   withPending.groups[1].products[0].pending = { page_since: 2025, waits_for: 'self-test' };
-  const extraDrawer = '<article class="drawer"><button class="drawer-head"><span class="y">2026 →</span><span class="n">Gamma<small>live</small></span></button></article>';
+  const good = 'Live · paying customers · 2026 →';
   const cases = [
-    ['a page that matches its facts passes', facts, page('Live · paying customers · 2026 →', ['2026 →', 'closed beta']), 0],
+    ['a page that matches its facts passes', facts, page(good, ['2026 →', 'closed beta']), 0],
     ['the year written as &rarr; passes', facts, page('Live · paying customers · 2026 &rarr;', ['2026 &rarr;', 'closed beta']), 0],
+    ['a card whose state carries the live dot passes', facts, page(good, ['2026 →', 'closed beta']).replace('<span class="st">', '<span class="st live">'), 0],
     ['a plate with the wrong year fails', facts, page('Live · paying customers · 2024 →', ['2026 →', 'closed beta']), 1],
-    ['a drawer with the wrong state fails', facts, page('Live · paying customers · 2026 →', ['2026 →', 'beta']), 1],
+    ['a card with the wrong state fails', facts, page(good, ['2026 →', 'beta']), 1],
+    ['a card with the wrong year fails', facts, page(good, ['2025 →', 'closed beta']), 1],
+    ['a card without its mono row fails', facts, page(good, ['2026 →', 'closed beta']).replace(/<div class="gcard-meta">[\s\S]*?<\/div>/, ''), 1],
     ['a plate with a state word the facts do not have fails', facts, page('Live · paying customers · free · 2026 →', ['2026 →', 'closed beta']), 1],
-    ['a product on the page without a fact fails', facts, page('Live · paying customers · 2026 →', ['2026 →', 'closed beta'], extraDrawer), 1],
-    ['a fact missing from the page fails', facts, page('Live · paying customers · 2026 →', ['2026 →', 'closed beta']).replace(/<article class="drawer">[\s\S]*<\/article>/, ''), 1],
-    ['a plate that does not link its address fails', facts, page('Live · paying customers · 2026 →', ['2026 →', 'closed beta']).replace('href="https://alpha.app"', 'href="https://other.app"'), 1],
-    ['a pending old year passes as a note', withPending, page('Live · paying customers · 2026 →', ['2025 →', 'closed beta']), 0],
-    ['a pending record is stale once the page is fixed', withPending, page('Live · paying customers · 2026 →', ['2026 →', 'closed beta']), 1],
-    ['a pending record accepts only its own old year', withPending, page('Live · paying customers · 2026 →', ['2024 →', 'closed beta']), 1],
+    ['a product on the page without a fact fails', facts, page(good, ['2026 →', 'closed beta'], card('Gamma', '2026 →', 'live')), 1],
+    ['a fact missing from the page fails', facts, plate(good), 1],
+    ['the drawers of before V7 are not read as products', facts, `${plate(good)}${drawer(['2026 →', 'closed beta'])}`, 1],
+    ['a plate that does not link its address fails', facts, page(good, ['2026 →', 'closed beta']).replace('href="https://alpha.app"', 'href="https://other.app"'), 1],
+    ['a card that does not link its address fails', facts, page(good, ['2026 →', 'closed beta']).replace('href="https://beta.app"', 'href="https://other.app"'), 1],
+    ['a pending old year passes as a note', withPending, page(good, ['2025 →', 'closed beta']), 0],
+    ['a pending record is stale once the page is fixed', withPending, page(good, ['2026 →', 'closed beta']), 1],
+    ['a pending record accepts only its own old year', withPending, page(good, ['2024 →', 'closed beta']), 1],
   ];
   const broken = [];
   for (const [what, f, html, expected] of cases) {
