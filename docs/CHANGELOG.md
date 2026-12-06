@@ -18,13 +18,13 @@ sivulla, TilastoSillan yksirivinen myös rakenteisessa datassa, ja seitsemän va
 375 px:n leveydellä: tekstit paikallaan, puhelimella `innerWidth` 375, ei konsolivirheitä. Lighthousea ei ajettu
 tekstimuutokselle; viimeisin mittaus on PR #49:n jälkeen.
 
-**Profiili-README:** Salpan rivi on `docs/facts.json`:ssa kortin sanoin (BF.3), joten `check-site --readme`
-näyttää yhden eron, kunnes README-taulukko on kirjoitettu uudelleen ja pushattu profiilirepoon. Se tehdään
-Petrin sanalla.
+**Profiili-README:** Salpan rivi on `docs/facts.json`:ssa kortin sanoin (BF.3). README-taulukko kirjoitettiin
+siitä uudelleen (`node scripts/readme-facts.mjs`, yksi rivi muuttui) ja pushattiin profiilirepon mainiin Petrin
+sanalla (`3fa4eaf`). `check-site --readme` on taas vihreä.
 
 **Atlaksen peili:** `sw-sivusto.STATUS` v56. BUILD_INFO 5.21.5. Sivua ei muutettu tässä PR:ssä.
 
-**Seuraavaksi:** profiili-READMEn taulukko Petrin sanalla, sitten §04:n aikajana kuvineen. Petrin päätettävänä
+**Seuraavaksi:** §04:n aikajana kuvineen. Petrin päätettävänä
 yhä: vanhojen kuvaosoitteiden purge ja `source-assets/spectralforge.png`. Katsottavaksi: lasin kiiltoviiva
 vaalentaa karusellin paneelin otsikkoa ja kappaleen alkua.
 
