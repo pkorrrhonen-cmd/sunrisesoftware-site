@@ -2,6 +2,51 @@
 
 Opitut virheet ja estosäännöt, jotta niitä ei toisteta. Uusin ensin.
 
+## 6.12.2026: kolme ajoa ei näyttänyt vaihtelua, joka tapahtuu joka neljännessä
+
+**Mitä tapahtui:** V7:n ensimmäisen osan mittauksessa kolme Lighthouse-ajoa uudelle sivulle ja kolme mainille olivat
+kaikki puhtaita (LCP noin 0,95 s). Seuraavissa kolmessa ajossa uuden sivun LCP oli kahdesti 2,1 s, ja se näytti
+näyttämön aiheuttamalta. Kuusi ajoa lisää kummallekin vuorotellen näytti saman mainilla (kaksi kuudesta): heron
+otsikko valikoituu joskus suurimmaksi piirrokseksi, koska sen sanat nousevat ensimmäisen piirron jälkeen. Ilmiö on
+V6:n oma, eikä 17.11. viisi liveajoa näyttänyt sitä.
+
+**Estosääntö:**
+- Muutosta arvioitaessa uusi sivu ja main mitataan samassa erässä vuorotellen, vähintään kuusi ajoa kumpaakin, ja
+  jokaisesta ajosta kirjataan LCP:n elementti (`lcp-breakdown-insight`), ei vain aika.
+- Huono ajo ei ole muutoksen syy ennen kuin sama on haettu mainilta samalla tavalla.
+
+## 6.12.2026: puhelimella levinnyt sivu luettiin ohi, koska kuva näytti oikealta
+
+**Mitä tapahtui:** Flow 5 -mockupin puhelintarkistus palautti `innerWidth 648` laitteella, jonka leveys on 375 px.
+Kuvakaappaus näytti oikealta, joten luku ohitettiin. Syy oli lasin takana olevissa valokappaleissa: 520 px leveä
+kiekko kohdassa `left:34%` levensi sivun, ja selain pienensi sen ruutuun. Vika oli matkalla sivulle asti ja löytyi
+vasta, kun rakennetun sivun tarkistus antoi luvun 647 ja V6:n sivu samalla tavalla mitattuna 380.
+
+**Estosääntö:**
+- Puhelinleveyden tarkistus vertaa `innerWidth`ia laitteen leveyteen ja edellisen version lukuun. Kuva ei näytä
+  levinnyttä sivua.
+- Koriste, joka on ruutua leveämpi, saa säiliöönsä `overflow-x:clip`in.
+
+## 6.12.2026: piilossa oleva selainpaneeli näytti videot rikkinäisiltä
+
+**Mitä tapahtui:** mockupin tarkistuksessa vain yksi neljästä näyttämön videosta toistui, ja se kirjattiin riskiksi
+BUILD_INFOon ja PR #43:n kuvaukseen. Syy ei ollut sivussa: sovelluksen selainpaneeli oli piilossa, eikä piilotetun
+sivun media lataudu. Paneeli näkyvissä ja erillisessä Edgessä kaikki neljä toistuivat vuorollaan.
+
+**Estosääntö:**
+- Videon toisto tarkistetaan paneeli näkyvissä tai erillisellä selaimella, ja `readyState` luetaan vasta sitten.
+- Piilotetusta sivusta tehtyä havaintoa ei kirjata sivun viaksi.
+
+## 6.12.2026: komentorivin backtick söi rivin sivun skriptistä
+
+**Mitä tapahtui:** `index.html`:ää muokattiin `node -e "..."` -komennolla, jonka sisällä oli template literal. Bash
+tulkitsi backtickit komennoksi ja kirjoitti sivuun rivin `plateBox.style.height = ;`. Samassa komennossa ollut
+jäsennystarkistus pysäytti sen heti, eikä rikkinäistä sivua katsottu eikä commitoitu.
+
+**Estosääntö:**
+- Sivua muokataan skriptitiedostolla tai Edit-työkalulla, ei komentorivin sisäisellä koodilla, jossa on backtickejä.
+- Sivun skriptiin koskevan muutoksen jälkeen skripti jäsennetään (`new Function`) ennen kuin sivua katsotaan.
+
 ## 6.12.2026: sääntö tuli päivää myöhemmin, eikä sen alle jääneitä väitteitä luettu uudelleen
 
 **Mitä tapahtui:** Livesivu on sanonut 12.11.2026 alkaen As Prescribedista "it was never opened to the public", ja

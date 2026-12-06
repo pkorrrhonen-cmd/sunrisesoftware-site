@@ -3,6 +3,53 @@
 Sessiokohtainen muutosloki, uusin ensin. Tila on `BUILD_INFO.json`:ssa, avoimet asiat sen
 `next`-listassa, päätökset `decisions/`-kansiossa. Tämä tiedosto kertoo mitä tehtiin ja miksi.
 
+## Sessio 14, V7:n ensimmäinen osa (6.12.2026): §02:n näyttämö, lasi ja aurinkokisko
+
+**Petri:** "Tee tämä tehtävä tässä". V7:n ensimmäinen osa rakennettiin samassa sessiossa haaraan `claude/v7-stage`
+(mainista `8dbf29e`). Tätä kirjoitettaessa mitään ei ole commitoitu: Petri katsoo sivun ensin.
+
+**Rakennettu `index.html`:ään (adr.sws.026, SEED 3.7):** lasipinta ja valokappaleet, §02:n lukunumero, oikean reunan
+aurinkokisko ja §02 kiinnittyvänä näyttämönä: neljä tuotetta vuorottelevat lasikorttipinona, spec-rivi on kolmena
+lasisiruna, alla eteneminen nimillä. Jokainen §02:n teksti on ennallaan (rakennusskripti varmisti, että vanhan osion
+kappaleet, nimet ja linkit ovat uudessa). §03 ja §04 ovat ennallaan. Vanhat laatta- ja kehystyylit, laattojen
+vieritysparallaksi ja vanha videokäsittelijä poistettu; näyttämön koodi on sivun omassa vieritysluupissa.
+Artikkelin luokka on yhä `plate`, joten faktatarkistin lukee sivun muuttamatta.
+
+**Tuotefaktat luettu uudelleen (apuagentti, vain luku):** MasterForge `3a42f1b`, Luviamo `0a218e17`, somnus
+`6353046`, atlas `4182d2f`, kaikki `origin/main` 6.12.2026, sekä masterforge.app, luviamo.app, sf3d.fi ja
+connect.sunrisesoftware.app (200). Kaikki §02:n väitteet pitävät; luettu on kirjattu `docs/facts.json`:iin.
+Kaksi sanamuotoa nousi Petrin katsottavaksi eikä niitä muutettu: Luviamon "Five rooms" (sen oma sivu nimeää
+15.10.2026 alkaen kuusi moduulia) ja Somnuksen äänitutkimuslause (perustuu 15.11. lukuun).
+
+**Tarkistettu:** `check-site --links` vihreä. Kaikki neljä videota toistuvat vuorollaan näyttämöllä sekä sovelluksen
+selaimessa (paneeli näkyvissä) että erillisessä Edgessä; klikkaus antaa äänen, toinen mykistää. Kaappaukset
+1440x900, 1280x720 ja 1100x700 (näyttämö), 1366x650 ja 375x812 (laattapino) sekä vähennetyllä liikkeellä (mikään ei
+piilossa, mikään ei liiku). Puhelimella ei vaakavieritystä.
+
+**Mitattu (Lighthouse 13.7.0 mobiili, pakkaava paikallinen palvelin, uusi sivu ja main vuorotellen):**
+saavutettavuus, parhaat käytännöt ja SEO 100 ja CLS 0 jokaisessa ajossa kummallakin; suorituskyky 99 tai 100
+kummallakin; FCP 0,94 to 0,99 s (main 0,91 to 0,98 s); sivun paino 213 kt (main 208 kt). LCP on useimmissa ajoissa
+ingressi noin 0,95 s:ssa ja osassa heron otsikko 2,1 s:ssa: uudella sivulla kolmessa ajossa kahdestatoista,
+mainilla kahdessa yhdeksästä. Se on V6:n oma ilmiö (otsikon sanat nousevat ensimmäisen piirron jälkeen), ei
+näyttämön. Ensimmäiset kolme ajoa kummallakin olivat puhtaita, ja ilmiö näkyi vasta lisäajoissa. Vierityksen
+sujuvuutta oikealla puhelimella ei ole mitattu.
+
+**Rakentaessa tarkentui (SEED v5.1.0, kohta 0; v5.0.0 arkistoon):** näyttämö otetaan käyttöön vain, kun pisin
+tuote mahtuu sille (1280x720:ssä Atlaksen toinen nappi osui etenemisriviin); laattojen videot eivät enää liiku
+vierityksen mukana; valokappaleet rajataan vaakasuunnassa; siru sumentaa taustaansa vain näyttämöllä; kisko nimeää
+luvun vasta 1500 px:stä; lukuvalo seuraa edessä olevaa tuotetta.
+
+**Löydetty ja korjattu matkalla (LESSONS 6.12.2026, kolme merkintää):** valokappaleet levensivät sivun puhelimella
+647 px:iin, ja sama luku oli jo mockupin tarkistuksessa luettu ohi; mockupissa nähty "vain yksi video toistuu"
+johtui piilossa olleesta selainpaneelista, ei sivusta; komentorivin backtick kirjoitti sivun skriptiin rikkinäisen
+rivin, jonka jäsennystarkistus pysäytti heti. Lisäksi sivun oma versiovahti pysäytti kommenttini "v5.0.0", ja
+selainpaneelin koon vaihtuminen ilman resize-tapahtumaa jätti näyttämön väärään tilaan: vieritysluuppi tarkistaa nyt
+ruudun koon ja asettelee näyttämön uudelleen, jos se on muuttunut.
+Mockupin kokoaja lukee nyt etusivun sellaisena kuin se oli ennen V7:ää (`8dbf29e`).
+
+**Avoinna:** Petri katsoo sivun, sitten commit ja PR hänen sanallaan, esikatselu ja merge. Heron otsikon LCP-ilmiö
+on ehdotuksena `next`-listassa. Seuraavat osat: §03:n karuselli, sitten §04:n aikajana kuvineen. BUILD_INFO 5.19.0.
+
 ## Sessio 14, deploy (6.12.2026): PR #43 livenä, Atlaksen peili
 
 **Deploy:** PR #43 squash-mergetty Petrin sanalla ("Mergeä #43") 14:38:51Z (`7cfbcb8`), Site checks ja Cloudflare
