@@ -3,6 +3,76 @@
 Sessiokohtainen muutosloki, uusin ensin. Tila on `BUILD_INFO.json`:ssa, avoimet asiat sen
 `next`-listassa, päätökset `decisions/`-kansiossa. Tämä tiedosto kertoo mitä tehtiin ja miksi.
 
+## Sessio 14, V7:n toinen osa (6.12.2026): §03:n karuselli
+
+**Toimeksianto:** V7:n toinen osa rakennettiin omassa sessiossaan haaraan `claude/v7-carousel` (mainista
+`ff4f214`). Petri katsoi sivun ja antoi sanan commitille ja PR:lle. Ennen commitia haara sovitettiin mainin
+`f7b66f2` päälle: main oli saanut session aikana heron muutoksen ja sen deploy-kirjauksen (PR #47 ja #48, kierros
+BA.1).
+
+**Rakennettu `index.html`:ään (adr.sws.026, SEED 3.7):** §03 on kahdeksan lasikortin karuselli. Rivi vierittyy
+selaimen omalla vierityksellä ja snapilla, keskimmäinen kortti on lukijaa päin ja muut kääntyvät pois. Rivin alla
+on kaksi nappia ja kahdeksan nimen lista, ja niiden alla yksi lasipaneeli keskimmäisen kortin kappaleelle,
+faktoille ja linkeille. Osio sai lukunumeron 03 ja kaksi valokappaletta. Jokainen §03:n teksti on ennallaan:
+skripti siirsi nimet, tilat, yksiriviset, kappaleet, faktat ja linkit laatikoista kortteihin ja varmisti, ettei
+yhtään jäänyt pois. Ainoa pois jäänyt teksti on Salpan esikatselun kuvateksti (`salpa defence · access denied`),
+koska Salpan kuva ei aukea. Laatikoiden ja esikatselun tyylit ja skripti on poistettu, samoin kaikki
+canvas-piirrokset ja niitä piirtänyt jatkuva ruutuluuppi (Salpan kortti näyttää merkin ja leiman). Sivun
+vieritysluuppiin ei tullut toista luuppia: karuselli päivittyy oman rivinsä vierityksestä ja asettelun
+yhteydessä. §04 on ennallaan.
+
+**Tarkistimet:** `scripts/facts.mjs` lukee §03:n tuotteet korteista (nimi h3:sta, vuosi ja tila mono-riviltä;
+`docs/facts.json`:ssa paikka `card`). Sen itsetesti sai korttitapaukset ja tapauksen, joka todistaa, ettei vanhoja
+laatikoita enää lueta tuotteiksi. `check-site` seuraa `data-full`-viittausta (lightboxin täysikokoinen kuva), ja
+viittausten itsetestissä on sille oma rivi.
+
+**Tuotefaktat luettu uudelleen (apuagentti, vain luku; päälöydökset luettu sessiossa uudelleen samoista
+tiedostoista):** kymmenen repoa `origin/main` haun jälkeen ja livesivut. Hashit ja luetut tiedostot ovat
+`docs/facts.json`:ssa. Ultra Gravel, SF3D AI Lab ja ReviewGlass pitävät kokonaan. Viiden kortin sanamuotoja jäi
+epäilykseen (Salpa Defence, TilastoSilta, Virustutka, SpectralForge, HomeTeam; lista `BUILD_INFO.next`:ssä ja
+`docs/design/look-2026-12.md`:ssä). Yhtään ei muutettu. Se, mitä kunkin tuotteen repo sanoo tilalla, on session
+muistiossa Petrille eikä tässä julkisessa repossa.
+
+**Kierros BB (Petri, kaikki suosituksen mukaan):** BB.1 Ultra Gravelin kuvasta rajattiin otsikkorivi pois, koska
+lightbox teki sen build-merkkijonon luettavaksi. BB.2 SpectralForgen kuvasta rajattiin yläpalkki pois, koska siinä
+näkyi kirjautuneen tilin osoite. Uudet tiedostot saivat uudet nimet (`docs/mockups/carousel-pictures.py`), vanhat
+ja käyttämättömäksi jäänyt esikatselurajaus on poistettu, ja kolmen mockupin kuvapolut osoittavat uusiin. BB.3
+hero leikkaa muotokuvan hehkun (`overflow-x: clip`): puhelimella sivu oli 380 px leveä 375 px:n ruudulla, mainilla
+V6:sta asti. BB.4 epäilyksessä olevat sanamuodot päätetään omassa PR:ssään heti tämän jälkeen.
+
+**Tarkistettu:** `check-site --links --readme` vihreä (12 tuotetta, profiili-README täsmää). Erillinen Edge
+1440x900: napit, nuolinäppäimet, nimilista, raahaus, sivukortin klikkaus, lightbox kuvatekstillä ja Escape,
+ReviewGlassin täysikokoinen kuva, Salpan merkki ja leima. 375x812 kosketuksella: pyyhkäisy kortti kerrallaan,
+pystypyyhkäisy vierittää sivua, napautus avaa kuvan. Kaappaukset 1440x900, 1280x720, 375x812, vähennetyllä
+liikkeellä ja ilman JavaScriptiä: mikään ei piilossa, ei vaakavieritystä, puhelimella `innerWidth` 375, ei
+konsolivirheitä.
+
+**Mitattu (Lighthouse 13.7.0 mobiili, rakennettu sivu ja main samasta kansiosta samalla pakkaavalla palvelimella,
+kuusi ajoa kumpaakin vuorotellen, sovitettu sivu mainia `f7b66f2` vasten):** saavutettavuus, parhaat käytännöt ja
+SEO 100 ja CLS 0 jokaisessa ajossa kummallakin; suorituskyky 99 tai 100 (main 98 to 100); FCP ja LCP 0,89 to
+1,01 s ja suurin piirros ingressi jokaisessa ajossa (main 0,89 to 1,02 s, ja yhdessä ajossa 2,1 s heron otsikko
+suurimpana piirroksena, tunnettu ilmiö); sivun paino 209 kt (main 210 kt). Kolme aiempaa erää samana päivänä
+vanhaa mainia vasten antoi saman kuvan: sivu ennen kierrosta BB seitsemällä ajolla (heron leikkaus yksinään
+samoin), sen jälkeen kuudella (yhdessä suorituskyky 99) ja lightboxin kuvatekstin kanssa kuudella. Kaksi
+ensimmäistä erää hylättiin: rakennettu sivu tarjoiltiin työpuusta eri levyltä kuin main, ja sen palvelin vastasi
+välillä hitaasti (LESSONS). Vierityksen sujuvuutta
+oikealla puhelimella ei ole mitattu, eikä Firefoxia ja Safaria katsottu.
+
+**Rakentaessa tarkentui (SEED v5.2.0, kohta 0; v5.1.0 arkistoon):** nimilista on yhdellä rivillä 1024 px:stä;
+ilman JavaScriptiä napit, nimet ja paneeli eivät näy ja rivi alkaa sivun vasemmasta reunasta; lightbox avaa
+täysikokoisen kuvan, ja sen kuvateksti on koko ruudun levyinen ja keskitetty (pitkä kuvateksti rivittyi puhelimella
+puoleen leveyteen); kuvat haetaan ennakkoon vasta kun lukija kääntää riviä; rivi ei snappaa matkalla korttiin.
+
+**Löydetty ja kirjattu (LESSONS 6.12.2026, neljä merkintää):** mittauksen vertailtavat sivut tarjoiltiin eri
+levyiltä; puhelimen 380 px hyväksyttiin vertailulukuna kysymättä syytä; lightbox teki vanhojen kuvien pikkutekstin
+luettavaksi; main haettiin vain session alussa, joten kierros kysyttiin Petriltä kirjaimella BA, jonka main oli
+jo saanut (kirjauksissa kierros on BB), ja ensimmäinen mittaus tehtiin vanhaa mainia vasten. Mittaus ja
+tarkistukset tehtiin uudelleen sovitetulle sivulle uutta mainia vasten; yllä olevat luvut ovat siitä.
+
+**Avoinna:** Petrin sana commitille, PR:lle ja mergelle; sen jälkeen esikatselu, livetarkistus, deploy-kirjaus ja
+Atlaksen STATUS. Sanamuoto-PR heti perään (BB.4). Petrin päätettävänä erikseen: `source-assets/spectralforge.png`
+ja vanhojen kuvaosoitteiden reunavälimuisti. Sitten §04:n aikajana. BUILD_INFO 5.21.0.
+
 ## Sessio 14, deploy (6.12.2026): heron muutos livenä (PR #47)
 
 **Deploy:** PR #47 squash-mergetty Petrin sanalla ("Mergeä #47") 18:08:04Z (`2ceed72`), Site checks ja Cloudflare

@@ -60,9 +60,10 @@ const forbidden = [
 
 // A local reference: images/, media/, source-assets/ or fonts/, written relative to the page, from
 // the root (/media/...), or as the site's own absolute URL (og:image); in an attribute, in each
-// entry of a srcset, or in a CSS url() (the self-hosted fonts, adr.sws.025).
+// entry of a srcset, or in a CSS url() (the self-hosted fonts, adr.sws.025). data-full is the
+// full-size picture the lightbox opens for a carousel card that shows a smaller width of it.
 const LOCAL = String.raw`(?:https:\/\/sunrisesoftware\.app)?\/?(?:images|media|source-assets|fonts)\/`;
-const REF_RE = new RegExp(String.raw`(?:src|href|content|poster|data-poster)="(${LOCAL}[^"]+)"`, 'g');
+const REF_RE = new RegExp(String.raw`(?:src|href|content|poster|data-poster|data-full)="(${LOCAL}[^"]+)"`, 'g');
 const SRCSET_RE = /srcset="([^"]+)"/g;
 const URL_RE = new RegExp(String.raw`url\((${LOCAL}[^)'"\s]+)\)`, 'g');
 const LOCAL_START = new RegExp(`^${LOCAL}`);
@@ -84,10 +85,11 @@ function localRefs(html) {
     '<video poster="/media/p-1280.jpg" data-poster="/media/p-720.jpg"></video>',
     "<style>@font-face{src:url(/fonts/x-latin-v1.woff2) format('woff2')}</style>",
     '<link rel="preload" href="/fonts/x-latin-v1.woff2" as="font">',
+    '<div data-zoom data-cap="images/not-a-file.webp" data-full="images/d-full.webp"><img src="images/d-820.webp"></div>',
     '<img srcset="https://cdn.example.com/b.webp 1x"><a href="https://example.com/images/c.png">',
     "<div style=\"background:url(data:image/svg+xml,abc)\"></div>",
   ].join('\n');
-  const want = ['images/a.webp', 'images/a-440.webp', '/images/a.webp', '/media/p-1280.jpg', '/media/p-720.jpg', '/fonts/x-latin-v1.woff2'];
+  const want = ['images/a.webp', 'images/a-440.webp', '/images/a.webp', '/media/p-1280.jpg', '/media/p-720.jpg', '/fonts/x-latin-v1.woff2', 'images/d-full.webp', 'images/d-820.webp'];
   const got = localRefs(sample);
   const wrong = [...want.filter((w) => !got.has(w)).map((w) => `not found: ${w}`), ...[...got].filter((g) => !want.includes(g)).map((g) => `found but foreign: ${g}`)];
   if (wrong.length) { console.error(`check-site's reference self-test failed: ${wrong.join('; ')}`); process.exit(1); }

@@ -1,6 +1,6 @@
 {
   "about": "The facts the page and the profile README (github.com/pkorrrhonen-cmd) share, one place for both (adr.sws.014). scripts/check-site.mjs checks the page against this file in CI; scripts/readme-facts.mjs writes the README's product table from it. The groups and their order are the page's. This repository is public: the employer's applications never appear here (adr.sws.006).",
-  "checked": "2026-11-15",
+  "checked": "2026-12-06",
   "groups": [
     {
       "name": "Commercial products",
@@ -51,7 +51,7 @@
     },
     {
       "name": "Also in production",
-      "place": "drawer",
+      "place": "card",
       "products": [
         {
           "name": "Virustutka",
@@ -59,7 +59,7 @@
           "since": 2026,
           "where": { "label": "virustutka.app", "href": "https://virustutka.app" },
           "text": "Open, login-free respiratory virus situation monitor and early warning for Finland, built on THL and ECDC open data.",
-          "checked": "virustutka.app 200; virustutka README origin/main d3679ba: THL, THL wastewater and ECDC ERVISS ingests (15.11.2026)"
+          "checked": "virustutka.app 200, its situation data generated the same day; virustutka README and docs/adr origin/main f0d2dfd: 13 series across 23 areas from THL clinical and wastewater data, opt-in email alerts, installable and working offline, the light redefined in September 2026 (6.12.2026). One wording of the card is Petri's to look at (docs/BUILD_INFO.json, next)"
         },
         {
           "name": "Ultra Gravel",
@@ -67,7 +67,7 @@
           "since": 2026,
           "where": { "label": "ultragravel.app", "href": "https://ultragravel.app" },
           "text": "Finland-wide gravel route planner and navigator built on authoritative national geodata (MML topographic database, Digiroad) rather than OpenStreetMap.",
-          "checked": "ultragravel.app 200; ultragravel docs/BUILD_INFO.json origin/main 1811e2d (15.11.2026)"
+          "checked": "ultragravel.app 200; ultragravel README and docs/BUILD_INFO.json origin/main 1811e2d: live for the whole country on MML and Digiroad data, Finnish voice guidance, GPX and FIT export, loops and hill-aware routing (6.12.2026)"
         },
         {
           "name": "TilastoSilta",
@@ -75,7 +75,7 @@
           "since": 2026,
           "where": { "label": "tilastosilta.fi", "href": "https://tilastosilta.fi" },
           "text": "Finnish statistics, visualized and shareable, across public data sources with semantic search.",
-          "checked": "tilastosilta.fi 200 (15.11.2026)"
+          "checked": "tilastosilta.fi 200; tilastosilta README and docs/BUILD_INFO.json origin/main 61f3ae9: semantic search, no login, no ads (6.12.2026). The card's count of sources and its export formats are Petri's to look at (docs/BUILD_INFO.json, next)"
         },
         {
           "name": "SF3D AI Lab",
@@ -83,7 +83,7 @@
           "since": 2026,
           "where": { "label": "sf3d.fi", "href": "https://sf3d.fi" },
           "text": "Research notes on multi-agent cognition running on AMD RDNA4 hardware: lab notes, negative results included, and a news feed assembled by agents.",
-          "checked": "sf3d.fi 200 (15.11.2026)"
+          "checked": "sf3d.fi 200, its news feed filled the same day; sf3d-ai-lab README origin/main d9e6852: live since June 2026, lab notes, the news agent under a monthly cost cap (6.12.2026)"
         },
         {
           "name": "ReviewGlass",
@@ -94,7 +94,7 @@
           "where": { "label": "github.com/Sunrisesoftware-app/reviewglass", "href": "https://github.com/Sunrisesoftware-app/reviewglass" },
           "subpage": "/reviewglass/",
           "text": "Open source (Apache-2.0). A Windows 11 desktop companion for AI-assisted coding sessions: a magnifier glass over the session, a panel of every running session with the account quota, and the agent's edits as a live diff. Tauri v2, Rust core.",
-          "checked": "reviewglass README and docs/BUILD_INFO.json origin/main 2654ab4, LICENSE Apache-2.0 (the site's check of 13.11. and 14.11.2026)"
+          "checked": "github.com/Sunrisesoftware-app/reviewglass 200 without a login; reviewglass README, LICENSE (Apache-2.0) and docs/BUILD_INFO.json origin/main 7136169: pre-alpha, in daily use by its author, the magnifier, the session panel with the burn rate and the live diff (6.12.2026)"
         },
         {
           "name": "HomeTeam",
@@ -104,7 +104,7 @@
           "where": { "label": "sunrisesoftware.app/hometeam", "href": "https://sunrisesoftware.app/hometeam/" },
           "subpage": "/hometeam/",
           "text": "The application my family runs the week on: a shared Today view for the day's tasks and the family calendar, and an economy each family sets for itself.",
-          "checked": "app.hometeam.fi 200; in production for my own family since 10.10.2026 (the site's check of 13.11.2026)"
+          "checked": "app.hometeam.fi 200; hometeam docs/BUILD_INFO.json, docs/roadmap.md and docs/adr origin/main 1e6e2bb: in production for my own family, the Today view, the calendar and the economy built, nickname profiles for children, the data in the EU; meals and the shopping list are not built and not on the page (6.12.2026). Two wordings of the card are Petri's to look at (docs/BUILD_INFO.json, next)"
         },
         {
           "name": "Salpa Defence",
@@ -112,7 +112,7 @@
           "since": 2026,
           "where": { "text": "private demo" },
           "text": "A local AI appliance and software layer for environments cloud services cannot legally reach. Sales demo in production since August 2026; product core under way.",
-          "checked": "salpa-demo docs/BUILD_INFO.json origin/main ce7828a: the demo in production behind Access since August 2026 (15.11.2026)"
+          "checked": "salpa-defence docs/product.md and docs/architecture.md origin/main b7e507a, salpa-demo docs/product.md origin/main 5c76a5e; the demo's address answers with its Access gate (6.12.2026). The card's state, one-liner, paragraph and one fact, and this text, are Petri's to look at (docs/BUILD_INFO.json, next)"
         },
         {
           "name": "SpectralForge",
@@ -120,7 +120,7 @@
           "since": 2026,
           "where": { "label": "spectral.masterforge.app", "href": "https://spectral.masterforge.app" },
           "text": "Companion to MasterForge: diagnoses and repairs the spectral deficiencies of AI-generated and codec-damaged audio.",
-          "checked": "spectral.masterforge.app 200, its served bundle's gate: 'SpectralForge is in closed beta' (15.11.2026)"
+          "checked": "spectral.masterforge.app 200, its served bundle's gate: 'SpectralForge is in closed beta'; spectralforge README origin/main 9902ce1 and spectralforge-api origin/main 2fe2524: part of the MasterForge family, Surgical De-tone (6.12.2026). The card's count of repair stages is Petri's to look at (docs/BUILD_INFO.json, next)"
         }
       ]
     }

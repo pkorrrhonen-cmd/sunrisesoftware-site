@@ -52,6 +52,15 @@ the plate's link. The visitor should get the product in one glance.
 Each drawer: on hover a parked preview (540 px) beside the plus; on open a paragraph, three
 facts, a link and one big image or living canvas (16:9, up to 820 px).
 
+**Since V7 (6.12.2026, adr.sws.026; round BB in `look-2026-12.md`):** the drawers are the cards of a
+carousel. Each card shows one picture at 16:10, the drawer's own, and a click on the middle card opens
+it at full size in the lightbox. The parked preview is gone, and with it Ultra Gravel's preview crop and
+Salpa's drawn preview. Two pictures were cut again, because the full size showed a row that does not
+belong on the page: Ultra Gravel's is `images/shot-ultragravel-loop.webp` (B.2, without its panel's
+header row) and SpectralForge's `images/product-spectralforge-view.webp` (B.7, without its top bar),
+both made by `docs/mockups/carousel-pictures.py`. The rows below keep the decisions of 18.9.2026 as
+they were taken, with the file names of that day.
+
 | # | Product | Now (Flow 3) | Proposal | Status |
 |---|---|---|---|---|
 | B.1 | Virustutka | live-site capture (the map) in the drawer; sketch (blob map pulsing) as the preview | **Real product only** (Petri 18.9.: nothing that is not the real product): the live map capture in both the preview and the drawer; a fresh capture at drawer size; the sketch dropped | OK (edit 18.9.) |
