@@ -236,7 +236,7 @@ nav.on-sea .links a.cta{border-color:rgba(255,253,249,.35)}
 .words.in .w>span{transform:none}
 /* the portrait fades in once its image has arrived, not with the other reveals (round BA.1): an image that arrives in the
    middle of a fade is counted as the largest paint, late; one that is drawn while the figure is still clear is not */
-.js .portrait[data-reveal-img]{opacity:0;transform:translateY(20px);transition:opacity .9s var(--ease),transform .9s var(--ease);will-change:opacity}   /* its own layer, so the clear figure is drawn */
+.js .portrait[data-reveal-img]{opacity:0;transform:translateY(20px);transition:opacity .9s var(--ease) .15s,transform .9s var(--ease) .15s;will-change:opacity}   /* its own layer, so the clear figure is drawn */
 .portrait[data-reveal-img].in{opacity:1;transform:none}
 
 /* ---------- Hero (tighter than Flow 1) ---------- */
@@ -1024,11 +1024,23 @@ h3{font-family:var(--display);font-weight:400;font-size:clamp(28px,3.2vw,42px);l
     const showPortrait = () => portraitFig.classList.add('in');
     if (!MOVE) showPortrait();
     else {
-      /* arrived is not yet drawn: wait until the image is decoded, then two frames, so its first drawing is the clear one */
-      const afterDrawn = () => requestAnimationFrame(() => requestAnimationFrame(showPortrait));
-      const decoded = () => (pimg.decode ? pimg.decode().catch(() => {}) : Promise.resolve()).then(afterDrawn);
-      if (pimg.complete && pimg.naturalWidth) decoded();
-      else { pimg.addEventListener('load', decoded, { once: true }); pimg.addEventListener('error', showPortrait, { once: true }); }
+      /* arrived is not yet drawn. The fade starts when three things have happened: the image is decoded, the page has shown its
+         first frame (frames before it are not shown, so a fade begun there would already be running), and two frames more
+         have passed. The image's first drawing is then the clear one. */
+      const arrived = new Promise((yes, no) => {
+        if (pimg.complete && pimg.naturalWidth) yes();
+        else { pimg.addEventListener('load', yes, { once: true }); pimg.addEventListener('error', no, { once: true }); }
+      }).then(() => (pimg.decode ? pimg.decode().catch(() => {}) : null));
+      const painted = new Promise(yes => {
+        const FCP = 'first-contentful-paint';
+        try {
+          if (performance.getEntriesByName(FCP).length) return yes();
+          const po = new PerformanceObserver(list => { if (list.getEntriesByName(FCP).length) { po.disconnect(); yes(); } });
+          po.observe({ type: 'paint', buffered: true });
+          setTimeout(yes, 2000);                      /* never wait for ever for a paint the browser does not report */
+        } catch (e) { yes(); }
+      });
+      Promise.all([arrived, painted]).then(() => requestAnimationFrame(() => requestAnimationFrame(showPortrait)), showPortrait);
     }
   }
 
