@@ -22,11 +22,12 @@ produce, publish, track: one platform ...`.
 muutos on kaksi CSS-arvoa ja yksi virke.
 
 **Tiedossa:** squash-commitin otsikossa lukee "kierros BB", koska GitHub otti sen haaran ensimmäisestä commitista;
-kirjaus on BC (LESSONS 6.12.2026). PR #51 ja tämä kirjaus koskevat samoja tiedostoja (BUILD_INFO, CHANGELOG), joten
-jälkimmäisenä mergettävä sovitetaan ensin mainiin.
+kirjaus on BC (LESSONS 6.12.2026). Karusellin deploy-kirjaus (PR #51, `c51fc2d`) mergettiin mainiin tämän
+kirjauksen ollessa auki; main yhdistettiin tähän haaraan. BUILD_INFOn `deploy`-lohko kantaa uusimman tuotantoon
+menneen PR:n eli #50:n, ja karusellin oma livetarkistus on sen merkinnässä alla ja `next`-listassa.
 
 **Atlas:** `sw-sivusto.STATUS` v54, kirjoitettu karusellin v53:n päälle niin, että sen sisältö säilyi. BUILD_INFO
-5.21.2. Sivua ei muutettu tässä PR:ssä.
+5.21.3. Sivua ei muutettu tässä PR:ssä.
 
 ## Sessio 14, kierros BC (6.12.2026): §02:n näyttämön sirut kortin alle ja Luviamon ensimmäinen virke
 
@@ -70,6 +71,38 @@ mainista vain tämän kierroksen kolmella rivillä; ristiriidat olivat kolmessa 
 `look-2026-12.md`, BUILD_INFO), joissa molemmat puolet säilytettiin. Sirujen kuvaus siirtyi SEED v5.2.0:aan, ja
 arkistoitu v5.1.0 on kuten mainissa. Yhdistetyllä sivulla portti on vihreä ja näyttämön ja sarakkeen mittaukset
 antavat samat luvut kuin ennen yhdistämistä.
+
+## Sessio 14, deploy (6.12.2026): V7:n toinen osa livenä (PR #49)
+
+**Deploy:** PR #49 squash-mergetty Petrin sanalla ("Mergeä #49") 18:51:41Z (`0d2db2e`), Site checks ja Cloudflare
+Pages vihreinä. Livenä 18:52:00Z. Ennen mergeä esikatselu `acbf93f4.sunrisesoftware-site.pages.dev` verrattiin
+haaraan (etusivu erosi vain analytiikkaskriptillä) ja kuvattiin erillisellä Edgellä 1440x900, 1280x720 ja 375x812,
+myös vähennetyllä liikkeellä ja ilman JavaScriptiä: karuselli toimi kuten paikallisesti. Lighthouse esikatselusta
+viisi ajoa: suorituskyky ja saavutettavuus 100, LCP 1,10 to 1,16 s, CLS 0. Esikatselun parhaat käytännöt 96 ja SEO
+69 ovat esikatseluosoitteen omia: analytiikkaskriptin lähetys estyy siltä ja Cloudflare merkitsee esikatselut
+`noindex`. Käsin esikatselua ei selattu eikä oikealla puhelimella kokeiltu.
+
+**Todennettu livestä:** etusivu eroaa mainista vain analytiikkaskriptillä, `sitemap.xml` on tavulleen mainin, neljä
+alasivua eroavat kahdella rivillä (analytiikka, kuten ennenkin), neljä videota vastaavat 206, uudet kuvat 200.
+Erillinen Edge liveosoitteessa: napit, nuolinäppäimet, nimilista, raahaus, sivukortin klikkaus, pyyhkäisy, lightbox
+kuvatekstillä ja Escape, ReviewGlassin täysikokoinen kuva, Salpan merkki ja leima; kaappaukset 1440x900, 1280x720,
+375x812, vähennetyllä liikkeellä ja ilman JavaScriptiä; mikään ei piilossa, puhelimella `innerWidth` 375, heron
+muotokuva näkyvissä jokaisessa tilassa, ei konsolivirheitä.
+
+**Mitattu livestä (Lighthouse 13.7.0 mobiili, viisi ajoa):** 100/100/100/100 jokaisessa, FCP ja LCP 1,11 to 1,20 s,
+suurin piirros ingressi jokaisessa, CLS 0, sivun paino 223 kt.
+
+**Vanhat kuvaosoitteet:** julkaisun omassa osoitteessa kaikki kuusi poistettua tiedostoa antavat 404. Livedomainilla
+kolme vastaa yhä Cloudflaren reunavälimuistista (`cf-cache-status: HIT`, enintään seitsemän päivää):
+`images/product-spectralforge.webp`, `images/shot-ultragravel.webp` ja `images/shot-ultragravel-preview.webp`.
+Purge URL:lla hallintapaneelista poistaa ne heti; se on Petrin toimi.
+
+**Atlaksen peili:** `sw-sivusto.STATUS` v53. Moduulin `sws.site` ja järjestelmäkuvauksen päivitys lähetetään
+kerran, kun V7:n kaikki osat ovat livenä. BUILD_INFO 5.21.2. Sivua ei muutettu tässä PR:ssä. Ennen mergeä tähän
+PR:ään yhdistettiin main, joka oli saanut kierroksen BC (PR #50); molempien merkinnät säilyvät.
+
+**Seuraavaksi:** sanamuoto-PR (kierros BB.4, Salpa ensin), sitten §04:n aikajana kuvineen. Petrin päätettävänä:
+vanhojen kuvaosoitteiden purge ja `source-assets/spectralforge.png`.
 
 ## Sessio 14, V7:n toinen osa (6.12.2026): §03:n karuselli
 
