@@ -126,12 +126,54 @@ Checked 11.11.2026 from the hometeam repository (`docs/BUILD_INFO.json`, `prod_s
 | 3.40 | Year | `2026 →` | decided 11.11.2026 |
 | 3.41 | Name and status | `HomeTeam` · `in use · my own family` | decided 11.11.2026 |
 | 3.42 | One-line description | `The application my family runs the week on.` | decided 11.11.2026 |
-| 3.43 | Body | `A shared Today view for the day's tasks and the family calendar, and an economy each family sets for itself: HomeCoin or euros, a weekly allowance, a loan, rewards, a savings goal. Adults sign in with a code sent to their address; children use nickname profiles on devices an adult has paired. A change appears on the other devices at once.` | decided 11.11.2026; amended 13.11.2026 (Z.1): meals and the shopping list are not built, so they left the text |
-| 3.44 | Three facts | `Installable, works on every device` · `Children sign in without an address` · `The family's data stays in the EU` | decided 11.11.2026 |
+| 3.43 | Body (its sentence on signing in is `Adults sign in through an email sent to their address; ...` since 6.12.2026, item 3.55, round BF.1) | `A shared Today view for the day's tasks and the family calendar, and an economy each family sets for itself: HomeCoin or euros, a weekly allowance, a loan, rewards, a savings goal. Adults sign in with a code sent to their address; children use nickname profiles on devices an adult has paired. A change appears on the other devices at once.` | decided 11.11.2026; amended 13.11.2026 (Z.1): meals and the shopping list are not built, so they left the text |
+| 3.44 | Three facts (the first is `Installable on a phone, a tablet or a computer` since 6.12.2026, item 3.56, round BF.2) | `Installable, works on every device` · `Children sign in without an address` · `The family's data stays in the EU` | decided 11.11.2026 |
 | 3.45 | Link | none. The application is behind a list of allowed addresses, and `hometeam.fi` is a landing image | decided 11.11.2026 |
 | 3.46 | Image | A **drawn instrument** in the §03 style (the Today view with its coins), as with ReviewGlass and Somnus. No real family data, nothing to keep up to date, and the rule allows it where the product has no public surface | decided 11.11.2026 |
 
 ---
+
+### A4. Section 03, the wordings the fact reading of 6.12.2026 put in doubt
+
+The carousel (PR #49) kept every text of §03, and the reading of the eight products' facts that went with
+it put wordings of five cards in doubt (`docs/design/look-2026-12.md`, round BB.4). They are decided here,
+product by product, Salpa Defence first. Each item replaces the copy-v3 or copy-v4 item it names.
+
+What a product's own repository says in place of a wording is not written into this public repository.
+A row says what the page claims, where it was read, and whether the product's documents still carry it.
+
+**Salpa Defence.** Read 6.12.2026 from `origin/main` after a fetch: `salpa-defence` `b7e507a` (`README.md`,
+`docs/product.md`, `docs/architecture.md`, `docs/BUILD_INFO.json`) and `salpa-demo` `5c76a5e` (`README.md`,
+`docs/product.md`). The second sentence of the paragraph (`The vendor never touches the customer's classified
+material.`) and the facts `Runs inside the customer's network` and `The vendor never sees inside` are still
+carried by those documents and are not asked.
+
+| # | Where | Now | Read | Proposal | State |
+|---|---|---|---|---|---|
+| 3.47 | Salpa Defence, one-line description (copy-v3 3.25) | `Local AI appliance for environments cloud services cannot legally reach.` | not carried by the product's documents as read | `Local AI for companies whose material cannot leave the building.` | decided 6.12.2026 (BD.1) |
+| 3.48 | Salpa Defence, paragraph, first sentence (copy-v3 3.26) | `Finnish defence subcontractors first.` | not carried by the product's documents as read | `Meant for smaller companies; a defence subcontractor is the strictest case.` | decided 6.12.2026 (BD.2) |
+| 3.49 | Salpa Defence, paragraph, last sentence (copy-v3 3.26), and the same sentence in the profile README's row (`docs/facts.json`) | `Sales demo in production since August 2026; product core under way.` | the demo's own record dates its production to July 2026; the second half is not carried by the product's documents as read | `Sales demo in production since July 2026. The product's final form is not decided.` | decided 6.12.2026 (BD.3) |
+| 3.50 | Salpa Defence, second fact (copy-v3 3.27) | `No outbound connection` | not carried by the product's documents as read | `Nothing leaves unchecked` | decided 6.12.2026 (BD.4) |
+
+The state tag `venture` (copy-v3 3.25) stays in every proposal: it is the scale's word for a venture that is
+not a product yet.
+
+**The other four products and the profile README's row.** Read 6.12.2026 from `origin/main` after a fetch and
+from the live sites: `tilastosilta` `61f3ae9` and the page `tilastosilta.fi` serves; `virustutka` `f0d2dfd`
+(`README.md`, `docs/adr/`, `docs/CHANGELOG.md`); `spectralforge` `9902ce1` (`README.md`, the application's
+controls) and `spectralforge-api` `2fe2524`; `hometeam` `1e6e2bb` (`docs/BUILD_INFO.json`,
+`docs/architecture.md`, `docs/adr/`). The site's own page `/hometeam/` carries neither of HomeTeam's two
+wordings, so it does not change.
+
+| # | Where | Now | Read | Proposal | State |
+|---|---|---|---|---|---|
+| 3.51 | TilastoSilta, the count of sources: the one-liner (copy-v3 3.11), the paragraph (3.12) and the first fact (3.13) | `Free Finnish statistics visualisation from eight-plus public sources.`; `Semantic search over eight-plus public sources, ...`; `Eight-plus sources` | the linked site offers seven sources to search on 6.12.2026; `eight-plus` is not carried by the product's documents as read | without a count: `Free visualisation of Finland's official statistics and Eurostat's EU comparisons.`; `Semantic search over the official sources, ...`; `Official sources and Eurostat` | decided 6.12.2026 (BE.1); the one-liner also in the structured data |
+| 3.52 | TilastoSilta, the export formats in the paragraph (copy-v3 3.12) | `shareable SVG, CSV and PNG export` | the linked site offers PNG, CSV and Excel downloads on 6.12.2026 | `PNG, CSV and Excel export` | decided 6.12.2026 (BE.2) |
+| 3.53 | Virustutka, the paragraph's sentence on the light (copy-v3 3.4) | `The light was redefined in September 2026 from a four-season backtest.` | September holds; the count of seasons is not carried by the product's documents as read | `The light was redefined in September 2026 from a backtest over three seasons.` | decided 6.12.2026 (BE.3) |
+| 3.54 | SpectralForge, the count of repair stages: the paragraph and the second fact | `Four repair stages and a Surgical De-tone panel for stubborn artifacts.`; `Four-stage repair pipeline` | no document states the count; the card's own picture shows four stages switched on | keep both | decided 6.12.2026 (BE.4): kept |
+| 3.55 | HomeTeam, the body's sentence on signing in (3.43) | `Adults sign in with a code sent to their address; children use nickname profiles on devices an adult has paired.` | a code is no longer the only way in for an adult | `Adults sign in through an email sent to their address; children use nickname profiles on devices an adult has paired.` | decided 6.12.2026 (BF.1) |
+| 3.56 | HomeTeam, the first fact (3.44) | `Installable, works on every device` | installable holds; `every device` is not carried by the product's documents as read | `Installable on a phone, a tablet or a computer` | decided 6.12.2026 (BF.2) |
+| 3.57 | Salpa Defence, the profile README's row (`docs/facts.json`, `text`) | `A local AI appliance and software layer for environments cloud services cannot legally reach. Sales demo in production since August 2026; product core under way.` | follows 3.47 and 3.49 | `Local AI for companies whose material cannot leave the building. Sales demo in production since July 2026. The product's final form is not decided.` | decided 6.12.2026 (BF.3); the README is written again from it and pushed on Petri's word after the page's pull request is merged |
 
 ## B. `/silent-context/` (PR C)
 
@@ -1553,3 +1595,28 @@ AZ.4 is the only one of these on the page today: it was built into `index.html` 
 pill, the revision date 6 Dec 2026). AZ.1 to AZ.3 land with V7's timeline. Not asked and still proposals: the
 entry's date and event line (4.12, 4.13), its pill to the GridGuard demo (4.16), the event lines of entries 1 and
 2 (4.22), and the pictures' alt texts, which are in the mockup.
+
+### Rounds BD to BF, section 03: the wordings the fact reading put in doubt (6.12.2026)
+
+Asked in the session that built the carousel, right after it went live (PR #49), in their own pull request as
+decided in round BB.4. The items and what was read are in section A4 above. Petri chose the recommended option
+in all eleven boxes. Each box showed the wording as it stood, what the product's own repository or live site
+says today, and the proposals verbatim.
+
+| # | Question | Decision |
+|---|---|---|
+| BD.1 | Salpa Defence, the one-liner (3.47) | **`Local AI for companies whose material cannot leave the building.`** Not chosen: the same with the word appliance kept; as it was |
+| BD.2 | Salpa Defence, the paragraph's first sentence (3.48) | **`Meant for smaller companies; a defence subcontractor is the strictest case.`** Not chosen: the sentence left out; as it was |
+| BD.3 | Salpa Defence, the paragraph's last sentence (3.49) | **`Sales demo in production since July 2026. The product's final form is not decided.`** Not chosen: the month and a sentence on the first demo unit; the month alone; as it was |
+| BD.4 | Salpa Defence, the second fact (3.50) | **`Nothing leaves unchecked`** Not chosen: `The working side has no internet`; as it was |
+| BE.1 | TilastoSilta, the count of sources in three places (3.51) | **without a count**: `Free visualisation of Finland's official statistics and Eurostat's EU comparisons.`, `Semantic search over the official sources, ...`, `Official sources and Eurostat`. A wording without a count stays true when the site's next version replaces the one the link serves. Not chosen: seven, as the linked site has today; as it was |
+| BE.2 | TilastoSilta, the export formats (3.52) | **`PNG, CSV and Excel export`**, what the linked site offers. Not chosen: as it was |
+| BE.3 | Virustutka, the sentence on the light (3.53) | **`The light was redefined in September 2026 from a backtest over three seasons.`** Not chosen: without a count; as it was |
+| BE.4 | SpectralForge, the count of repair stages (3.54) | **kept**: `Four repair stages ...` and `Four-stage repair pipeline`. No document states the count, and the card's own picture shows four stages switched on. Not chosen: a wording without the count |
+| BF.1 | HomeTeam, the sentence on signing in (3.55) | **`Adults sign in through an email sent to their address; ...`** Not chosen: `with a link or a code`; as it was |
+| BF.2 | HomeTeam, the first fact (3.56) | **`Installable on a phone, a tablet or a computer`** Not chosen: `Installable web app, no app store`; as it was |
+| BF.3 | Salpa Defence, the profile README's row (3.57) | **the card's words**: `Local AI for companies whose material cannot leave the building. Sales demo in production since July 2026. The product's final form is not decided.` Not chosen: the second sentence alone; as it was for now |
+
+Built into `index.html` and `docs/facts.json` the same day. Not asked: Salpa's state tag `venture` (kept, the
+scale's word for a venture that is not a product yet) and SpectralForge's `codec-damaged`, which the reading
+found to hold in the narrow sense the product's documents give it.
