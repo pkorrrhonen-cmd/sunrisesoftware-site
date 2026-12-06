@@ -3,6 +3,33 @@
 Sessiokohtainen muutosloki, uusin ensin. Tila on `BUILD_INFO.json`:ssa, avoimet asiat sen
 `next`-listassa, päätökset `decisions/`-kansiossa. Tämä tiedosto kertoo mitä tehtiin ja miksi.
 
+## Sessio 14, deploy (6.12.2026): V7:n ensimmäinen osa livenä (PR #45)
+
+**Deploy:** PR #45 squash-mergetty Petrin sanalla ("Mergeä #45") 16:40:57Z (`037a3d3`), Site checks ja Cloudflare
+Pages vihreinä. Livenä 16:41:59Z. Ennen mergeä esikatselu `18bbc0f0.sunrisesoftware-site.pages.dev` verrattiin
+haaraan (etusivu erosi vain analytiikkaskriptillä) ja kuvattiin erillisellä Edgellä kaikilla kuudella koolla:
+näyttämö, laattapino ja videot toimivat kuten paikallisesti. Käsin sitä ei selattu eikä oikealla puhelimella kokeiltu.
+
+**Todennettu livestä:** etusivu eroaa mainista vain analytiikkaskriptillä, `sitemap.xml` on tavulleen mainin, neljä
+alasivua eroavat kahdella rivillä (analytiikka, kuten ennenkin), neljä videota vastaavat 206. Erillinen Edge
+liveosoitteessa: näyttämö 1440, 1280 ja 1100 px:n leveydellä ja jokainen video käynnissä, kun sen laatta on edessä;
+laattapino 375 px:n leveydellä, matalassa ikkunassa ja vähennetyllä liikkeellä; mikään ei piilossa, ei
+konsolivirheitä.
+
+**Mitattu livestä (Lighthouse 13.7.0 mobiili, viisi ajoa):** neljässä 100/100/100/100, FCP ja LCP 1,10 to 1,16 s,
+CLS 0, kuten 17.11. Yhdessä suorituskyky 99 ja LCP 2,13 s, koska suurin piirros oli muotokuva. Vertailu: vanha ja
+uusi julkaisu vuorotellen omista Cloudflare-osoitteistaan, 14 ajoa kumpaakin: muotokuva oli suurin piirros vanhalla
+kerran ja uudella kahdesti, muuten LCP noin 1,1 s. Ilmiö on siis V6:n heron oma (muotokuva ja otsikko häivytetään
+sisään ensimmäisen piirron jälkeen). Otos ei näytä, että näyttämö olisi lisännyt sitä, eikä riitä sulkemaan pientä
+eroa pois. Ehdotus Petrille `next`-listassa.
+
+**Atlaksen peili:** `sw-sivusto.STATUS` v51. Moduulin `sws.site` ja järjestelmäkuvauksen päivitys lähetetään kerran,
+kun V7:n kaikki osat ovat livenä. BUILD_INFO 5.19.1. Sivua ei muutettu tässä PR:ssä.
+
+**Seuraavaksi:** §03:n karuselli (sitä ennen §03:n kahdeksan tuotteen faktat luetaan uudelleen), sitten §04:n
+aikajana kuvineen. Petrin katsottavana: heron LCP-ehdotus, sirun paikka Luviamon videon tekstin päällä, ja kaksi
+§02:n sanamuotoa (Luviamon "Five rooms", Somnuksen äänitutkimuslause).
+
 ## Sessio 14, V7:n ensimmäinen osa (6.12.2026): §02:n näyttämö, lasi ja aurinkokisko
 
 **Petri:** "Tee tämä tehtävä tässä". V7:n ensimmäinen osa rakennettiin samassa sessiossa haaraan `claude/v7-stage`
