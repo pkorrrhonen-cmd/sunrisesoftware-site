@@ -2,6 +2,26 @@
 
 Opitut virheet ja estosäännöt, jotta niitä ei toisteta. Uusin ensin.
 
+## 6.12.2026: sama kierroskirjain varattiin toisen kerran, koska avoimia haaroja ei luettu
+
+**Mitä tapahtui:** Pääsessio aloitti kierroksen BB §02:n näyttämöstä heti `git fetch origin` jälkeen, kun main oli
+`f7b66f2` ja haara sen tasalla. Karusellin sessio oli samaan aikaan nimennyt oman kierroksensa BB:ksi haarassaan
+(alla oleva merkintä), ja se haara oli jo originissa. Petri päätti pääsession kolme kohtaa tunnuksilla BB.1 to BB.3,
+PR #50 avattiin, ja karuselli (PR #49) mergettiin mainiin ennen sitä. Petrin sana "Mergeä #50" osui ristiriitaan
+kolmessa dokumentissa, ja mainissa oli jo toinen kierros BB. Mitään väärää ei mennyt liveen: main yhdistettiin
+haaraan, kierros nimettiin kirjauksissa BC:ksi, portti ja mittaukset ajettiin uudelleen ja merge tehtiin sitten.
+Squash-commitin otsikkoon jäi silti "kierros BB", koska GitHub otti sen haaran ensimmäisestä commitista eikä
+PR:n korjatusta otsikosta.
+
+**Estosääntö:**
+- Kierroksen kirjain varataan lukemalla myös originin avoimet haarat, ei vain main:
+  `git grep -h -o -E "Round [A-Z]{2}" $(git branch -r --format="%(refname)") -- docs/design` näyttää käytetyt
+  kirjaimet. Kun toinen sessio rakentaa samaan aikaan, kirjain kysytään siltä tai otetaan seuraava vapaa.
+- Ennen mergeä ajetaan `git fetch origin` ja luetaan PR:n mergeable-tila. Jos main on liikkunut, se yhdistetään
+  haaraan ja portti ja mittaukset ajetaan yhdistetylle sivulle ennen mergeä.
+- Kun PR:n otsikko on muuttunut avaamisen jälkeen, squash-mergelle annetaan otsikko itse (`gh pr merge --squash
+  --subject`), koska monen commitin PR:ssä GitHub voi ottaa otsikon ensimmäisestä commitista.
+
 ## 6.12.2026: main haettiin vain session alussa, ja se liikkui kesken työn
 
 **Mitä tapahtui:** Karuselli-sessio haki mainin alussa (`ff4f214`) ja työskenteli sen päällä useita tunteja. Sillä

@@ -3,6 +3,31 @@
 Sessiokohtainen muutosloki, uusin ensin. Tila on `BUILD_INFO.json`:ssa, avoimet asiat sen
 `next`-listassa, päätökset `decisions/`-kansiossa. Tämä tiedosto kertoo mitä tehtiin ja miksi.
 
+## Sessio 14, deploy (6.12.2026): kierros BC livenä (PR #50)
+
+**Deploy:** Petrin sana ("Mergeä #50") osui ensin ristiriitaan, koska main oli saanut karusellin (PR #49, `0d2db2e`,
+18:51:41Z) PR:n ollessa auki. Main yhdistettiin haaraan (`eae85bb`), portti ja mittaukset ajettiin yhdistetylle
+sivulle paikallisesti ja esikatselussa, ja PR #50 squash-mergettiin 19:00:24Z (`6c46f8d`), Site checks ja Cloudflare
+Pages vihreinä. Livenä 19:01:20Z; noin puoli minuuttia aiemmin tehty haku sai vielä edellisen sivun, ja kolme hakua
+sen jälkeen kantoivat muutoksen. Tuotannon build kantaa myös karusellin.
+
+**Todennettu livestä:** etusivu eroaa mainista `6c46f8d` vain analytiikkaskriptillä, `sitemap.xml` on tavulleen
+mainin, neljä alasivua eroavat kahdella rivillä kuten ennenkin. Näyttämö liveosoitteessa 1920x1080, 1440x900,
+1280x720 ja 1100x700, neljä tuotetta kullakin: alimman sirun ja tuoteviivan väli 31 to 46 px, yksikään siru ei osu
+viivaan, tekstiin, toiseen siruun eikä ikkunan reunaan, ei konsolivirheitä. Sarake (375x812, 1366x650 ja
+vähennetty liike): 12 sirua rivissä videon alla, ei vaakavieritystä, ja Luviamon kortti alkaa `Ideate, plan,
+produce, publish, track: one platform ...`.
+
+**Ei mitattu tässä kirjauksessa:** karuselli (sen oma deploy-kirjaus on PR #51) eikä Lighthouse PR #50:n jälkeen;
+muutos on kaksi CSS-arvoa ja yksi virke.
+
+**Tiedossa:** squash-commitin otsikossa lukee "kierros BB", koska GitHub otti sen haaran ensimmäisestä commitista;
+kirjaus on BC (LESSONS 6.12.2026). PR #51 ja tämä kirjaus koskevat samoja tiedostoja (BUILD_INFO, CHANGELOG), joten
+jälkimmäisenä mergettävä sovitetaan ensin mainiin.
+
+**Atlas:** `sw-sivusto.STATUS` v54, kirjoitettu karusellin v53:n päälle niin, että sen sisältö säilyi. BUILD_INFO
+5.21.2. Sivua ei muutettu tässä PR:ssä.
+
 ## Sessio 14, kierros BC (6.12.2026): §02:n näyttämön sirut kortin alle ja Luviamon ensimmäinen virke
 
 Näyttämön rakentamisesta jäi Petrille kolme asiaa (`BUILD_INFO.next`): vasen siru oli videon kuvan päällä, ja
