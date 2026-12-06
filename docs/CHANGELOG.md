@@ -37,9 +37,13 @@ muotokuvan aina, kun kuva on myöhässä (0,74 s ja 1,66 s viiveillä 0,6 s ja 1
 Ensimmäinen rakennus sulki sen mutta avasi pienemmän aukon: jo saapunut mutta purkamaton kuva piirtyi ensimmäisen
 kerran häivytyksen alettua (muotokuva kahdessa latauksessa kolmesta, kun kuva tuli heti). **Tarkennus:** häivytys
 odottaa kuvan purkua (`img.decode()`), ja läpinäkyvä kuvio on omalla tasollaan (`will-change: opacity`).
-Tarkennettuna ingressi oli suurin piirros 18 latauksessa 18:sta (kuva heti, 0,6 s ja 1,5 s myöhässä). Yksi
-paikallinen ajo kuorman alla, kun karusellisessio mittasi samalla koneella, näytti otsikon ja kerran muotokuvan
-sekunteja myöhässä; hiljaisella koneella toistettuna ei.
+Tarkennettuna ingressi oli paikallisesti suurin piirros 18 latauksessa 18:sta, mutta Cloudflaressa heti saapunut
+kuva laskettiin yhä kahdesti kuudesta: häivytys ehti alkaa ennen sivun ensimmäistä näytettyä ruutua. **Kolmas
+rakennus:** häivytys alkaa, kun kuva on purettu ja selain on raportoinut ensimmäisen piirron
+(`first-contentful-paint`), kaksi ruutua myöhemmin, ja siinä on sama 0,15 s viive kuin ennen muutosta. Cloudflaressa
+ingressi 24 latauksessa 24:stä (kuva heti, 0,6 s ja 1,5 s myöhässä), paikallisesti 24/24, ja muotokuva päätyi
+näkyväksi jokaisessa; nykyinen julkaisu laski samassa kokeessa myöhäisen muotokuvan 8/8. Yli viiden sekunnin
+merkintää (kone jumissa, kun karusellisessio mittasi samaan aikaan) ei lasketa tulokseksi.
 
 **Mitä muutos ei tee:** se ei tuo muotokuvaa ihmiselle aiemmin. Se poistaa mittauksesta sattuman. SEED v5.1.0
 kohdat 3.3 ja 5.5. BUILD_INFO 5.20.0.
