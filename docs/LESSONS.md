@@ -2,6 +2,21 @@
 
 Opitut virheet ja estosäännöt, jotta niitä ei toisteta. Uusin ensin.
 
+## 6.12.2026: vaiennettu virhe päästi PR:n matkaan yhdellä tiedostolla seitsemästä
+
+**Mitä tapahtui:** V7:n deploy-kirjauksen commitissa `git add` sai listassaan polun, jota ei enää ollut (arkistoon
+siirretyn SEEDin vanha paikka), ja kaatui lisäämättä mitään. Virheilmoitus oli ohjattu pois (`2>/dev/null`), ja
+komentoketju jatkui puolipisteen yli: commit sisälsi vain aiemmin tehdyn tiedostosiirron, se työnnettiin, ja PR #56
+avattiin yhdellä tiedostolla seitsemästä. Vika näkyi vasta `git status` -tulosteesta saman komennon lopussa, ja
+puuttuvat tiedostot lisättiin heti omana commitinaan. Mitään ei ehditty mergetä.
+
+**Estosääntö:**
+- Gitin komentojen virheitä ei vaienneta. `git add`, `git commit` ja `git push` ketjutetaan `&&`:llä, ei
+  puolipisteellä, jotta epäonnistunut lisäys pysäyttää ketjun.
+- Ennen työntöä luetaan `git show --stat HEAD` ja verrataan sitä aiottuun tiedostolistaan, ja `git status --short`
+  on tyhjä.
+- Siirretyn tiedoston vanhaa polkua ei anneta `git add`:lle; `git mv` on jo lisännyt siirron.
+
 ## 6.12.2026: kierroskirjain törmäsi kolmannen kerran, koska sääntö luki vain sen, mikä oli jo työnnetty
 
 **Mitä tapahtui:** Aikajanan kierros nimettiin BD:ksi sen jälkeen, kun originin avoimet haarat oli luettu, kuten
