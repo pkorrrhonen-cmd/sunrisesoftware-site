@@ -98,6 +98,28 @@ they were taken, with the file names of that day.
 | E.3 | Open Graph image | 1200×630: the headline on the sunrise paper with the sun mark, no portrait; generated with the page assets | OK |
 | E.4 | Clip weight | any clip on the page is under 4 MB, muted, autoplay only in view, with a poster; the MasterForge EQ capture (3.4 MB) fits and is copied to `docs/mockups/media/masterforge-eq.mp4` | OK |
 
+## F. §04 timeline pictures (V7, built 6.12.2026)
+
+Five pictures on three entries, decided in round AZ.3 (`docs/design/copy-v4-pages.md`, items 4.17 to 4.19; the
+alt texts in 4.23, round BG.4). Each is a small tilted card on its entry, a button that opens the picture in the
+lightbox. Made by `docs/mockups/timeline-pictures.py` from the edited pictures of the mockup
+(`docs/mockups/flow-5/media/`, made by `docs/mockups/flow-5/pictures.py`, which lists what was taken out of each
+source; the sources stay outside this public repository). Every picture was looked at again at its full size
+before the build, because the lightbox opens it there (LESSONS 6.12.2026): none shows a certificate number, an
+account name, a signature, an address or a build string. The team's badges show three first names, and the body
+names all four by Petri's decision (AZ.2).
+
+| # | Entry | Picture | Files under `images/` | Caption in the lightbox | Status |
+|---|---|---|---|---|---|
+| F.1 | CASSINI, 29 Nov 2026 | the team in front of the organiser's backdrop, cut to the four | `recent-cassini-team.webp` 864x548, `.jpg`, card `-420.webp` | `The GridGuard team at the CASSINI Hackathon · Espoo` | OK (AZ.3) |
+| F.2 | CASSINI, 29 Nov 2026 | a still of the public demo's control room, cut below its header | `recent-gridguard-control-room.webp` 1200x750, `.jpg`, card `-420.webp` | `gridguard.sunrisesoftware.app · the control room` | OK (AZ.3) |
+| F.3 | Since AI, 8 Nov 2026 | the certificate of achievement without its number and signature blocks | `recent-since-ai-certificate.webp` 1300x919, `.jpg`, card `-380.webp` | `Since AI 2026 · certificate of achievement` | OK (AZ.3) |
+| F.4 | AMD ACT III, 18 Oct 2026 | the title frame of the As Prescribed demo video | `recent-as-prescribed-title.webp` 1280x720, `.jpg`, card `-420.webp` | `As Prescribed · the demo video's title frame` | OK (AZ.3) |
+| F.5 | AMD ACT III, 18 Oct 2026 | the certificate of completion, cut to its face | `recent-amd-act3-certificate.webp` 465x523, `.jpg`, card `-260.webp` | `AMD Developer Hackathon ACT III · certificate of completion` | OK (AZ.3) |
+
+The card on the page is the small file (twice its widest drawn size); the lightbox opens the full one, named in
+`data-full`, and falls back to the small one if the full one does not arrive.
+
 ---
 
 ## Open questions the list raises

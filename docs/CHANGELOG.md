@@ -3,6 +3,80 @@
 Sessiokohtainen muutosloki, uusin ensin. Tila on `BUILD_INFO.json`:ssa, avoimet asiat sen
 `next`-listassa, päätökset `decisions/`-kansiossa. Tämä tiedosto kertoo mitä tehtiin ja miksi.
 
+## Sessio 14, V7:n kolmas osa (6.12.2026): §04:n aikajana
+
+**Toimeksianto:** Petrin sana "Aloita aikajana". V7:n kolmas ja viimeinen osa rakennettiin tässä sessiossa haaraan
+`claude/v7-timeline` mainista `528bfa0`. Kierros on kirjauksissa BG. Laatikoissa kohdat olivat BD.1 to BD.4:
+kirjain luettiin originin avoimilta haaroilta, mutta rinnakkain kulkenut sanamuotosessio ei ollut vielä työntänyt
+omiaan, ja sen kierrokset BD to BF ehtivät mainiin ensin (PR #53). Kolmas sama törmäys saman päivän aikana
+(LESSONS).
+
+**Rakennettu `index.html`:ään (adr.sws.026, SEED 3.7):** §04 on aikajana: kolme päivättyä merkintää viivalla, jota
+aurinko kulkee lukijan kohdalle asti. Viivan solmu syttyy, kun aurinko saavuttaa sen, ja jokainen merkintä on
+lasikortti, joka nousee paikalleen vierittäessä. Kortissa on tapahtumarivi aurinkopisteen perässä, otsikko,
+kappale, pilleri ja oikealla merkinnän kuvat pieninä kallistettuina kortteina, jotka aukeavat lightboxiin. Osio
+sai lukunumeron 04 ja kaksi valokappaletta. CASSINI-merkintä on uusi (kierros AZ: GridGuard, toinen sija, Fingridin
+haasteen virke ja kolmen joukkuetoverin nimet); kahden vanhan merkinnän jokainen sana on ennallaan. Vanhat rivit
+hiusviivoilla (`.recent`, `.entry`) on poistettu.
+
+**Kierros BG (Petri, kaikki suosituksen mukaan):** neljä asiaa, jotka olivat mockupissa ehdotuksina eikä niitä
+kysytty kierroksessa AZ. BG.1 CASSINI-merkinnän päiväys `29 Nov 2026`, tuloksen päivä kuten muissakin. BG.2
+tapahtumarivit `12th CASSINI Hackathon · Espoo`, `Since AI 2026 · Turku` ja `AMD Developer Hackathon ACT III`.
+BG.3 merkinnän pilleri `Try the demo ↗` osoitteeseen `gridguard.sunrisesoftware.app`. BG.4 joukkuekuvan alt nimeää
+joukkueen (ehdotukseni, valittu), muut neljä alt-tekstiä kuten mockupissa. Kirjattu `copy-v4-pages.md`:hen (kohdat
+4.12 to 4.23 ja Round BG).
+
+**Kuvat:** viisi kuvaa `images/recent-*`: täysi WebP, JPG-varakuva ja pieni korttitiedosto kustakin
+(`docs/mockups/timeline-pictures.py`, joka lukee mockupin jo muokatut kuvat; lähteet pysyvät repon ulkopuolella).
+Jokainen kuva katsottiin uudelleen täydessä koossa, koska lightbox avaa sen siinä: ei todistusnumeroa, tilin
+nimeä, allekirjoitusta, osoitetta eikä build-merkkijonoa. `apps-v3.md` sai osan F.
+
+**Mitä rakentaminen tarkensi (SEED v5.3.0 kohta 0):** tyylit ovat pysähtynyt sivu (viiva täynnä, solmut
+sytytettyinä, kortit suorina), ja skripti merkitsee listan `.live`-tilaan vain kun sivu liikkuu, joten ilman
+JavaScriptiä, vähennetyllä liikkeellä ja staattisessa kaappauksessa aikajana näkyy kokonaan ilman omia sääntöjä.
+Kuva on nappi, joten näppäimistö tavoittaa sen (Enter avaa, Escape sulkee). Kortilla on pieni tiedosto ja
+lightbox avaa täyden (`data-full`). Puhelimella merkinnän kaksi kuvaa pysyvät rinnakkain tekstin alla.
+
+**Lightboxin varmistus:** ensimmäisessä tarkistusajossa yhden ison kuvan haku epäonnistui kerran, ja lightbox jäi
+pimeäksi pelkän kuvatekstin kanssa. Lightbox näyttää nyt pienen kuvan, jos täysi ei saavu; koskee myös karusellin
+ReviewGlass-korttia. Tarkistettu pakottamalla haku epäonnistumaan.
+
+**Tarkistettu paikallisesti:** `node scripts/check-site.mjs --links` vihreä (93 paikallista tiedostoa, ulkoiset
+linkit vastaavat, 12 tuotetta faktoja vasten), sivun skriptit jäsentyvät. Erillinen Edge 1920x1080, 1440x900,
+1280x720, 820x1180 ja 375x812: viiva täyttyy, solmut syttyvät, kortit nousevat, kaikki viisi kuvaa latautuvat, ei
+vaakavieritystä, puhelimella `innerWidth` 375, ei konsolivirheitä. Vähennetty liike (1440 ja 375) ja ilman
+JavaScriptiä (1440 ja 375): viiva täynnä, solmut sytytettyinä, kortit suorina, mikään ei ole piilossa. Lightbox
+näppäimistöllä ja jokaisen viiden kuvan klikkauksella: oikea täysi tiedosto ja kuvateksti. Näyttämön mittaus
+(kierros BC) ajettiin uudelleen: ennallaan.
+
+**Mitattu (Lighthouse 13.7.0 mobiili, main ja rakennettu sivu vuorotellen, kumpikin oman palvelimensa juuresta
+samalta levyltä, 24 ajoa kumpaakin):** saavutettavuus, käytännöt ja SEO 100 jokaisessa ajossa. Main: suorituskyky
+100 ja LCP 0,88 to 0,97 s kaikissa 24:ssä, ingressi suurin piirros. Rakennettu sivu: sama 22 ajossa (LCP 0,89 to
+0,97 s), ja kahdessa ajossa otsikko suurin piirros (LCP 2,10 s, suorituskyky 97 ja 99). Sivu painaa 215 kt (main
+212 kt); aikajanan kuvista yksikään ei lataudu ensilatauksessa.
+
+**Kahden hitaan ajon syy luettiin ajoista:** molemmissa ingressi siirtyi 0,0002 syystä `Web font loaded`, ja
+fontteja pyydettiin 35 ja 77 ms:n kohdalla (puhtaassa ajossa 15 ms). Fontit saapuivat ensimmäisen piirron jälkeen,
+joten otsikko piirrettiin uudelleen omalla kirjasimellaan ja laskettiin myöhään. Tämä on heron tunnettu tapaus
+(mainilla 1/6 aiemmin samana päivänä), eikä aikajanalla ole siinä osaa; aiemmin kirjattu syy "selain pudottaa
+ruutuja" oli arvaus. Otanta (2/24 vastaan 0/24) ei kerro, osuuko rakennettu sivu siihen useammin, joten asia
+laskettiin suoraan selaimen omista LCP-merkinnöistä: 30 latausta kumpaakin vuorotellen, prosessori sellaisenaan ja
+nelinkertaisesti hidastettuna, ingressi 30/30 molemmille molemmilla tavoilla.
+
+**Hylätty erä:** ensimmäisessä mittauksessa sivut olivat saman palvelimen alikansioissa, jolloin juuripolut
+(fontit, manifest) vastasivat 404 ja molemmat mittasivat LCP 1,95 s ja best practices 96. Luvut eivät olleet
+mainin, joten erä hylättiin (LESSONS).
+
+**Ei mitattu:** lasin vierityksen sujuvuus oikealla puhelimella. **Ei katsottu:** Firefox ja Safari.
+
+**Muut tiedostot:** SEED v5.3.0 (v5.2.0 arkistoon; CLAUDE.md ja README osoittavat uuteen), `look-2026-12.md`
+(V7's third section, Round BG), LESSONS neljä merkintää (kierroskirjain, alikansiovertailu, arvattu syy, pimeä lightbox),
+BUILD_INFO 5.22.0.
+
+**Avoinna:** Petrin sana commitille, PR:lle ja mergelle; sen jälkeen esikatselun mittaus, livetarkistus,
+deploy-kirjaus ja Atlaksen STATUS. Kun aikajana on livenä, V7 on kokonaan tuotannossa: SEED v4.1.0 arkistoon,
+README:n Status-osio ajan tasalle ja Atlaksen `sws.site`-päivitys kerralla. Heron fonttikilpa on oma kierroksensa.
+
 ## Sessio 14, deploy (6.12.2026): kierros BC livenä (PR #50)
 
 **Deploy:** Petrin sana ("Mergeä #50") osui ensin ristiriitaan, koska main oli saanut karusellin (PR #49, `0d2db2e`,
