@@ -3,6 +3,42 @@
 Sessiokohtainen muutosloki, uusin ensin. Tila on `BUILD_INFO.json`:ssa, avoimet asiat sen
 `next`-listassa, päätökset `decisions/`-kansiossa. Tämä tiedosto kertoo mitä tehtiin ja miksi.
 
+## Sessio 14, deploy (6.12.2026): V7 kokonaan livenä, §04 aikajanana (PR #55)
+
+**Deploy:** PR #55 squash-mergetty Petrin sanalla ("Mergeä #55") 20:11:37Z (`930c8e3`), Site checks ja Cloudflare
+Pages vihreinä; squash-otsikko annettiin itse. Livenä 20:12:33Z: 20:11:50Z tehty haku sai vielä edellisen sivun, ja
+kolme hakua sen jälkeen kantoivat aikajanan. Tämän myötä V7 on kokonaan tuotannossa: näyttämö (PR #45), karuselli
+(PR #49) ja aikajana (PR #55).
+
+**Todennettu livestä:** etusivu eroaa mainista `930c8e3` vain analytiikkaskriptillä, `sitemap.xml` on tavulleen
+mainin, neljä alasivua eroavat kahdella rivillä kuten ennenkin, ja aikajanan 15 kuvatiedostoa vastaavat 200 repon
+tavumäärillä. Erillinen Edge liveosoitteessa 1920x1080, 1440x900, 1280x720, 820x1180 ja 375x812: viiva täyttyy,
+solmut syttyvät, kortit nousevat, viisi kuvaa latautuvat, ei vaakavieritystä, puhelimella `innerWidth` 375, ei
+konsolivirheitä. Vähennetyllä liikkeellä ja ilman JavaScriptiä (1440 ja 375): viiva täynnä, solmut sytytettyinä,
+kortit suorina. Lightbox näppäimistöllä ja jokaisella viidellä kuvalla; yhden ison kuvan haku estettynä pieni kuva
+näkyy. Näyttämö on ennallaan neljällä koolla.
+
+**Mitattu livestä (Lighthouse 13.7.0 mobiili, kuusi ajoa):** 100/100/100/100 jokaisessa, FCP ja LCP 1,09 to
+1,14 s, ingressi suurin piirros jokaisessa, CLS 0, 226 kt. V7:n ehto (adr.sws.026: sivu pitää 17.11.2026 mitatut
+lukunsa) täyttyy. Ennen mergeä esikatselu ja livesivu vuorotellen, 8 ajoa kumpaakin: live 100 ja LCP 1,11 to
+1,17 s; esikatselu LCP 1,11 to 1,21 s, suorituskyky 100 seitsemässä ja 99 yhdessä; ingressi kaikissa 16:ssa.
+
+**V7:n sulkeminen (kirjaukset, ei sivumuutoksia):** `docs/SEED-v4.1.0.md` siirrettiin arkistoon, koska V6 ei ole
+enää tuotannossa. README:n Status-osio kirjoitettiin V7:lle (se kuvasi V6:ta 13.11.2026 tilassa ja sanoi kolmen
+alasivun olevan rakentamatta), ja sen kaksi viittausta V6:n speksiin päivitettiin. CLAUDE.md nimeää arkistoidun
+V6:n speksin. SEED v5.3.0:n tila- ja Supersedes-rivit ja kohta 5.5 sanovat V7:n olevan livenä. `check-site.mjs`:n
+kommentti viittaa SEEDiin ilman versionumeroa. BUILD_INFOn `page.design_version` on V7.
+
+**Atlas:** `sw-sivusto.STATUS` v58 (v57:n päälle, sen sisältö säilyttäen). Mallin päivitys lähetettiin kerran, kun
+kaikki osat olivat livenä: järjestelmäkuvaus (`prop_a72510753b714a28`) ja moduuli `sws.site`
+(`prop_98a6911ec5024b7f`), molemmat odottavat Petrin hyväksyntää katselimessa adr.sws.026:n luonnin
+(`prop_f3533b7d515446b5`) rinnalla.
+
+**Avoinna V7:n jälkeen (Petrin valinnan mukaan):** heron fonttikilpa omana kierroksenaan; otetaanko lasi
+alasivuille; Atlaksen ja Somnuksen omat alasivut ja AvoQ. Petrin katsottavana: lasin kiiltoviiva vaalentaa kortin
+vasemman yläkulman tekstiä (karusellin paneeli, aikajanan kortit). Ei mitattu: lasin vierityksen sujuvuus oikealla
+puhelimella. Ei katsottu: Firefox ja Safari. BUILD_INFO 5.22.1.
+
 ## Sessio 14, V7:n kolmas osa (6.12.2026): §04:n aikajana
 
 **Toimeksianto:** Petrin sana "Aloita aikajana". V7:n kolmas ja viimeinen osa rakennettiin tässä sessiossa haaraan

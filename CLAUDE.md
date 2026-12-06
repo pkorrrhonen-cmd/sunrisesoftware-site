@@ -4,8 +4,8 @@ The company site at https://sunrisesoftware.app/ (repo `pkorrrhonen-cmd/sunrises
 Static pages, no build step. Read `README.md` for layout and deploy, and the current
 `docs/SEED-v5.3.0.md` for the design system and the site's architecture, with
 `docs/design/copy-v3.md` (every text on the front page) and `docs/design/apps-v3.md` (every
-image), before editing copy or layout. `docs/SEED-v4.1.0.md` describes what production serves
-until V7 is live.
+image), before editing copy or layout. V7 is live since 6.12.2026; the spec of V6 is
+`docs/archive/SEED-v4.1.0.md`.
 
 ## Documents and where things go
 

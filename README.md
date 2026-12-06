@@ -7,25 +7,24 @@ Working practices are in `CLAUDE.md`; the design and content spec is the SEED in
 
 ## Status
 
-Production serves **V6**, a front page with its own pages (adr.sws.018, live since 13.11.2026,
-described by `docs/SEED-v4.1.0.md`). The next revision is **V7**, the page as a story scrolled
-through (adr.sws.026, decided 6.12.2026, built a section at a time): its spec is `docs/SEED-v5.3.0.md`, its
-mockup `docs/mockups/flow-5.html` and its decisions `docs/design/look-2026-12.md`. Every text of
-the sub-pages is in `docs/design/copy-v4-pages.md`, and the status round that led to V6 is
-`docs/design/review-2026-11.md`.
+Production serves **V7**: the front page is a story scrolled through (adr.sws.026, decided 6.12.2026 and built
+a section at a time the same day), and the site has its own pages (adr.sws.018, since 13.11.2026). The spec is
+`docs/SEED-v5.3.0.md`, the mockup `docs/mockups/flow-5.html` and the decisions `docs/design/look-2026-12.md`.
+The texts are in `docs/design/copy-v3.md` (the front page) and `docs/design/copy-v4-pages.md` (the sub-pages,
+section 04 and what changed since), and the status round that led to V6 is `docs/design/review-2026-11.md`.
 
-- **The front page** carries the V6 changes since 12.11.2026 (PR #7): section 04 Recent, the
-  HomeTeam drawer, the icon links and the structured data that names the products.
-- **`/silent-context/`**, the first sub-page, is live since 13.11.2026 (PR #9): the Since AI 2026
-  result with its vertical video, poster and share image.
-- `/rooms/`, `/reviewglass/` and `/hometeam/` are specified and not built.
+- **The front page**: the hero, §01 The connection, §02 the four products on a stage that sticks to the screen
+  (PR #45), §03 eight more in a carousel of glass cards with one detail panel (PR #49), §04 Recent as a timeline
+  of dated entries with pictures (PR #55), the SF3D history behind a button, §05 Approach and §06 Correspondence.
+- **The sub-pages**, each live since 13.11.2026: `/silent-context/` (PR #9), `/rooms/` (PR #11),
+  `/reviewglass/` (PR #13) and `/hometeam/` (PR #16).
 
 Machine-readable state and the open items: `docs/BUILD_INFO.json`.
 
 ## Layout
 
 ```
-index.html              the front page (inline CSS + JS: the sky, reveals, the stage, the carousel, the chamber, the lightbox)
+index.html              the front page (inline CSS + JS: the sky, reveals, the stage, the carousel, the timeline, the chamber, the lightbox)
 silent-context/         a sub-page: index.html with the front page's frame copied in (SEED 2.1); paths start from /
 404.html                served for every unknown address (adr.sws.017)
 favicon.ico             16, 32 and 48 px, and icon-192.png, icon-512.png, icon-maskable-512.png,
@@ -43,8 +42,8 @@ scripts/icons.py        draws the icon files from the sun mark; run by hand, out
 .github/workflows/      CI: node scripts/check-site.mjs on pull requests and main
 CLAUDE.md               working practices for Claude Code sessions
 docs/
-  SEED-v5.3.0.md        the spec of V7: the page as a story scrolled through (glass, stage, carousel, timeline)
-  SEED-v4.1.0.md        the spec of V6, which is what production serves; archived when V7 goes live
+  SEED-v5.3.0.md        the spec of V7, which is what production serves: the page as a story scrolled through
+                        (glass, stage, carousel, timeline); the earlier versions are in docs/archive/
   design/               copy-v3.md (every text, decided), apps-v3.md (every image, decided), look brief,
                         review-2026-11.md (the status round and its decisions),
                         decision-method.md (how lists are decided: four boxes a round, and why it works),
@@ -105,7 +104,7 @@ CI (`.github/workflows/ci.yml`) is a gate on pull requests and `main`; it does n
 
 ## Documents
 
-- Before editing copy or layout, read SEED v4.1.0, which builds on SEED v3.0.0. Copy lives in
+- Before editing copy or layout, read the current SEED (`docs/SEED-v5.3.0.md`). Copy lives in
   `docs/design/copy-v3.md` and `docs/design/copy-v4-pages.md`, images in `docs/design/apps-v3.md`;
   the SEED indexes them and holds the design system.
 - Every status on the page carries a date and never a product version number (adr.sws.004,

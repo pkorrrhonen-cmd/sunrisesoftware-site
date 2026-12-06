@@ -1,7 +1,7 @@
 // Dependency-free checks for the static site. Run: node scripts/check-site.mjs [--links] [--readme <path>]
 // CI runs it without --links (no network in the gate); --links HEAD-checks every external URL.
 // --readme <path> also compares the profile README's product table with docs/facts.json (adr.sws.014).
-// Every page the sitemap names is checked: the front page and each sub-page (SEED v4.1.0, 5.8).
+// Every page the sitemap names is checked: the front page and each sub-page (the SEED, section 5.8).
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
