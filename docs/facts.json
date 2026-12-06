@@ -13,7 +13,7 @@
           "since": 2026,
           "where": { "label": "masterforge.app", "href": "https://masterforge.app" },
           "text": "AI music mastering built for the artifacts of neural-network audio. Real-time DSP engine, three tiers: Free, Starter and Pro.",
-          "checked": "masterforge.app 200, its pricing block: Free, Starter, Pro and pay-per-run credits (15.11.2026)"
+          "checked": "masterforge.app 200, its pricing block: Free, Starter, Pro and credits; masterforge origin/main 3a42f1b: docs/product.md (paying subscribers), docs/STATE.md (the free tier's measured chain promoted in September 2026) (6.12.2026)"
         },
         {
           "name": "Luviamo",
@@ -21,7 +21,7 @@
           "since": 2026,
           "where": { "label": "luviamo.app", "href": "https://luviamo.app" },
           "text": "Marketing lifecycle platform for Nordic SMBs: one brand voice carried from ideation to publication and measurement, replacing five to eight separate tools.",
-          "checked": "luviamo.app 200; luviamo docs/BUILD_INFO.json origin/main f8ba9fc7 (15.11.2026)"
+          "checked": "luviamo.app 200, its plans Solo, Team and Business, its channels Facebook, Instagram, email and newsletters; Luviamo origin/main 0a218e17 (6.12.2026)"
         }
       ]
     },
@@ -36,7 +36,7 @@
           "since": 2026,
           "where": { "label": "sf3d.fi", "href": "https://sf3d.fi", "after": " (lab notes)" },
           "text": "The home server for the work that needs a GPU: a language factory that produces Finnish training material, a research platform for small local models, and CI and security scans for part of the family's repositories. The audio research behind MasterForge's Smart Preparation was done on it in September 2026.",
-          "checked": "somnus docs/TOPOLOGIA.md origin/main 19d8bb5 (checked on the box 14.11.2026): the Linux CI runner for the approved repositories, jobs 08 to 22, the language factory's jobs, the probe experiments; spectralforge-api origin/main: the audio instruments copied from Somnus on 29.8.2026, Smart Preparation running on SpectralForge's server; the main session's reading of the same day for the Somnus video (15.11.2026)"
+          "checked": "somnus docs/TOPOLOGIA.md origin/main 6353046: two AMD cards with 52 GB between them, jobs and CI 08 to 22, the language factory, the probe experiments, the white paper still a draft; sf3d.fi 200 (6.12.2026). The sentence on the audio research rests on the reading of 15.11.2026: spectralforge-api origin/main, the audio instruments copied from Somnus on 29.8.2026, unchanged since"
         },
         {
           "name": "Atlas",
@@ -45,7 +45,7 @@
           "where": { "before": "Access-protected · ", "label": "how the decision rooms work", "href": "https://sunrisesoftware.app/rooms/" },
           "subpage": "/rooms/",
           "text": "The backbone of the work: every project, every partner and every decision in one place, so nothing drifts from what matters.",
-          "checked": "the page's plate and /rooms/ (built 13.11.2026)"
+          "checked": "atlas README and docs/BUILD_INFO.json origin/main 4182d2f: in use, Atlas Connect as the phone app for partners and the owner; connect.sunrisesoftware.app 200; the page's plate and /rooms/ (6.12.2026)"
         }
       ]
     },

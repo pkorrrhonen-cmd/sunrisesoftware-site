@@ -8,6 +8,7 @@
 //
 // Serve the repository root and open /docs/mockups/flow-5.html (the page's fonts and media are
 // root-absolute). ?v=stage|plates and ?m=full|calm pick a variant; ?static=1 stills the page.
+import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -16,7 +17,10 @@ const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..', '..', '..');
 const read = name => readFileSync(join(here, name), 'utf8');
 
-let page = readFileSync(join(root, 'index.html'), 'utf8');
+// The mockup stands on the front page as it was before V7 was built into it (main 8dbf29e, 6.12.2026):
+// since the stage went into index.html the §02 markers this script cuts at are no longer in the page.
+const V6_PAGE = '8dbf29e:index.html';
+let page = execFileSync('git', ['show', V6_PAGE], { cwd: root, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 });
 const FROM = '<!-- ============ §02 living plates ============ -->';
 const TO = '<!-- ============ Cryo chamber ============ -->';
 const a = page.indexOf(FROM), b = page.indexOf(TO);
