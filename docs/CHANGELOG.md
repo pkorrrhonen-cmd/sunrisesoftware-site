@@ -3,6 +3,26 @@
 Sessiokohtainen muutosloki, uusin ensin. Tila on `BUILD_INFO.json`:ssa, avoimet asiat sen
 `next`-listassa, päätökset `decisions/`-kansiossa. Tämä tiedosto kertoo mitä tehtiin ja miksi.
 
+## Sessio 14, deploy (6.12.2026): PR #43 livenä, Atlaksen peili
+
+**Deploy:** PR #43 squash-mergetty Petrin sanalla ("Mergeä #43") 14:38:51Z (`7cfbcb8`), Site checks ja Cloudflare
+Pages vihreinä. Livenä 14:40:09Z. Ennen mergeä esikatselu `328165ee.sunrisesoftware-site.pages.dev` verrattiin haaran
+tiedostoihin (etusivu erosi vain analytiikkaskriptillä, sitemap sama); selaimessa sitä ei katsottu työpöytä- ja
+puhelinleveydellä, merkintä katsottiin paikallisesti 1024 ja 375 px:n leveydellä.
+
+**Todennettu livestä:** etusivu eroaa mainista vain Cloudflaren analytiikkaskriptillä ja kantaa korjatun virkkeen
+("Synthetic data only. The code is public, and so is the demo."), pillerin demoon ja päiväyksen Revised 6 Dec 2026.
+`sitemap.xml` ja kaksi mockupin kuvaa ovat tavulleen mainin, neljä alasivua eroavat kahdella rivillä (analytiikka,
+kuten ennenkin), demon osoite vastaa 200. Lighthousea ei ajettu yhden virkkeen muutokselle.
+
+**Atlaksen peili:** `sw-sivusto.STATUS` v50. Lähetetty create adr.sws.026 (`prop_f3533b7d515446b5`, pending).
+Luettu samalla: malli kantaa V6:n kuvauksen, neljä moduulia ja stackin self-hosted-fonts, ja adr.sws.025:n create
+sekä 18.11. päivitykset (012, 001) ovat tilassa promoted (22.11.2026). `next`-listan vanhentuneet Atlas-rivit
+päivitetty sen mukaan. BUILD_INFO 5.18.2. Sivua ei muutettu tässä PR:ssä.
+
+**Seuraavaksi:** Petri hyväksyy adr.sws.026:n katselimessa. V7 rakennetaan Petrin kanssa osio kerrallaan, kukin
+mitattuna ennen mergeä: lasi, aurinkokisko ja §02:n näyttämö ensin.
+
 ## Sessio 14 (6.12.2026): sivu tarinaksi, Flow 5 ja kierros AY
 
 **Petrin toimeksianto:** tuotteiden esittely on "hieman vanhanaikainen". Lasimorfismia, leijuvia kortteja ja
