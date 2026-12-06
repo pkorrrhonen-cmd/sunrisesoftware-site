@@ -3,6 +3,76 @@
 Sessiokohtainen muutosloki, uusin ensin. Tila on `BUILD_INFO.json`:ssa, avoimet asiat sen
 `next`-listassa, päätökset `decisions/`-kansiossa. Tämä tiedosto kertoo mitä tehtiin ja miksi.
 
+## Sessio 14 (6.12.2026): sivu tarinaksi, Flow 5 ja kierros AY
+
+**Petrin toimeksianto:** tuotteiden esittely on "hieman vanhanaikainen". Lasimorfismia, leijuvia kortteja ja
+korttikaruselli, lisää futuristista liikettä, sivu joka elää selatessa ja vie itsensä läpi "kuin hyvä tarina
+kuvituksineen". Hackathon-tulokset ja AMD ACT III -osallistumistodistus recent-osaan; kuvat ja materiaali
+pyynnöstä.
+
+**Tarkistettu:** Since AI 2026 (kolmas viidestätoista) ja AMD ACT III (As Prescribed) ovat sivulla 12.11.2026
+alkaen (`index.html`, main `eb220f0`). CASSINI-hackathonia (GridGuard, Espoo 27. to 29.11.2026) ei ole sivulla
+eikä repossa. Sen tulokselle (Fingridin haasteen voitto, toinen sija kokonaiskilpailussa, Petrin sana) ei
+löytynyt luettavaa lähdettä: Atlaksen `cassini-2026` STATUS v19 päättyy lauantai-iltaan 28.11. ennen pitchejä.
+`gridguard.sunrisesoftware.app` vastaa (302 omaan esittelykierrokseensa). Since AI -todistus on PDF:nä
+`hackathons`-kansiossa repon ulkopuolella.
+
+**Mockup Flow 5:** `docs/mockups/flow-5.html`, jonka `docs/mockups/flow-5/build.mjs` kokoaa livesivun
+`index.html`:stä vaihtamalla osiot §02 to §04 mockupin omiin (`sections.html`, `style.css`, `script.js`); tekstit
+ovat sivun omat. Lasikortit valokappaleiden päällä, §02 kiinnittyvänä näyttämönä, §03 karusellina yhdellä
+tietopaneelilla, §04 aikajanana kuvapaikoin, oikeassa reunassa aurinkokisko ja osioiden takana lukunumerot.
+Katsottu selainpaneelissa 1440 ja 375 px:n leveydellä; puhelimella aikajanan kortti ylitti ruudun ja korjattiin.
+Näyttämöllä vain MasterForgen video nähtiin käynnissä, muut eivät olleet latautuneet kolmessa sekunnissa:
+tarkistetaan rakennetulta sivulta.
+
+**Kierros AY (Petri, kaikki suosituksen mukaan, `docs/design/look-2026-12.md`):** AY.1 §02 on näyttämö
+(puhelimella, matalassa ikkunassa ja vähennetyllä liikkeellä lasilaattojen pino); AY.2 §03 on karuselli ja yksi
+tietopaneeli; AY.3 §04 on aikajana, jonka merkinnässä on kuva (todistus, diplomi tai kaappaus); AY.4 liike on
+täysi sillä ehdolla, että etusivu pitää 17.11. mitatut lukunsa (100/100/100/100, LCP 1,1 s, CLS 0).
+
+**Kirjattu:** adr.sws.026 (accepted, ei rakennettu); `docs/SEED-v5.0.0.md` V7:n speciksi (osiot 0, 2, 3.7, 4,
+5.5, 5.6, 7 ja 8), v4.1.0 kuvaa tuotantoa kunnes V7 on livenä; `docs/SEED-v3.0.0.md` arkistoon, koska V6 on
+ollut livenä 13.11.2026 alkaen; CLAUDE.md ja README osoittavat uuteen SEEDiin. BUILD_INFO 5.18.0. Sivua ei
+muutettu, check-site vihreä.
+
+**Myöhemmin samana päivänä, lähde ja kuvat:** Petri antoi tuloksen osoitteen, Since AI -todistuksen (PDF),
+kuvakaappauksen AMD ACT III -todistuksen sivusta (ainoa kappale: lablabin latauslinkki ei enää toimi) ja tiimikuvan
+CASSINI-hackathonista, sekä luvan etsiä lisää kansioista. Luvat ovat kunnossa; todistuksista poistetaan se, mikä ei
+kuulu verkkosivulle, ja pienkuvat riittävät.
+
+- **Luettu `cassini.eu/hackathons/Finland`:** "2nd place: Team GridGuard", voittajat julkistettu sunnuntaina 29.11.
+  Fingridin haasteen ensimmäistä sijaa sivu ei kerro, eikä Atlaksen `cassini-2026` (säie päättyy 29.11. klo 13.44Z
+  ennen pitchejä): se on Petrin sana, ja kierros AZ kysyy, kantaako sivu sen.
+- **Kuvat** (`docs/mockups/flow-5/pictures.py`, tulokset `docs/mockups/flow-5/media/`, lähteet repon ulkopuolella):
+  tiimikuva rajattuna neljään (sivullinen jää rajauksen ulkopuolelle), GridGuardin julkisen demon ruutu rajattuna
+  otsakkeen alta (otsakkeen pienessä tekstissä on koontinumeroita), Since AI -todistus ilman numeroa ja
+  allekirjoituslohkoja, AMD ACT III -todistus rajattuna todistuksen kasvoihin (tilinimi, tunniste ja allekirjoitus
+  jäävät ulkopuolelle, mitään ei maalattu), ja `AMD act3/video/final`-kansiosta löytynyt As Prescribedin demovideon
+  otsikkoruutu. Mockupissa kuvat ovat pieniä kallistettuja kortteja, jotka aukeavat isoina; katsottu 1440 ja 375 px.
+- **Löytö: livesivu on väärässä As Prescribedista.** Sivu sanoo "it was never opened to the public". As
+  Prescribedin oma BUILD_INFO (16.10.2026) kirjaa julkisen repon ja demon `asprescribed.sunrisesoftware.app`, ja
+  molemmat vastaavat 6.12.2026. Väite luettiin 11.11. Atlaksen kuvauksesta. Korjausehdotus copy-v4-pages 4.20 ja
+  4.21, omana PR:nään Petrin kanssa. LESSONS 6.12.2026.
+- **Kierros AZ valmisteltu, ei kysytty** (copy-v4-pages 4.12 to 4.22): CASSINI-merkinnän otsikko ja teksti, kolmen
+  merkinnän kuvat, As Prescribedin korjaus.
+
+**Kierros AZ (Petri, kaikki suosituksen mukaan; copy-v4-pages, Round AZ):** AZ.1 otsikko `GridGuard, second place
+at the CASSINI Hackathon in Finland`; AZ.2 teksti Fingrid-lauseen ja kolmen tiimiläisen nimen kanssa (Fingrid-lauseen
+lähde on Petrin sana); AZ.3 kaikki viisi kuvaa; AZ.4 As Prescribedin lause korjataan nyt ja pilleri vie demoon.
+AZ.1 to AZ.3 tulevat sivulle V7:n aikajanan mukana; mockup näyttää ne päätettyinä.
+
+**Sivun muutos (AZ.4), tässä haarassa, ei commitoitu eikä livenä:** §04:n As Prescribed -merkinnän viimeinen virke
+on nyt `Synthetic data only. The code is public, and so is the demo.` ja sen alla pilleri `Try the demo ↗`
+osoitteeseen `asprescribed.sunrisesoftware.app`. Revisio 6 Dec 2026 (alatunniste, sitemapin etusivu,
+`BUILD_INFO.updated`). Tarkistettu: `check-site --links` vihreä (uusi osoite vastaa 200), merkintä katsottu
+paikallisesti 1024 ja 375 px:n leveydellä. Uuden estosäännön mukaan merkinnän muut väitteet luettiin samalla
+As Prescribedin README:stä: terveysraita, 14. to 18.10.2026, kolme tarkistusta, ristiriita pysäyttää ohjelman ja
+synteettinen data pitävät. BUILD_INFO 5.18.1.
+
+**Avoinna:** PR ja merge Petrin sanalla, esikatselu työpöytä- ja puhelinleveydellä ennen mergeä ja livetarkistus sen
+jälkeen. Sitten V7:n rakentaminen osio kerrallaan, kukin mitattuna ennen mergeä. Atlaksen peili (STATUS, ehdotus
+adr.sws.026:sta) on tekemättä.
+
 ## Sessio 13, päätös (18.11.2026): sulkutoimet
 
 **Session 13 kokonaisuus** (päätökset Petrin kanssa päätöslaatikoilla, kierrokset AS to AX): livenä tässä repossa

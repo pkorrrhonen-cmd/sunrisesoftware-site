@@ -35,3 +35,4 @@ decision). A decision is never deleted: a wrong one is superseded and the file s
 | [adr.sws.023](adr.sws.023.md) | Cloudflare adds only the analytics beacon to the served page | accepted |
 | [adr.sws.024](adr.sws.024.md) | Small text on the page passes WCAG AA contrast | accepted |
 | [adr.sws.025](adr.sws.025.md) | The typefaces are served from the site itself | accepted |
+| [adr.sws.026](adr.sws.026.md) | The page is a story scrolled through: glass, a product stage, a carousel and a timeline | accepted 6.12.2026, not built |
