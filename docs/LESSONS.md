@@ -2,6 +2,22 @@
 
 Opitut virheet ja estosäännöt, jotta niitä ei toisteta. Uusin ensin.
 
+## 6.12.2026: sääntö tuli päivää myöhemmin, eikä sen alle jääneitä väitteitä luettu uudelleen
+
+**Mitä tapahtui:** Livesivu on sanonut 12.11.2026 alkaen As Prescribedista "it was never opened to the public", ja
+copy-v4-pages 4.11 perusteli linkittömyyden sillä, ettei julkista pintaa eikä julkista repoa ole. Kumpikin luettiin
+11.11.2026 Atlaksen järjestelmäkuvauksesta. As Prescribedin oma repo kertoo toisin (BUILD_INFO 16.10.2026): repo on
+julkinen ja demo osoitteessa asprescribed.sunrisesoftware.app, ja molemmat vastaavat 6.12.2026. Sama virhetyyppi
+kirjattiin 12.11.2026 ("Atlaksen kuvaus repon sisällöstä ei ole repon tarkistus"), mutta sääntö syntyi päivää
+väitteen jälkeen, eikä sitä ennen samalla tavalla luettuja väitteitä käyty läpi. Virhe löytyi 25 päivää myöhemmin
+sattumalta, kun As Prescribedin demovideon loppuruudussa näkyi demon osoite.
+
+**Estosääntö:**
+- Kun LESSONS saa uuden säännön lähteen lukemisesta, samassa sessiossa luetaan uudelleen ne sivulla jo olevat
+  väitteet, jotka on tehty saman oletuksen varassa, ja kirjataan mitä luettiin.
+- Toisen projektin julkisuus (repo, demo) luetaan sen omasta reposta ja kokeillaan osoitteesta, ei Atlaksen
+  kuvauksesta. "Ei julkista pintaa" on väite, joka tarkistetaan kuten muutkin.
+
 ## 17.11.2026: suorituskyvyn syy arvattiin kahdesti ennen kuin se mitattiin
 
 **Mitä tapahtui:** PR M:n kirjaus nimesi muotokuvan häivytyksen etusivun LCP:n jäljellä olevaksi syyksi ja fonttien

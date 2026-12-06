@@ -7,9 +7,11 @@ Working practices are in `CLAUDE.md`; the design and content spec is the SEED in
 
 ## Status
 
-The site is moving from V5 (one page, SEED v3.0.0, live since 18.9.2026) to **V6**, a front page
-with its own pages (adr.sws.018). The spec is `docs/SEED-v4.1.0.md`, every new text is in
-`docs/design/copy-v4-pages.md`, and the status round that led to it is
+Production serves **V6**, a front page with its own pages (adr.sws.018, live since 13.11.2026,
+described by `docs/SEED-v4.1.0.md`). The next revision is **V7**, the page as a story scrolled
+through (adr.sws.026, decided 6.12.2026, not built): its spec is `docs/SEED-v5.0.0.md`, its
+mockup `docs/mockups/flow-5.html` and its decisions `docs/design/look-2026-12.md`. Every text of
+the sub-pages is in `docs/design/copy-v4-pages.md`, and the status round that led to V6 is
 `docs/design/review-2026-11.md`.
 
 - **The front page** carries the V6 changes since 12.11.2026 (PR #7): section 04 Recent, the
@@ -41,8 +43,8 @@ scripts/icons.py        draws the icon files from the sun mark; run by hand, out
 .github/workflows/      CI: node scripts/check-site.mjs on pull requests and main
 CLAUDE.md               working practices for Claude Code sessions
 docs/
-  SEED-v4.1.0.md        the spec of V6: the site's pages, design system, content index, assets, technical
-  SEED-v3.0.0.md        the spec of V5, which is what production serves; archived when V6 goes live
+  SEED-v5.0.0.md        the spec of V7: the page as a story scrolled through (glass, stage, carousel, timeline)
+  SEED-v4.1.0.md        the spec of V6, which is what production serves; archived when V7 goes live
   design/               copy-v3.md (every text, decided), apps-v3.md (every image, decided), look brief,
                         review-2026-11.md (the status round and its decisions),
                         decision-method.md (how lists are decided: four boxes a round, and why it works),

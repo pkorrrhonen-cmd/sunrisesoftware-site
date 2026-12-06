@@ -43,8 +43,19 @@ in the footer and the structured data, no employer's product names (adr.sws.006)
 | 4.7 | Entry 1, link | pill `Read the whole thing ↗` to `/silent-context/`; the repository link lives on that page | decided 11.11.2026, lands with that page |
 | 4.8 | Entry 2, date | `18 Oct 2026` | decided 11.11.2026 |
 | 4.9 | Entry 2, name (h3) | `As Prescribed, for the AMD Developer Hackathon` | decided 11.11.2026 |
-| 4.10 | Entry 2, body | `Five days on the health track. It turns a physiotherapy session into the patient's home program in the patient's own language, and it checks the therapist's prescription rather than the patient: every line is traced back to the words in the session, checked against the restrictions already on file, and translated back before anyone sees it. A conflict stops the program. Synthetic data only, and it was never opened to the public.` | decided 11.11.2026 |
-| 4.11 | Entry 2, link | none: there is no public surface and no public repository | decided 11.11.2026 |
+| 4.10 | Entry 2, body | `Five days on the health track. It turns a physiotherapy session into the patient's home program in the patient's own language, and it checks the therapist's prescription rather than the patient: every line is traced back to the words in the session, checked against the restrictions already on file, and translated back before anyone sees it. A conflict stops the program. Synthetic data only, and it was never opened to the public.` | decided 11.11.2026; the last sentence replaced on 6.12.2026 by 4.20 |
+| 4.11 | Entry 2, link | none: there is no public surface and no public repository | decided 11.11.2026; **the reason is wrong** (checked 6.12.2026, below), see 4.21 |
+| 4.12 | Entry 0 (the newest, V7's timeline), date | `29 Nov 2026`, the Sunday the winners were announced | proposed 6.12.2026, shown with round AZ in the mockup and not asked separately |
+| 4.13 | Entry 0, event line (mono, behind the sun dot) | `12th CASSINI Hackathon · Espoo` | proposed 6.12.2026, shown with round AZ in the mockup and not asked separately |
+| 4.14 | Entry 0, name (h3) | `GridGuard, second place at the CASSINI Hackathon in Finland` | **decided 6.12.2026 (AZ.1)** |
+| 4.15 | Entry 0, body | `One weekend in Espoo, every line written there. GridGuard watches the power grid's line corridors on every free satellite pass. Public registers explain the changes that are already known, so a crew or a paid satellite image is used only where nothing explains a change. Of the teams on Fingrid's challenge, ours was placed first. I built the data and the engine, Janne Piiroinen the service and the interface, and Timo Oiva and Sami Malmi the pitch.` | **decided 6.12.2026 (AZ.2)**, with the sentence on Fingrid's challenge and the three names. The source of that sentence is Petri's word of 6.12.2026: the organiser's page does not carry it |
+| 4.16 | Entry 0, link | pill `Try the demo ↗` to `https://gridguard.sunrisesoftware.app` | proposed 6.12.2026 |
+| 4.17 | Entry 0, pictures | the team in front of the organiser's backdrop (caption `The GridGuard team at the CASSINI Hackathon · Espoo`) and a still of the demo's control room (caption `gridguard.sunrisesoftware.app · the control room`) | **decided 6.12.2026 (AZ.3)**; the captions as shown in the mockup |
+| 4.18 | Entry 1, picture | the Since AI certificate of achievement without its number and its signature blocks (caption `Since AI 2026 · certificate of achievement`) | **decided 6.12.2026 (AZ.3)** |
+| 4.19 | Entry 2, pictures | the title frame of the As Prescribed demo video (caption `As Prescribed · the demo video's title frame`) and the AMD ACT III certificate of completion, cut to its face (caption `AMD Developer Hackathon ACT III · certificate of completion`) | **decided 6.12.2026 (AZ.3)** |
+| 4.20 | Entry 2, body, last sentence | now `Synthetic data only, and it was never opened to the public.`, which is wrong. Proposal: `Synthetic data only. The code is public, and so is the demo.` | **decided 6.12.2026 (AZ.4)** as proposed; built into the front page the same day |
+| 4.21 | Entry 2, link | now none. Proposal: pill `Try the demo ↗` to `https://asprescribed.sunrisesoftware.app`; the repository `github.com/Sunrisesoftware-app/as-prescribed` as the second choice | **decided 6.12.2026 (AZ.4)**: the pill to the demo; built into the front page the same day |
+| 4.22 | Entries 1 and 2, event lines (V7's timeline) | `Since AI 2026 · Turku` and `AMD Developer Hackathon ACT III` | proposed 6.12.2026 |
 
 Checked for 4.4 to 4.11 on 11.11.2026, from Atlas `SINCEAI-2026-HACKATHON-TAKEAWAY` v1 and the
 `as-prescribed` system description, and from GitHub:
@@ -62,6 +73,36 @@ Checked for 4.4 to 4.11 on 11.11.2026, from Atlas `SINCEAI-2026-HACKATHON-TAKEAW
 Open questions for the boxes: whether the money (250 euros) is named, whether the two beaten-by
 teams are named, and whether entry 2 says plainly that its recall gate failed, which the page's
 own honesty rule argues for and no reader would ask for.
+
+Checked for 4.12 to 4.22 on 6.12.2026:
+
+- `https://www.cassini.eu/hackathons/Finland` (the address Petri gave, read on 6.12.2026). The page's
+  title is `12th CASSINI Hackathon | Finland | EU Space for Peace and Resilience`; the event is
+  on-site in Espoo on `27 - 29 November`, organised by Ultrahack and funded by EUSPA. Under
+  `12th CASSINI Hackathon Finland Winners`: `1st place: Team Baltic Shield`, **`2nd place: Team
+  GridGuard`**, `3rd place: Team Moonshot`, `Honorary Mention: Team Revisit`. GridGuard's line
+  there: `GridGuard watches every kilometre of the power grid on every free satellite pass. Open
+  data registers explain the known changes, so crews and paid satellite images are used only where
+  a change cannot be explained.` The winners were announced on Sunday 29 November at 18:00.
+- **Fingrid's challenge.** The page names Fingrid as one of the four makers of the local
+  sub-challenge `Resilient Finland` and as a sponsor, and one of that sub-challenge's questions is
+  about monitoring electricity transmission infrastructure from satellite imagery. It does not say
+  which team won which challenge. That GridGuard was placed first among the teams on Fingrid's
+  challenge, of which there were more than ten, is Petri's word of 6.12.2026. Atlas `cassini-2026`
+  does not record the result either: its thread ends on 29.11.2026 at 13:44Z, before the pitches.
+- The team and its parts, from Atlas `cassini-2026.KUVAUS` v1 (25.11.2026): Petri Korhonen the data
+  and the engine, Janne Piiroinen the service and the interface, Timo Oiva and Sami Malmi the
+  pitch, the video and the presentation. Petri on 6.12.2026: the permissions are in order, and the
+  team photograph has been published by all four.
+- `https://gridguard.sunrisesoftware.app` answers (302 to its own welcome tour).
+- **As Prescribed is public, and the page says it is not.** The reading of 11.11.2026 above came
+  from Atlas's description of the system. As Prescribed's own repository says otherwise
+  (`docs/BUILD_INFO.json`, session 4, 16.10.2026): `github.com/Sunrisesoftware-app/as-prescribed`
+  is public under MIT, and the demo is at `https://asprescribed.sunrisesoftware.app`. Both answer
+  on 6.12.2026: GitHub's API gives `"private": false` (pushed 18.10.2026), and the demo address
+  answers 200 with the title `As Prescribed`. The live page's `it was never opened to the public`
+  (4.10) and the reason of 4.11 are wrong since 12.11.2026; 4.20 and 4.21 propose the correction.
+- The pictures and what was taken out of each: `docs/mockups/flow-5/pictures.py`.
 
 ### A3. The HomeTeam drawer in section 03
 
@@ -1494,3 +1535,21 @@ phone. Not the font swap, which PR M's record named the likeliest cause (it move
 | # | Question | Decision |
 |---|---|---|
 | AX.1 | The portrait's box while the image loads | **`width:100%` on `.portrait`** (its max-width 440 px, 320 px on a phone, unchanged); the box is reserved from the first layout. The final layout measured the same at 412, 768, 1024 and 1440 px (position, size, §01's offset) |
+
+### Round AZ, section 04: the CASSINI entry, the pictures and a correction (6.12.2026)
+
+Asked after Petri gave the result's address, his pictures and his word on names and permissions, with the
+mockup `docs/mockups/flow-5.html` open beside the boxes (the timeline of V7, adr.sws.026). What was checked
+is under section A2 above. Petri chose the recommended option in all four.
+
+| # | Question | Decision |
+|---|---|---|
+| AZ.1 | The CASSINI entry's heading (4.14) | **`GridGuard, second place at the CASSINI Hackathon in Finland`**: the product and the result, and only what the organiser's page confirms. Not chosen: the result alone; the result with Fingrid's challenge in the heading |
+| AZ.2 | The CASSINI entry's body (4.15) | **with the sentence on Fingrid's challenge and with the three names**, as written in 4.15. The sentence's source is Petri's word; the organiser's page names no winner per challenge. Not chosen: without the sentence; without the names |
+| AZ.3 | The pictures of the three entries (4.17 to 4.19) | **all five**, as in the mockup: the team and the GridGuard still for CASSINI, the certificate for Since AI, the As Prescribed title frame and the certificate for AMD ACT III; each opens larger on a click |
+| AZ.4 | The live page's sentence on As Prescribed (4.20, 4.21) | **corrected now, with a link to the demo**: `Synthetic data only. The code is public, and so is the demo.` and the pill `Try the demo ↗` to `https://asprescribed.sunrisesoftware.app`. Not chosen: the pill to the repository; no link |
+
+AZ.4 is the only one of these on the page today: it was built into `index.html` the same day (the sentence, the
+pill, the revision date 6 Dec 2026). AZ.1 to AZ.3 land with V7's timeline. Not asked and still proposals: the
+entry's date and event line (4.12, 4.13), its pill to the GridGuard demo (4.16), the event lines of entries 1 and
+2 (4.22), and the pictures' alt texts, which are in the mockup.
