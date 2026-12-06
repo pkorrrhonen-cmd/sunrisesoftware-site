@@ -350,7 +350,7 @@ The front page's copy is decided item by item in **`docs/design/copy-v3.md`**, w
 | Frame | title, meta description, nav, kicker, headline, lede, meta row, portrait caption | copy-v3 0.1 to 0.10 |
 | §01 | `Four disciplines. One shared method.`, intro, four items | copy-v3 1.1 to 1.11 |
 | §02 | `Products people pay for, and the instruments behind them.`, groups, MasterForge, Luviamo, Somnus, Atlas | copy-v3 2.1 to 2.34 |
-| §03 | `More products, tools and instruments.`, eight rows (HomeTeam added in v4) | copy-v3 3.1 to 3.39, copy-v4-pages 3.40 to 3.46 |
+| §03 | `More products, tools and instruments.`, eight rows (HomeTeam added in v4) | copy-v3 3.1 to 3.39, copy-v4-pages 3.40 to 3.57 (3.47 to 3.57: the wordings corrected in rounds BD to BF, 6.12.2026) |
 | §04 Recent | the section title, the Since AI 2026 entry, the AMD ACT III entry | copy-v4-pages 4.1 to 4.9 |
 | §04 Recent, the timeline | the CASSINI Hackathon entry (GridGuard), the three event lines, and the alt text and caption of every picture | copy-v4-pages 4.12 to 4.23 (rounds AZ and BG, 6.12.2026) |
 | SF3D | claim, lead, button, chamber label, title, two paragraphs, records, readouts, captions | copy-v3 4.1 to 4.11 |

@@ -73,9 +73,85 @@ mainin, joten erä hylättiin (LESSONS).
 (V7's third section, Round BG), LESSONS neljä merkintää (kierroskirjain, alikansiovertailu, arvattu syy, pimeä lightbox),
 BUILD_INFO 5.22.0.
 
-**Avoinna:** Petrin sana commitille, PR:lle ja mergelle; sen jälkeen esikatselun mittaus, livetarkistus,
+**Main yhdistetty haaraan ennen PR:ää:** Petrin sana PR:lle tuli, kun main oli saanut §03:n sanamuodot ja niiden
+deploy-kirjauksen (PR #53 ja #54, `83daba6`). Aikajana commitoitiin ja main yhdistettiin haaraan: `index.html`
+yhdistyi itsestään ja eroaa mainista vain aikajanan muutoksilla; ristiriidat olivat kolmessa dokumentissa
+(tämä tiedosto, `copy-v4-pages.md`, BUILD_INFO), joissa molemmat puolet säilytettiin, ja mainin SEED-rivi §03:n
+kopiokohdista siirrettiin v5.3.0:aan. Portti, skriptien jäsennys ja kaappaukset ajettiin yhdistetylle sivulle
+uudelleen. Lighthouse-erät ovat sivusta ennen sanamuotojen yhdistämistä (ne muuttivat vain §03:n tekstejä);
+esikatselu mitataan ennen mergeä.
+
+**Avoinna:** Petrin sana mergelle; sitä ennen esikatselun mittaus, sen jälkeen livetarkistus,
 deploy-kirjaus ja Atlaksen STATUS. Kun aikajana on livenä, V7 on kokonaan tuotannossa: SEED v4.1.0 arkistoon,
 README:n Status-osio ajan tasalle ja Atlaksen `sws.site`-päivitys kerralla. Heron fonttikilpa on oma kierroksensa.
+
+## Sessio 14, deploy (6.12.2026): §03:n sanamuodot livenä (PR #53)
+
+**Deploy:** PR #53 squash-mergetty Petrin sanalla ("Mergeä #53") 19:33:38Z (`d0475e2`), Site checks ja Cloudflare
+Pages vihreinä. Livenä 19:33:59Z. Ennen mergeä esikatselu `a5b51341.sunrisesoftware-site.pages.dev` verrattiin
+haaraan (etusivu erosi vain analytiikkaskriptillä), ja neljä muuttunutta korttia paneeleineen katsottiin siitä
+erillisellä Edgellä 1440 ja 375 px:n leveydellä. Käsin esikatselua ei selattu.
+
+**Todennettu livestä:** etusivu eroaa mainista vain analytiikkaskriptillä, `sitemap.xml` on tavulleen mainin ja
+neljä alasivua eroavat kahdella rivillä (analytiikka, kuten ennenkin). Kaikki kymmenen uutta sanamuotoa ovat
+sivulla, TilastoSillan yksirivinen myös rakenteisessa datassa, ja seitsemän vanhaa on poissa (`eight-plus`,
+`four-season`, `No outbound connection`, `August 2026`, `every device`,
+`Finnish defence subcontractors first`). Neljä muuttunutta korttia liveosoitteessa erillisellä Edgellä 1440 ja
+375 px:n leveydellä: tekstit paikallaan, puhelimella `innerWidth` 375, ei konsolivirheitä. Lighthousea ei ajettu
+tekstimuutokselle; viimeisin mittaus on PR #49:n jälkeen.
+
+**Profiili-README:** Salpan rivi on `docs/facts.json`:ssa kortin sanoin (BF.3). README-taulukko kirjoitettiin
+siitä uudelleen (`node scripts/readme-facts.mjs`, yksi rivi muuttui) ja pushattiin profiilirepon mainiin Petrin
+sanalla (`3fa4eaf`). `check-site --readme` on taas vihreä.
+
+**Atlaksen peili:** `sw-sivusto.STATUS` v56. BUILD_INFO 5.21.5. Sivua ei muutettu tässä PR:ssä.
+
+**Seuraavaksi:** §04:n aikajana kuvineen. Petrin päätettävänä
+yhä: vanhojen kuvaosoitteiden purge ja `source-assets/spectralforge.png`. Katsottavaksi: lasin kiiltoviiva
+vaalentaa karusellin paneelin otsikkoa ja kappaleen alkua.
+
+## Sessio 14, §03:n sanamuodot (6.12.2026): kierrokset BD, BE ja BF
+
+**Tausta:** karusellin faktaluku (6.12.2026) asetti viiden §03:n kortin sanamuotoja epäilykseen, ja Petri päätti
+kierroksella BB.4, että ne päätetään omassa PR:ssään heti karusellin jälkeen, tuote kerrallaan, Salpa ensin.
+Petri katsoi sivun ja antoi sanan commitille ja PR:lle.
+
+**Luettu uudelleen ennen ehdotuksia (sessiossa itse, `origin/main` haun jälkeen ja livesivut):** salpa-defence
+`b7e507a` ja salpa-demo `5c76a5e`; tilastosilta `61f3ae9` ja se, mitä `tilastosilta.fi` tarjoaa; virustutka
+`f0d2dfd` (päätöskirjaukset ja muutosloki); spectralforge `9902ce1` (sovelluksen säätimet); hometeam `1e6e2bb`.
+Se, mitä kunkin tuotteen repo sanoo, kerrottiin Petrille laatikoissa eikä sitä ole kirjoitettu tähän julkiseen
+repoon.
+
+**Päätetty (yksitoista laatikkoa, kaikki suosituksen mukaan; `docs/design/copy-v4-pages.md` kohta A4 ja kierrosten
+kirjaus):**
+- **Salpa Defence (BD.1 to BD.4):** yksirivinen `Local AI for companies whose material cannot leave the building.`;
+  kappaleen ensimmäinen virke `Meant for smaller companies; a defence subcontractor is the strictest case.`;
+  viimeinen virke `Sales demo in production since July 2026. The product's final form is not decided.`; toinen
+  fakta `Nothing leaves unchecked`. Tila `venture` säilyy.
+- **TilastoSilta (BE.1, BE.2):** lähteiden määrä ilman lukua kolmessa kohdassa
+  (`Free visualisation of Finland's official statistics and Eurostat's EU comparisons.`,
+  `Semantic search over the official sources, ...`, `Official sources and Eurostat`) ja vientimuodot
+  `PNG, CSV and Excel export`. Yksirivinen on sama myös rakenteisessa datassa.
+- **Virustutka (BE.3):** `from a backtest over three seasons`.
+- **SpectralForge (BE.4):** korjausvaiheiden luku säilyy; kortin oma kuva näyttää neljä vaihetta päällä.
+- **HomeTeam (BF.1, BF.2):** `Adults sign in through an email sent to their address; ...` ja fakta
+  `Installable on a phone, a tablet or a computer`. Alasivu `/hometeam/` ei kanna kumpaakaan sanamuotoa, joten
+  se ei muutu.
+- **Salpan rivi profiili-READMEssa (BF.3):** kortin sanat. `docs/facts.json` kantaa uuden tekstin; README
+  kirjoitetaan siitä uudelleen ja pushataan Petrin sanalla tämän PR:n mergen jälkeen.
+
+**Rakennettu:** `index.html` (neljän kortin tekstit ja TilastoSillan kuvaus rakenteisessa datassa), `docs/facts.json`
+(Salpan README-teksti ja viiden kortin `checked`-merkinnät). Muut §03:n tekstit ovat ennallaan. Sivun päiväys on
+jo 6.12.2026.
+
+**Tarkistettu:** `check-site` vihreä. `--readme` näyttää odotetun eron: profiili-READMEn taulukko eroaa
+faktatiedostosta Salpan rivillä, kunnes README on kirjoitettu uudelleen.
+
+**Löydetty ja kirjattu (LESSONS 6.12.2026):** faktatiedoston `checked`-merkintä kertoi kolmesta tuotteesta vain,
+että osoite vastaa, ei sitä, mitä väitteitä luettiin.
+
+**Avoinna:** esikatselun katsominen ja Petrin sana mergelle; sitten livetarkistus, deploy-kirjaus ja
+profiili-READMEn taulukko. BUILD_INFO 5.21.4.
 
 ## Sessio 14, deploy (6.12.2026): kierros BC livenä (PR #50)
 
