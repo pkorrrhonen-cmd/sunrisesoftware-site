@@ -3,6 +3,19 @@
 Sessiokohtainen muutosloki, uusin ensin. Tila on `BUILD_INFO.json`:ssa, avoimet asiat sen
 `next`-listassa, päätökset `decisions/`-kansiossa. Tämä tiedosto kertoo mitä tehtiin ja miksi.
 
+## Sessioiden välissä (26.12.2026): ReviewGlass 0.2.0 avoimiin kohtiin
+
+**Mitä:** `BUILD_INFO.next`-listan kärkeen yksi kohta. ReviewGlass sai omassa repossaan 26.12.2026 version 0.2.0,
+oman merkin, yhtenäisen ulkoasun ja asennuspaketin draft-julkaisuna. Sivu näyttää tuotteen sellaisena kuin se oli
+6.12.2026: mockup-kuvat ja og-kuva ovat vanhaa ulkoasua, ja `docs/facts.json` on tarkistettu sen mainista `7136169`.
+
+**Miksi vain kirjaus:** sivuja, kuvia ja faktoja muutetaan vain Petrin kanssa. Kohta kertoo, mitä on tarkistettu
+(ReviewGlassin main `eb709cc`) ja mitkä neljä asiaa päätetään yhdessä: mockupin uusi ajo, merkin paikka, tila ja
+teksti, latauspainike julkaisun jälkeen.
+
+**Tekijä:** ReviewGlass-sessio Petrin pyynnöstä. `version`, `updated` ja alatunnisteen päiväys ovat ennallaan,
+koska mikään sivu ei muuttunut.
+
 ## Sessio 14, deploy (6.12.2026): V7 kokonaan livenä, §04 aikajanana (PR #55)
 
 **Deploy:** PR #55 squash-mergetty Petrin sanalla ("Mergeä #55") 20:11:37Z (`930c8e3`), Site checks ja Cloudflare
