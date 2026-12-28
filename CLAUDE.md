@@ -34,6 +34,18 @@ four items a round, each with the current text and alternatives; a recommended o
 wording is shown verbatim and marked as a proposal. The method, why it works and the seven-step
 guide: `docs/design/decision-method.md` (Atlas artifact `SUNRISE-TYOTAPA-PAATOSLAATIKOT`).
 
+## This repository is public
+
+Nothing private is written into it: not into a tracked folder, a commit message, a pull request, the CHANGELOG or
+`BUILD_INFO.json` (Petri, 28.12.2026). Before creating a file, decide whether its content is public; when unsure it is
+not, and it stays outside the repository. A public record says what changed, not what private matter stood behind it.
+On Petri's machine local git hooks stop a commit or a push that carries a listed term: a stop is a finding to read and
+to tell him about, never something to go around, and a tool's refusal is not worked around with another tool.
+
+A fact is searched in this repository's design and decision files before Petri is asked for it, and a question names
+what his answer changes. A condition on what he publishes comes from his instructions or an accepted decision, not
+from another project's record (LESSONS 28.12.2026).
+
 ## Rules for the page
 
 The rules below hold once their decision is accepted; a `proposed` decision in
@@ -51,6 +63,11 @@ The rules below hold once their decision is accepted; a `proposed` decision in
 - On-site copy: English, first person singular, no em dashes (commas, colons, or restructure),
   no hero statistics, no generic adjectives. Author name Petri Korhonen. The company name
   appears only in the footer, the meta row and the structured data.
+- The public profile carries one title (`Full-stack AI Developer`), one founding year (2025) and one core sentence on
+  every surface: the site, the profile README and LinkedIn (adr.sws.027). A text that already exists on a surface is
+  rewritten against it: the current words, the proposal beside them, and what stays and what goes. A new visual for
+  the profile takes its fonts, colours and box style from Atlas's current look, read from the Atlas repository before
+  anything is drawn.
 - Facts on the page come from the product repos (`BUILD_INFO.json`, `README.md`, the live
   site), checked in the session, never from memory. The CHANGELOG entry says what was checked.
   The facts the page shares with the profile README (`github.com/pkorrrhonen-cmd`) live in

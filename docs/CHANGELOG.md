@@ -3,6 +3,50 @@
 Sessiokohtainen muutosloki, uusin ensin. Tila on `BUILD_INFO.json`:ssa, avoimet asiat sen
 `next`-listassa, päätökset `decisions/`-kansiossa. Tämä tiedosto kertoo mitä tehtiin ja miksi.
 
+## Sessio 15 (28.12.2026): julkinen profiili yhdelle linjalle, GitHub-profiili uusittu
+
+**Toimeksianto:** Petri: sivusto, GitHub-profiili ja LinkedIn kuvasivat samaa tekijää kolmella nimikkeellä, kahdella
+perustamisvuodella ja osin syyskuun tiedoilla. Ne viedään yhdelle linjalle niin, että myös koneet lukevat ne oikein.
+Yhtään sivua ei muutettu tässä sessiossa: `version`, `updated` ja alatunnisteen päiväys ovat ennallaan.
+
+**Päätetty (adr.sws.027; kierrokset BH, BI ja BM, `docs/design/profile-readme.md`):** nimike on jokaisella pinnalla
+`Full-stack AI Developer`. Johtaminen sanotaan verbinä nimikkeen alla, ei tittelinä. `Founder` ei johda missään, ja
+yritys on perustettu 2025, ei 2024 (kumoaa kierroksen GH.21 viimeisen lauseen). Ydinasia Petrin sanoin: mitään ei
+rakenneta miten sattuu, järjestelmä kehittyy työn mukana ja kaikki jää lokiin; englanniksi `None of it is improvised`.
+Näytön järjestys: Atlas työn johtamisen tapana, hackathonit, kaupalliset tuotteet, muut.
+
+**GitHub-profiili, viety Petrin sanalla ("Vie kaikki"), profiilirepon commit `3ff8988`:**
+- README: uusi avaus, Atlas-osio kirjoitettu uudelleen siitä, mikä Atlaksen repon mukaan on rakennettu (toimintakeskus,
+  yhteistyötila, hackathonin koodikanava, päätöshuoneet ja kirjanpito), uusi osio `How the work is kept true` vanhojen
+  viiden säännön tilalle, Recent-osioon CASSINI-merkintä ja As Prescribedin virke sivun 6.12. päätettyyn muotoon, AvoQ
+  omana rivinään otsikolla `In development`. Tuotetaulukko on ennallaan ja täsmää `docs/facts.json`:iin.
+- Banneri piirretty uudelleen Atlaksen nykyisellä ilmeellä ja uudella merkillä (fontit, värit ja laatikot luettu
+  Atlaksen reposta `3eda4c69`). Ensimmäinen kierros hylättiin, koska se säilytti vanhan bannerin ilmeen (LESSONS).
+- Bio, profiilirepon kuvaus, `silent-context`-repon kuvaus, kotisivu ja aiheet sekä tämän repon kotisivu ja aiheet.
+
+**Luettu lähteistä 28.12.2026:** Atlas `origin/main` (BUILD_INFO, merkki, ulkoasun tokenit ja komponentit session
+itsensä lukemina; rakennetun ja suunnitellun erottelu sivuketjun lukemana). Kahdeksan tuoterepoa, jotka ovat liikkuneet
+6.12. jälkeen, sivuketjun lukemina reposta, ei livesivuilta: kuusi riviä pitää, kaksi ei (alla). LinkedIn-profiili
+Petrin selaimessa, vain lukien.
+
+**Löydetty, ei korjattu (sivun omiin kierroksiin, `BUILD_INFO.next`):** sivu sanoo `Est. 2024` ja rakenteinen data
+`foundingDate` 2024 ja `jobTitle` Founder. `/reviewglass/` sanoo, ettei asennuspakettia tai julkaisua ole, vaikka
+ReviewGlassin repon kirjausten mukaan julkaisu tehtiin 27.12.2026. SF3D AI Labin rivi sanoo `agents`, koodissa on yksi
+uutisagentti. README ja sivu ovat perustamisvuodesta tietoisesti eri mieltä, kunnes sivu korjataan.
+
+**Työtapa:** päätökset laatikoina kierroksittain; rakentajina sivuketjut (bannerin kaksi kierrosta, kaksi lähdelukua,
+paikallinen commit-vahti), joille sessio kirjoitti sopimuksen ja joiden tuloksen se luki ja ajoi itse ennen näyttämistä.
+
+**Tarkistettu:** `check-site` vihreä (5 sivua, 12 tuotetta, 0 odottavaa) ja `--readme` täsmää uuteen README:hen;
+README:n viisi uutta linkkiä vastaavat 200; profiilisivu katsottu github.comissa vaalealla teemalla: banneri piirtyy
+upotetuilla fonteilla ja kaikilla 12 laatikolla. Ei katsottu: GitHubin tumma teema ja puhelin.
+
+**Virheet (LESSONS, viisi merkintää):** luonnos väärässä kansiossa, jo kirjatun asian kysyminen ja muualta tuotu ehto,
+banneri vanhalla ilmeellä, tyhjäksi luettu osio, ja vahtimattomat faktat kolmella pinnalla.
+
+**Avoinna:** sivun korjaukset yllä; LinkedInin tekstit (luonnos on, mitään ei ole viety); Aikakirja ja Valoviesti
+kuvauksiin omalla kierroksellaan; nimikkeelle, vuodelle ja tapahtumille ei ole vielä vahtia. BUILD_INFO 5.22.1.
+
 ## Sessioiden välissä (26.12.2026): ReviewGlass 0.2.0 avoimiin kohtiin
 
 **Mitä:** `BUILD_INFO.next`-listan kärkeen yksi kohta. ReviewGlass sai omassa repossaan 26.12.2026 version 0.2.0,
