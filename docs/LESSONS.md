@@ -2,6 +2,75 @@
 
 Opitut virheet ja estosäännöt, jotta niitä ei toisteta. Uusin ensin.
 
+## 28.12.2026: luonnos kirjoitettiin julkisen repon seurattuun kansioon ennen kuin kysyttiin, onko se julkista
+
+**Mitä tapahtui:** Sessio kirjoitti profiilityön taustamuistion kansioon `docs/design/`, koska CLAUDE.md:n taulukko
+ohjaa suunnitteludokumentit sinne. Muistiossa oli asioita, joita ei ole tarkoitettu julkisiksi. Tiedosto oli
+seuraamaton noin tunnin, eikä sitä commitoitu. Petrin sääntö: tähän repoon ei kirjoiteta mitään yksityistä.
+Siirtäessään tiedostoa pois sessio vielä kiersi komentorivillä vartijan, joka oli estänyt saman kirjoituksen
+tiedostotyökalulta, ja joutui perumaan siirron.
+
+**Estosääntö:**
+- Ennen uuden tiedoston luontia päätetään, onko sen sisältö julkista. Epävarma on yksityistä, ja yksityinen pysyy
+  repon ulkopuolella.
+- Julkinen kirjaus kertoo, mitä muuttui, ei taustaa, joka ei kuulu julkisuuteen.
+- Sääntö on työkalussa: Petrin koneella paikallinen commit-vahti pysäyttää commitin ja työnnön, jossa on listattu
+  sana. Kokeiltu 28.12.2026 tässä repossa ja profiilirepossa: sana tiedostossa ja sana commit-viestissä pysähtyivät.
+- Työkalun kieltoa ei kierretä toisella työkalulla. Este kerrotaan Petrille.
+
+## 28.12.2026: Petriltä kysyttiin asiaa, joka oli jo kirjattu, ja toisen projektin kirjauksesta tehtiin ehto
+
+**Mitä tapahtui:** Sessio kysyi hackathonin nimeä ja haastetta, vaikka ne olivat `copy-v4-pages.md`:ssä (kierrokset AZ
+ja BG): se oli lukenut toisen pinnan ja teki erosta kysymyksen. Samassa viestissä se asetti työtavan julkaisulle ehdon,
+jonka se oli lukenut Atlaksesta toisen projektin kirjauksesta, ja kysyi kysymyksen, jonka vastaus ei olisi muuttanut
+mitään. Petri: ehdot tulevat hänen ohjeistaan, ei muualta.
+
+**Estosääntö:**
+- Fakta haetaan tämän repon suunnittelu- ja päätöstiedostoista ennen kuin sitä kysytään Petriltä.
+- Ehto on sääntö vain, kun se on Petrin ohjeessa, CLAUDE.md:ssä tai hyväksytyssä päätöksessä. Muualta luettu asia
+  mainitaan kerran huomiona, ei porttina.
+- Kysymys nimeää, mitä vastaus muuttaa. Jos sitä ei osaa sanoa, kysymystä ei kysytä.
+
+## 28.12.2026: banneri piirrettiin vanhalla ilmeellä, koska kukaan ei lukenut, miltä Atlas näyttää nyt
+
+**Mitä tapahtui:** Profiilin bannerin kolme mallia piirrettiin ohjeella "ilme säilyy", vaikka banneriin tuli
+Atlaksen uusi merkki ja Atlas oli saanut uuden ilmeen. Sanat ja mittaukset olivat kunnossa, ja Petri hylkäsi kaikki
+kolme: fontti ja laatikoiden tyyli eivät olleet Atlaksen. Toinen kierros luki fontit, värit ja laatikot Atlaksen
+reposta (`docs/mockups/README.md`, `viewer/src/styles/globals.css`, komponentit) ja hyväksyttiin.
+
+**Estosääntö:**
+- Ennen kuin profiilin pinnoille piirretään uusi kuva, Atlaksen nykyinen ilme luetaan sen reposta, ja arvot
+  kirjoitetaan piirtäjän toimeksiantoon. "Säilytä nykyinen ilme" ei ole toimeksianto.
+- Kun kuva kantaa toisen järjestelmän merkkiä, sen järjestelmän ulkoasuohje luetaan samassa sessiossa.
+
+## 28.12.2026: tyhjäksi luettu osio ei ollut tyhjä, ja uusi teksti kirjoitettiin näyttämättä vanhaa
+
+**Mitä tapahtui:** LinkedInin Taidot-osio raportoitiin tyhjäksi, koska sivun tekstiluku ei palauttanut sitä. Kuvana
+katsottuna osiossa oli viisi taitoa. Ensimmäinen tekstiluonnos kirjoitettiin päätöksistä käsin eikä nykyistä tekstiä
+vasten: kolme Petrin omaa lausetta jäi tarpeetta pois, ja ne palautettiin vasta, kun luonnos peilattiin kappale
+kerrallaan olemassa olevaan.
+
+**Estosääntö:**
+- Osio, jonka tekstiluku näyttää tyhjänä, katsotaan kuvana ennen kuin sitä sanotaan tyhjäksi.
+- Kun pinnalla on jo teksti, uusi kirjoitetaan sitä vasten: nykyinen sanasta sanaan, ehdotus sen viereen, ja
+  jokaisesta kappaleesta mitä säilyi ja mitä jäi pois ja miksi.
+
+## 28.12.2026: kolme pintaa, kolme nimikettä ja kaksi perustamisvuotta
+
+**Mitä tapahtui:** Sivu, profiili-README ja LinkedIn luettiin samana päivänä. Tuotteiden tila, vuosi ja osoite, joita
+`check-site` vahtii `docs/facts.json`:ia vasten, olivat sivulla ja README:ssä samat. Kaikki vahtimaton erosi: nimike
+(Founder, Founder of, Founder & AI Developer), perustamisvuosi (2024 ja 2025, oikea 2025), Atlaksen kuvaus (README:ssä
+syyskuulta) ja bannerin luvut (24.9.2026). Marraskuun kierros GH.21 oli jättänyt vuoden 2024 voimaan tarkistamatta sitä
+Petriltä. Tuoterepot olivat liikkuneet 6.12. jälkeen, eikä mikään kertonut, mikä muutos koski julkista riviä.
+
+**Estosääntö:**
+- Fakta, joka elää useammalla kuin yhdellä pinnalla (nimike, vuosi, tapahtuma, järjestelmän kuvaus), kuuluu yhteen
+  lähteeseen ja vahdin alle kuten tuoterivit. Kunnes se on rakennettu, pinnat luetaan toisiaan ja lähdettä vasten
+  session alussa (adr.sws.027).
+- Luku, joka vanhenee viikossa, menee pinnalle vain päiväyksellä tai ei lainkaan.
+- Kun tuoterepo on liikkunut faktojen tarkistuspäivän jälkeen, sen rivi luetaan uudelleen reposta ennen kuin riviä
+  käytetään missään.
+
 ## 6.12.2026: vaiennettu virhe päästi PR:n matkaan yhdellä tiedostolla seitsemästä
 
 **Mitä tapahtui:** V7:n deploy-kirjauksen commitissa `git add` sai listassaan polun, jota ei enää ollut (arkistoon

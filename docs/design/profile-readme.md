@@ -157,3 +157,90 @@ The page is not edited in this thread. Three things this list found on the page 
 3. Quaesitor's reason for leaving the page (18.9.2026, "no longer developed") no longer matches its
    repository (in production since 1.10.2026, worked on until 11.10.2026). Nothing changes on either
    surface; the reason is recorded here so it is not read as a fact.
+
+## Session 15 (28.12.2026): the profile on one line
+
+The site, this README and LinkedIn were read on the same day and described the same person with three titles and
+two founding years. The position was decided first (adr.sws.027), then the README's texts, in decision boxes. The
+letters were read from `origin` and its open branches before each round; no other session was working.
+
+### Rounds BH and BI, the position
+
+| Subject | Decision |
+|---|---|
+| The title on every surface (BH.1, BI.1) | **`Full-stack AI Developer`**. Petri's direction: a title that does not say too much, and `Founder` does not lead ("founder ei ole hyvä, se on selvää"). Not chosen: titles with the word Lead; `AI Developer` alone; `AI Developer and Architect`; `Founder` first |
+| Leading (BI.2) | **a verb in the sentence under the title**: `I build AI systems end to end and lead the work around them: people, agents and decisions in one place.` Not chosen: shown only by the evidence; a sentence without the word |
+| `Founder` (BI.3) | **out of every headline and of the page's `jobTitle`**; it stays as one clause in body text. Not chosen: only in the company's structured data; nowhere |
+| The founding year (BI.4) | **2025** (Petri's word). The page's `Est. 2024` and `foundingDate` and the README's "established 2024" were wrong. This overturns the last clause of round GH.21 |
+| The day work (BH.2) | **described without the employer's name on the site and on GitHub**; adr.sws.006 does not change |
+| The order of the evidence (BH.4) | **Atlas as the way the work is led, then the hackathons, then the commercial products, then the rest** |
+
+### Round BJ, the opening
+
+| # | Question | Decision |
+|---|---|---|
+| BJ.1 | The GitHub bio (160 characters), two rounds | **`Full-stack AI Developer. I build AI systems end to end and lead the work around them. 20 years in clinics, a decade of professional overclocking (SF3D).`** The phrase "a decade of professional overclocking (SF3D)" is Petri's: he has overclocked for 25 years, and the professional career was ten of them. The company's name is left to the profile's Company field |
+| BJ.2 | The opening paragraph | **`Full-stack AI Developer in Tampere, Finland. I build AI systems end to end and lead the work around them: people, agents and decisions in one place. I work through [Sunrise Software Oy](https://sunrisesoftware.app), the company I founded in 2025.`** (my proposal, chosen) |
+| BJ.3 | The CASSINI line in Recent | **`29 Nov 2026: second place at the 12th CASSINI Hackathon in Espoo with GridGuard, and first of the teams on Fingrid's challenge, Resilient Finland. A team of four, one weekend: [try the demo](https://gridguard.sunrisesoftware.app).`** (my proposal, chosen). Not chosen: with the site's sentence on roles and the three names; the result alone |
+| BJ.4 | The day-work line | **`Day work: development manager and data protection officer at a rehabilitation company, building digital health software to clinical and regulatory standards.`** (my proposal, chosen) |
+
+No round needed: As Prescribed's last sentence takes the site's words of round AZ.4, `Synthetic data only. The code is
+public, and so is the demo.`
+
+### Round BK, the Atlas section
+
+Written only from what the Atlas repository records as built and in production (`origin/main` read 28.12.2026). Two
+things the reading corrected before the boxes: the confirmation room answers after the owner has decided, not before,
+and the code channel carries short status lines, not files.
+
+| # | Question | Decision |
+|---|---|---|
+| BK.1 | The operations centre | **`I run my projects from Atlas, a workspace I built for it. Its front page shows what I have not read, what waits for my approval and what waits for my decision, and I act on a row where I read it. Every system is held in one model: its modules, the connections between them, and the decisions with their reasons. A project's timeline shows on my phone what is decided, what is waiting and on whom, and what comes next.`** |
+| BK.2 | The collaboration space and the code channel | **two paragraphs**: `A project in Atlas can be opened to a partner by name, and they see only what they were given. They join with their own Claude or with Atlas Connect, the phone app I built: messages, files, the timeline and the work list. A decision that is theirs waits for them there and is recorded under their name with the date.` and `At the CASSINI hackathon in November 2026 our team of four worked in one team room in Atlas, each with their own Claude, where everyone could read every document. Two of us wrote code in one repository, each with our own Claude Code, so I built a code channel during the event: the two sessions told each other in short lines where they were: working, blocked, waiting for review, done, handing over or asking.` |
+| BK.3 | Decisions and their trace | **`A decision is recorded with its reason and the name of who made it. After I decide, a room of models from two vendors answers the same question without being told my choice, and when it disagrees I read its reasons and decide again ([how the rooms work](https://sunrisesoftware.app/rooms/)). Every change to the decision records goes into a log built as a Merkle tree, timestamped by three outside services, and a one-file verifier checks it without Atlas.`** |
+
+All three as proposed. Petri publishes the working methods himself (28.12.2026: "Minulla on projektin oikeudet. Minä
+julkaisen työtavat.").
+
+### Rounds BL and BM, the second paragraph and the section on structure
+
+| # | Question | Decision |
+|---|---|---|
+| BL.1 | The overclocking sentence | **`Twenty-five years of overclocking, ten of them professionally under the alias SF3D.`** |
+| BM.1 | The sentence on what he does now, three rounds | **`Now I design and build complete software systems with AI agents, from the data model and the infrastructure to the interface and the operations. None of it is improvised: the work runs inside a system that records every decision and every change, and that system is developed along with the products.`** Petri on the earlier versions: "mitään ei rakenneta miten sattuu vaan järjestelmä itsessään kehittyy mukana ja kaikki menee lokeihin ... se on ydinasia". The old sentence ("Now building software across health tech, audio, research tooling and AI infrastructure") described a year ago |
+| BM.2 | The five rules and the instruments paragraph | **replaced by a section `How the work is kept true`, six points**: the contract comes first; nothing closes on its maker's word; the model is checked against the code every day; a fact is read from its source; a guard has to be able to fail; a mistake becomes a rule. The instruments paragraph went because two of its instruments are paused in Atlas. Not chosen: three points; one paragraph |
+| BM.3 | The section's lead-in | **`I build with AI agents, and nothing is left to chance. This is the structure the work runs inside:`** |
+| BL.3 | The newer systems | **AvoQ only for now**, under `In development`: `AvoQ: a desktop application for building software with AI models the user connects freely, made for a person who has not coded before. In development since October 2026, in my own use, not released.` Aikakirja and Valoviesti come in a round of their own |
+
+### Round BN, the repositories' own fields
+
+| # | Question | Decision |
+|---|---|---|
+| BN.1 | The profile repository's description | **`Petri Korhonen, full-stack AI developer: how I work, how the work is kept true, and what I build`** (the old one named a family map removed on 15.11.2026) |
+| BN.2 | `silent-context` | description **`Silent context: reads a maintenance conversation and binds every claim to the words it came from, with its period of validity. Third in Elisa's challenge at Since AI 2026.`**, homepage `https://sunrisesoftware.app/silent-context/`, topics `hackathon`, `ai-agents`, `provenance`, `knowledge-capture`, `python` |
+| BN.3 | This repository | homepage `https://sunrisesoftware.app`, topics `static-site`, `cloudflare-pages`, `portfolio`; the description stays |
+
+### The banner
+
+The words are the title, the opening sentence and `None of it is improvised: the work runs inside a system that
+records every decision and every change.`, with the twelve products of `docs/facts.json`, Atlas first, and no counts:
+the old banner still showed the counts of 24.9.2026. The first three mockups kept the old banner's fonts and style and
+were rejected. Petri: "Fontti on oltava sama mikä atlaksessa jotta ulkoasu pitää - tyyli laatikossa tai bannerissa
+sama mikä näissä laatikoissa ja sisältöteksti samalla fontilla." The second mockup took every value from the Atlas
+repository at `3eda4c69` (Familjen Grotesk for the name, the title and the product names, Public Sans for the lines,
+Atlas's ground, card and canvas box, its mark in the text's colour, no accent) and was accepted ("B2 kelpaa"). Not
+chosen: the same with the Atlas box drawn as chosen, in the accent colour.
+
+### Pushed
+
+On Petri's word ("Vie kaikki") on 28.12.2026: the profile repository's commit `3ff8988` (README and `banner.svg`),
+the bio, and the fields of round BN, each read back from the API's response. Before the push `check-site --readme`
+matched the product table and the README's five new links answered 200. Looked at on github.com in the light theme:
+the banner draws in its two embedded fonts with all twelve boxes. Not looked at: the dark theme and a phone.
+
+### For the page, later, together with Petri
+
+1. The year: the hero kicker and the footer say `Est. 2024`, the structured data `foundingDate` 2024.
+2. The Person in the structured data: `jobTitle` is `Founder`; no `description`, no `knowsAbout`.
+3. `/reviewglass/` says there is no installer or release; ReviewGlass's repository records a release on 27.12.2026.
+4. The SF3D AI Lab row says "a news feed assembled by agents"; the code has one news agent.

@@ -36,3 +36,4 @@ decision). A decision is never deleted: a wrong one is superseded and the file s
 | [adr.sws.024](adr.sws.024.md) | Small text on the page passes WCAG AA contrast | accepted |
 | [adr.sws.025](adr.sws.025.md) | The typefaces are served from the site itself | accepted |
 | [adr.sws.026](adr.sws.026.md) | The page is a story scrolled through: glass, a product stage, a carousel and a timeline | accepted 6.12.2026, not built |
+| [adr.sws.027](adr.sws.027.md) | The public profile carries one title, one founding year and one core sentence | accepted 28.12.2026, on GitHub; the page not yet |
