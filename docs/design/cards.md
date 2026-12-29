@@ -92,6 +92,8 @@ the Luviamo plate names the company too, in the words of **BQ.1b** below. The ch
 
 ### BQ.3 The person in the structured data
 
+**Decided 29.12.2026: A, the two fields.** Not done: see the list of changes below.
+
 - **Now:** the `founder` entry for Petri has a name and an e-mail address. Nothing ties it to the Person of this site,
   `https://sunrisesoftware.app/#petri`.
 - **What the answer changes:** whether a machine can tell that the two are one person. Nothing visible changes.
@@ -120,6 +122,8 @@ the Luviamo plate names the company too, in the words of **BQ.1b** below. The ch
 
 ### BQ.5 The English page has no structured data
 
+**Decided 29.12.2026: A, the same block on the English page**, with BQ.3's fields in both. Not done: see the list of changes below.
+
 - **Now:** the Organization block stands on the Finnish page only. On this site every page has its own.
 - **What the answer changes:** whether a machine that reads only the English page gets the company, its founders and its product
   as data. Nothing visible changes.
@@ -130,7 +134,7 @@ the Luviamo plate names the company too, in the words of **BQ.1b** below. The ch
 
 ### BQ.6 Addresses that do not exist answer with the front page
 
-**Decided 29.12.2026: A, the three files.** Not done: it is a task for the card's own repository, see below.
+**Decided 29.12.2026: A, the three files.** Not done: see the list of changes below.
 
 - **Now:** every unknown address gives the Finnish front page with status 200, `/favicon.ico` and `/sitemap.xml` included. This
   site had the same fault and corrected it (adr.sws.017).
@@ -160,6 +164,8 @@ panel, and no file changes. The result is read afterwards with `check-site --car
 
 ### BQ.8 No picture when the card is shared
 
+**Decided 29.12.2026: A, no picture now.** It stays an open item until the card's look is worked on.
+
 - **Now:** a shared link has a title and a description, no picture (`og:image`). On this site every page has one.
 - **What the answer changes:** how a shared link looks in LinkedIn or a chat.
 - **Where the change is made:** the card's repository; the picture is drawn and looked at first.
@@ -173,33 +179,125 @@ panel, and no file changes. The result is read afterwards with `check-site --car
 - The e-mail addresses are hidden from collectors in the page's text, but stand in plain form in its structured data. The hiding
   therefore does little. This concerns the card's own upkeep, not the profile.
 
-## The order of the questions
-
-Two boxes. **First**, answered 29.12.2026: BQ.1b (with the `sameAs` line), BQ.2, BQ.4, BQ.6. **Second:** BQ.3, which rests on BQ.2, then BQ.5, which carries
-BQ.3's answer, and BQ.8.
-
 ## Decisions
+
+The round is decided in full (29.12.2026), in two boxes: BQ.1b, BQ.2, BQ.4 and BQ.6 first, then BQ.3, BQ.5 and BQ.8.
 
 | Item | About | Decision |
 |---|---|---|
 | BQ.1 | Whose product Luviamo is | decided 29.12.2026 (Petri, decision box): the publisher is **Innovasystems Oy**. The front page's structured data changes, and the plate names the company |
 | BQ.1b | The words on the Luviamo plate | decided 29.12.2026 (Petri, decision box): **A**, `Built for Nordic small businesses and published by Innovasystems Oy.` With it, `https://luviamo.app/` leaves Sunrise Software Oy's `sameAs` |
 | BQ.2 | Petri's role on the card | decided 29.12.2026 (Petri, decision box): **A**, as it is. An intended difference: the line says how two founders divide the work in that company |
-| BQ.3 | The person in the structured data | not asked yet |
+| BQ.3 | The person in the structured data | decided 29.12.2026 (Petri, decision box): **A**, `@id` and `url` are added. To be made in the card's repository |
 | BQ.4 | What Luviamo is called on the card | decided 29.12.2026 (Petri, decision box): **A**, as it is. An intended difference: the surfaces say the same thing in different words |
-| BQ.5 | Structured data on the English page | not asked yet |
+| BQ.5 | Structured data on the English page | decided 29.12.2026 (Petri, decision box): **A**, the same block, with BQ.3's fields in both. To be made in the card's repository |
 | BQ.6 | Addresses that do not exist | decided 29.12.2026 (Petri, decision box): **A**, three files. To be made in the card's repository |
 | BQ.7 | AI crawlers | decided 29.12.2026 (Petri, decision box): **the block goes**. Petri makes the change in Cloudflare; not done yet, so `ai_crawlers` is `blocked` |
-| BQ.8 | The picture of a shared link | not asked yet |
+| BQ.8 | The picture of a shared link | decided 29.12.2026 (Petri, decision box): **A**, none now. Open until the card's look is worked on |
 
-## Tasks in the card's own repository
+## Changes to make in the card's repository
 
-Made there and deployed by hand. Nothing of this is done yet. `check-site --cards` does not read these three files, so each is
-read from its live address after the deploy.
+BQ.3, BQ.5 and BQ.6, in this order, as one change. **None of it is done yet.** The repository is `Sunrisesoftware-app/Luviamo`, the
+paths are under `innovasystems/`, and the line numbers are those of `main` at `f29b452` (29.12.2026); the quoted text decides,
+not the number. The card is deployed by hand after the change.
 
-- **BQ.6, three files:**
-  - `404.html`, one page in both languages and in the card's own style. Heading `Sivua ei löydy. Page not found.`, text
-    `Tässä osoitteessa ei ole mitään. There is nothing at this address.`, links `Etusivulle` to `/` and `Front page in English` to
-    `/en/`. Done when a made-up address answers 404 with this page.
-  - `sitemap.xml` with `https://innovasystems.fi/` and `https://innovasystems.fi/en/`. Done when it answers as XML.
-  - `favicon.ico`, drawn from the icon the card has. Done when it answers as an image.
+The first two were tried on copies of the live pages, and the 404 page was looked at with the card's own styles at 1280 and
+390 px (29.12.2026). How Cloudflare serves the three files is seen only after the deploy.
+
+### 1. `index.html`, line 36 (BQ.3)
+
+The start of Petri's entry in `founder`. The rest of the line, and the other founder's entry, stay as they are.
+
+Now:
+
+```json
+"@type": "Person", "name": "Petri Korhonen",
+```
+
+New:
+
+```json
+"@type": "Person", "@id": "https://sunrisesoftware.app/#petri", "name": "Petri Korhonen", "url": "https://sunrisesoftware.app/",
+```
+
+### 2. `en/index.html`, line 19 (BQ.5)
+
+Now the head ends at `</head>` with no structured data before it. New: directly before `</head>`, the whole block of `index.html` from
+`<script type="application/ld+json">` to `</script>`, copied without a change after step 1. The block is not repeated here, as it holds
+contact details this repository leaves out.
+
+It also brings the e-mail addresses in plain form to the English page, where they are now hidden from collectors. On the Finnish
+page they already are in plain form.
+
+### 3. `404.html`, a new file (BQ.6)
+
+Now: no file, and an unknown address answers with the Finnish front page and 200. New, the whole file:
+
+```html
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sivua ei löydy. Page not found. · Innovasystems Oy</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="wordmark" href="/">Innovasystems <span>Oy</span></a>
+    </header>
+    <main>
+      <section class="hero">
+        <h1>Sivua ei löydy.<br><span lang="en">Page not found.</span></h1>
+        <p class="lead">Tässä osoitteessa ei ole mitään.<br><span lang="en">There is nothing at this address.</span></p>
+        <p class="lead"><a href="/">Etusivulle</a> · <a href="/en/" hreflang="en" lang="en">Front page in English</a></p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
+```
+
+It uses the card's own classes only, as the card's content policy allows no styles inside the page.
+
+### 4. `sitemap.xml`, a new file (BQ.6)
+
+Now: no file. New, the whole file:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://innovasystems.fi/</loc></url>
+  <url><loc>https://innovasystems.fi/en/</loc></url>
+</urlset>
+```
+
+### 5. `favicon.ico`, a new file (BQ.6)
+
+Now: no file. New: `favicon.svg` drawn at 16, 32 and 48 px into one `.ico`. No page changes: they keep pointing at `favicon.svg`, and
+the new file answers a program that asks for the icon by name.
+
+### After the deploy, in this repository
+
+In `docs/facts.json`, the `cards` block, `innovasystems.fi`:
+
+- the page `https://innovasystems.fi/en/`: `"structured_data": false` becomes `"structured_data": true`
+- `checked`: the date, and the card's commit that was read
+
+Until the fact is changed, `--cards` fails on the deployed card (`has Organization in its structured data, the facts say
+otherwise`). Changed before the deploy, it fails the other way. Both were tried.
+
+**What `--cards` then checks on the English page too:** that the block parses, and that its name, legal name, business id, town,
+brand and number of founders are those of the facts, that Petri is among the founders, and that no founding year or job title
+stands there against the facts.
+
+**What it does not check, and is read by hand from the live card:**
+
+- the `@id` and `url` of step 1, on both pages
+- a made-up address answers 404 with the page of step 3
+- `/sitemap.xml` answers as XML, and `/favicon.ico` as an image
+
+`ai_crawlers` is a separate matter: it follows Petri's change in Cloudflare (BQ.7), not this deploy.
