@@ -5,13 +5,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atlas decision rooms: a second opinion from AI models · Petri Korhonen</title>
-<meta name="description" content="Before I settle how my software is built, two AI agents from two model families argue the decision blind, two judging models score them, and I decide.">
+<meta name="description" content="Before I settle how my software is built, two AI models from two model families argue the decision blind, two judge models score the arguments, and I decide.">
 <link rel="canonical" href="https://sunrisesoftware.app/rooms/">
 <meta name="theme-color" content="#F9F7F1">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sunrisesoftware.app/rooms/">
 <meta property="og:title" content="Atlas decision rooms: a second opinion from AI models · Petri Korhonen">
-<meta property="og:description" content="Before I settle how my software is built, two AI agents from two model families argue the decision blind, two judging models score them, and I decide.">
+<meta property="og:description" content="Before I settle how my software is built, two AI models from two model families argue the decision blind, two judge models score the arguments, and I decide.">
 <meta property="og:image" content="https://sunrisesoftware.app/images/og-rooms.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -19,7 +19,7 @@
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Atlas decision rooms: a second opinion from AI models · Petri Korhonen">
-<meta name="twitter:description" content="Before I settle how my software is built, two AI agents from two model families argue the decision blind, two judging models score them, and I decide.">
+<meta name="twitter:description" content="Before I settle how my software is built, two AI models from two model families argue the decision blind, two judge models score the arguments, and I decide.">
 <meta name="twitter:image" content="https://sunrisesoftware.app/images/og-rooms.jpg">
 <meta name="twitter:image:alt" content="Atlas decision rooms: before I settle how my software is built, I ask a panel of AI models for a second opinion.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='6'%20fill='%23F9F7F1'/%3E%3Cclippath%20id='h'%3E%3Crect%20x='0'%20y='0'%20width='32'%20height='19'/%3E%3C/clippath%3E%3Ccircle%20cx='16'%20cy='23'%20r='8'%20fill='%23E8A54E'%20clip-path='url(%23h)'/%3E%3Cline%20x1='5'%20y1='19'%20x2='27'%20y2='19'%20stroke='%2320303C'%20stroke-opacity='.5'%20stroke-width='1.5'/%3E%3C/svg%3E">
@@ -39,17 +39,17 @@
       "@id": "https://sunrisesoftware.app/rooms/#webpage",
       "url": "https://sunrisesoftware.app/rooms/",
       "name": "Atlas decision rooms: a second opinion from AI models",
-      "description": "Before I settle how my software is built, two AI agents from two model families argue the decision blind, two judging models score them, and I decide.",
+      "description": "Before I settle how my software is built, two AI models from two model families argue the decision blind, two judge models score the arguments, and I decide.",
       "inLanguage": "en",
       "isPartOf": { "@id": "https://sunrisesoftware.app/#website" },
-      "author": { "@id": "https://sunrisesoftware.app/#petri" },
+      "author": { "@type": "Person", "@id": "https://sunrisesoftware.app/#petri", "name": "Petri Korhonen", "jobTitle": "Full-stack AI Developer", "url": "https://sunrisesoftware.app/" },
       "video": { "@id": "https://sunrisesoftware.app/rooms/#video" }
     },
     {
       "@type": "VideoObject",
       "@id": "https://sunrisesoftware.app/rooms/#video",
       "name": "The Room That Disagreed With Me",
-      "description": "A video: a decision about which secret scanner a security gate should use, the blind room it went to, two AI agents voting and arguing in two rounds, the room's answer on a condition, the code that followed it, and the decisions the rooms had checked by 24 Oct 2026.",
+      "description": "A video: a decision about which secret scanner a security gate should use, the decision room it went to blind, two AI models voting and arguing in two rounds, the room's answer on a condition, the code that followed it, and the decisions the rooms had checked by 24 Oct 2026.",
       "thumbnailUrl": "https://sunrisesoftware.app/media/rooms-en-poster.jpg",
       "contentUrl": "https://sunrisesoftware.app/media/rooms-en.mp4",
       "uploadDate": "2026-11-13",
@@ -231,32 +231,32 @@ h1{font-family:var(--display);font-weight:400;font-size:clamp(28px,3.4vw,48px);l
       <header class="title">
         <span class="num" data-reveal>Atlas · decision rooms</span>
         <h1 class="words" data-reveal data-split>Before I settle how my software is built, I ask a panel of AI models for a second opinion.</h1>
-        <p class="lede">When I have to decide how a feature or a part of my software is built, and the choice would be hard to undo, I ask my judging panel. Two AI agents from two different model families get the facts and the options, but never my choice. Each seals its first vote before it reads the other's, they argue in rounds, and two judging models score the arguments. If the panel disagrees with me, the decision comes back with its reasons, and I decide again. In Atlas, the shared record of everything I build, a panel is called a room.</p>
+        <p class="lede">When I have to decide how a feature or a part of my software is built, and the choice would be hard to undo, I ask a decision room: a structured debate between AI models from different model families about the decision I have made, scored by judge models. Two participant models get the facts and the options, but never my choice. Each seals its first vote before it reads the other's, they argue in rounds, and two judge models score the arguments. If the room disagrees with me, the decision comes back with its reasons, and I decide again. The rooms are part of Atlas, the control plane and shared record of everything I build.</p>
         <span class="status" data-reveal style="transition-delay:.4s"><i></i>In use · 2026 →</span>
       </header>
 
       <figure class="vblock" id="roomVideo" data-reveal style="transition-delay:.5s">
         <div class="vframe">
-          <video controls preload="none" playsinline poster="/media/rooms-en-poster-1280.jpg" src="/media/rooms-en.mp4" data-src="/media/rooms-en-916.mp4" data-poster="/media/rooms-en-916-poster-720.jpg" aria-label="A video: a decision about which secret scanner a security gate should use, the blind room it went to, two AI agents voting and arguing in two rounds, the room's answer on a condition, the code that followed it, and the decisions the rooms had checked by 24 Oct 2026.">
+          <video controls preload="none" playsinline poster="/media/rooms-en-poster-1280.jpg" src="/media/rooms-en.mp4" data-src="/media/rooms-en-916.mp4" data-poster="/media/rooms-en-916-poster-720.jpg" aria-label="A video: a decision about which secret scanner a security gate should use, the decision room it went to blind, two AI models voting and arguing in two rounds, the room's answer on a condition, the code that followed it, and the decisions the rooms had checked by 24 Oct 2026.">
             <track kind="captions" srclang="en" label="English" src="/media/rooms-en.vtt" default>
           </video>
         </div>
-        <figcaption>One room in two minutes: R-G of 17 Oct 2026, replayed from its own record at four times speed, with the real room in Atlas Connect. Recorded 24 Oct 2026; the narration is my voice, generated from my script.</figcaption>
+        <figcaption>One room in two minutes: R-G of 17 Oct 2026, replayed from its own record at four times speed, with the real room in Atlas Connect, the phone app for partners and me. Recorded 24 Oct 2026; the narration is my voice, generated from my script.</figcaption>
       </figure>
 
       <div class="body">
         <section data-reveal>
           <h2>How a room is built</h2>
-          <p>A room is a multi-agent debate with rules against the way such debates go wrong. Language models in a panel tend to agree with each other instead of checking each other, which the field calls sycophancy and conformity, and published comparisons find that a debate often does no better than asking one model several times, with mixed model families doing better. So the two seats come from two families, Claude and GPT, and each seals its first vote before it can read the other's; the votes are revealed together. Then come two rounds of arguments, in which a seat can have a web page fetched and kept as evidence. Between the rounds two judging models score the arguments, not the votes: Jev, a fast judging model from TypeSafe, whose score counts, and Clef, on trial, whose readings are kept but not counted.</p>
-          <p>The room does not average its seats. It reads each option at the seat that supports it least and picks the option whose weakest support is highest. That is the maximin rule (Wald, 1950): one enthusiastic seat cannot carry an option the other barely accepts, and a low value is the room saying it is unsure.</p>
+          <p>A room is a multi-agent debate with rules against the way such debates go wrong. Language models in a panel tend to agree with each other instead of checking each other, which the field calls sycophancy and conformity, and published comparisons find that a debate often does no better than asking one model several times, with mixed model families doing better. So the two participant models come from two families, Claude and GPT, and each seals its first vote before it can read the other's; the votes are revealed together. Then come two rounds of arguments, in which a participant model can have a web page fetched and kept as evidence. Between the rounds two judge models score the arguments, not the votes: Jev, a fast judge model from TypeSafe, whose score counts, and Clef, on trial, whose readings are kept but not counted.</p>
+          <p>The room does not average its participant models. It reads each option at the model that supports it least, and that weakest support is the option's score. The room picks the option whose score is highest. That is the maximin rule (Wald, 1950): one enthusiastic model cannot carry an option the other barely accepts, and a low score is the room saying it is unsure.</p>
         </section>
         <section data-reveal>
           <h2>The room in the video</h2>
-          <p>On 17 Oct 2026 I decided which secret scanner the security gate of my coding workbench should use, and from which release. The room had the scanner's releases page fetched and found that the release I had chosen did not exist yet, only a release candidate. It chose the same scanner on a condition: pin the release candidate and its rule file together, and let the gate refuse anything it cannot read. Its value was only 0.15, far under the bar of 0.6 written down before the room ran, so I read it as a warning rather than as the room knowing better. I took the condition 41 minutes after the room closed, and the gate's first code, the next day, was pinned exactly as the room asked.</p>
+          <p>On 17 Oct 2026 I decided which secret scanner the security gate of my coding workbench should use, and from which release. The room had the scanner's releases page fetched and found that the release I had chosen did not exist yet, only a release candidate. It chose the same scanner on a condition: pin the release candidate and its rule file together, and let the gate refuse anything it cannot read. Its score was only 0.15, far under the bar of 0.6 written down before the room ran, so I read it as a warning rather than as the room knowing better. I took the condition 41 minutes after the room closed, and the gate's first code, the next day, was pinned exactly as the room asked.</p>
         </section>
         <section data-reveal>
           <h2>The challenger</h2>
-          <p>Since 30 Oct 2026 a room can take a third agent that never votes. Each round this challenger writes up to three objections to the option in the lead, the judges read whether each one carries weight, and both agents have to answer every one that does before their final vote. It is the devil's advocate, close to dialectical inquiry, two devices that group-decision research found better than plain consensus (Schweiger, Sandberg and Ragan, 1986). The same research carries a warning I keep in view: an assigned devil's advocate can harden the view it attacks, and a genuine minority did better (Nemeth, Brown and Rogers, 2001). My challenger also comes from the same family as one of the agents and shares its blind spots, so whether it helps is measured over the rooms, not assumed.</p>
+          <p>Since 30 Oct 2026 a room can take a third participant model that never votes. Each round this challenger writes up to three objections to the option in the lead, the judges read whether each one carries weight, and both of the others have to answer every one that does before their final vote. It is the devil's advocate, close to dialectical inquiry, two devices that group-decision research found better than plain consensus (Schweiger, Sandberg and Ragan, 1986). The same research carries a warning I keep in view: an assigned devil's advocate can harden the view it attacks, and a genuine minority did better (Nemeth, Brown and Rogers, 2001). My challenger also comes from the same family as one of the two and shares its blind spots, so whether it helps is measured over the rooms, not assumed.</p>
         </section>
         <section data-reveal>
           <h2>What the record shows, and what it cannot</h2>
@@ -281,7 +281,7 @@ h1{font-family:var(--display);font-weight:400;font-size:clamp(28px,3.4vw,48px);l
   <div class="sunpath"></div><div class="glint g1"></div><div class="glint g2"></div><div class="glint g3"></div>
   <div class="wrap">
     <a class="back-pill" href="/"><span class="arr">←</span> Back to the front page</a>
-    <div class="foot"><span>Sunrise Software Oy · Tampere, Finland</span><span>Est. 2024</span><span data-revised="2026-11-17">Revised 17 Nov 2026</span></div>
+    <div class="foot"><span>Sunrise Software Oy · Tampere, Finland</span><span>Est. 2025</span><span data-revised="2026-12-29">Revised 29 Dec 2026</span></div>
   </div>
 </footer>
 

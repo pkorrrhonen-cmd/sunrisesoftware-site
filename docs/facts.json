@@ -58,8 +58,8 @@
           "since": 2026,
           "where": { "before": "Access-protected · ", "label": "how the decision rooms work", "href": "https://sunrisesoftware.app/rooms/" },
           "subpage": "/rooms/",
-          "text": "The backbone of the work: every project, every partner and every decision in one place, so nothing drifts from what matters.",
-          "checked": "atlas README and docs/BUILD_INFO.json origin/main 4182d2f: in use, Atlas Connect as the phone app for partners and the owner; connect.sunrisesoftware.app 200; the page's plate and /rooms/ (6.12.2026)"
+          "text": "The control plane of the work: every project, every partner and every decision in one place, so nothing drifts from what matters.",
+          "checked": "atlas README and docs/BUILD_INFO.json origin/main 4182d2f: in use, Atlas Connect as the phone app for partners and the owner; connect.sunrisesoftware.app 200; the page's plate and /rooms/ (6.12.2026). The sentence: Petri, round BO.31 (29.12.2026)"
         }
       ]
     },
@@ -96,8 +96,8 @@
           "state": "Live",
           "since": 2026,
           "where": { "label": "sf3d.fi", "href": "https://sf3d.fi" },
-          "text": "Research notes on multi-agent cognition running on AMD RDNA4 hardware: lab notes, negative results included, and a news feed assembled by agents.",
-          "checked": "sf3d.fi 200, its news feed filled the same day; sf3d-ai-lab README origin/main d9e6852: live since June 2026, lab notes, the news agent under a monthly cost cap (6.12.2026)"
+          "text": "Research notes on multi-agent cognition running on AMD RDNA4 hardware: lab notes, negative results included, and a news feed assembled by an agent.",
+          "checked": "sf3d.fi 200, its news feed filled the same day; sf3d-ai-lab README origin/main d9e6852: live since June 2026, lab notes, the news agent under a monthly cost cap (6.12.2026). One news agent, one runAgent in worker/src/agent/run.ts: sf3d-ai-lab origin/main 2154aea (29.12.2026)"
         },
         {
           "name": "ReviewGlass",
@@ -108,7 +108,7 @@
           "where": { "label": "github.com/Sunrisesoftware-app/reviewglass", "href": "https://github.com/Sunrisesoftware-app/reviewglass" },
           "subpage": "/reviewglass/",
           "text": "Open source (Apache-2.0). A Windows 11 desktop companion for AI-assisted coding sessions: a magnifier glass over the session, a panel of every running session with the account quota, and the agent's edits as a live diff. Tauri v2, Rust core.",
-          "checked": "github.com/Sunrisesoftware-app/reviewglass 200 without a login; reviewglass README, LICENSE (Apache-2.0) and docs/BUILD_INFO.json origin/main 7136169: pre-alpha, in daily use by its author, the magnifier, the session panel with the burn rate and the live diff (6.12.2026)"
+          "checked": "reviewglass README origin/main b175463: pre-alpha, in daily use by its author; its first published release of 27 Dec 2026, neither a draft nor a pre-release, with a Windows installer the release text calls not code-signed yet, tag commit 9df78a3 (29.12.2026). LICENSE (Apache-2.0), the magnifier, the session panel with the burn rate and the live diff: origin/main 7136169 (6.12.2026)"
         },
         {
           "name": "HomeTeam",

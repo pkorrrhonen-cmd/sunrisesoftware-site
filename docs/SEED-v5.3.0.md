@@ -137,7 +137,7 @@ Software for people, built by someone who spent twenty years understanding them.
 ├─ Before the software · SF3D   claim · lead · button "Open the cryo chamber" · the chamber (unfolds)
 ├─ §05 Approach                 title · three rules · the creed · method (Build, Gate, Run, Record)
 ├─ §06 Correspondence           "Let's talk." · body · email · link list
-└─ FOOTER (inside the shore)    company · Est. 2024 · Revised <date>
+└─ FOOTER (inside the shore)    company · Est. 2025 · Revised <date>
 
 /rooms/                  NEW    Atlas decision rooms: the video, how a room is built, what is measured
 /reviewglass/            NEW    ReviewGlass: the video or the mockup, what it does, the open repository
@@ -282,7 +282,7 @@ In V7 the plate (§02), the group label and the drawer (§03) below are replaced
 
 **Approach.** Title, three rules (mono index left, display sentence with the coloured clause, a line drawn on reveal), the creed (centred, 200/400 weights, the second sentence coloured), then the method: four columns (Build, Gate, Run, Record) with mono labels and 14 px body.
 
-**The shore (§05 and footer).** No box: a gradient from transparent through `rgba(111,143,163,.35)` and `--sea-shore` to `--sea-mid`, three animated glints and a sun path on the water above the text, 30vh of water before the content. Left: section mark in `#FFD79A`, title, body, the email. Right: the link list in two columns (name over address, hairlines). The footer line inside the shore: company · Est. 2024 · Revised date, mono. `html` background is `--sea-mid` so the page ends in the sea.
+**The shore (§05 and footer).** No box: a gradient from transparent through `rgba(111,143,163,.35)` and `--sea-shore` to `--sea-mid`, three animated glints and a sun path on the water above the text, 30vh of water before the content. Left: section mark in `#FFD79A`, title, body, the email. Right: the link list in two columns (name over address, hairlines). The footer line inside the shore: company · Est. 2025 · Revised date, mono. `html` background is `--sea-mid` so the page ends in the sea.
 
 **Lightbox.** Dark cryo backdrop with blur, image max 86vh, mono caption, close on backdrop click or Escape.
 
@@ -453,7 +453,7 @@ Cloudflare Web Analytics, once the token is fetched from the dashboard (open in 
 
 ```
 Name:       Petri Korhonen
-Role:       Founder, Sunrise Software Oy, Tampere, Finland, est. 2024
+Role:       Full-stack AI Developer; founded Sunrise Software Oy, Tampere, Finland, in 2025
 Email:      pete@sunrisesoftware.app
 GitHub:     github.com/pkorrrhonen-cmd
 Alias:      SF3D (extreme overclocking 2006 to 2016; SF3D AI Lab, sf3d.fi, 2026)

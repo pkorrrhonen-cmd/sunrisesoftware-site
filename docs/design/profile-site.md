@@ -2,11 +2,12 @@
 
 The core sentence (`None of it is improvised: ...`) was withdrawn on 29.12.2026, Petri's word.
 
-adr.sws.027 (Petri, 28.12.2026) gives every public surface one title (`Full-stack AI Developer`) and one founding
-year (2025). The GitHub profile follows both since 28.12.2026; the site does not. This file lists every
-place on the site that states the year, the title or the person's data, one numbered item each. The answers are recorded
-under it as they are taken. **No page is changed by this file.** The guard that keeps these facts together afterwards is
-proposed in adr.sws.028. Section G, added the same day, lists where the pages differ from the shared glossary.
+adr.sws.027 (Petri, 28.12.2026) gives every public surface one title (`Full-stack AI Developer`) and one founding year
+(2025). The GitHub profile follows both since 28.12.2026; the site did not before this round. This file lists every
+place on the site that states the year, the title or the person's data, one numbered item each. The answers are
+recorded under it as they are taken. **The decided texts are on the pages since 29.12.2026** (see Decisions). The
+guard that keeps these facts together afterwards is proposed in adr.sws.028. Section G, added the same day, lists
+where the pages differ from the shared glossary.
 
 A text under **Decided** has its words fixed by an accepted decision, named beside it. A text under **Proposals** is a
 proposal, shown verbatim, and becomes a text only when Petri chooses it. Line numbers are those of `main` at `de8ae26`;
@@ -289,8 +290,7 @@ nor the leading sentence, so BO.4 rests on BO.5, and BO.9 on BO.6.
   (authoritative)" and contradicts adr.sws.027 on both the title and the year.
 - **Decided:** `company · Est. 2025 · Revised <date>`; `The footer line inside the shore: company · Est. 2025 · Revised
   date, mono.` (adr.sws.027)
-- **Open since 29.12.2026:** SEED files are no longer in use elsewhere (BO.30), which also concerns this file's own name
-  and place. The two facts above hold in any case.
+- SEED files are no longer in use elsewhere (BO.30). This file's own name and place are not decided here.
 - **Proposal for the third line:** `Role:       Full-stack AI Developer; founded Sunrise Software Oy, Tampere, Finland, in
   2025`. The two facts are decided, the wording of the line is not.
 
@@ -439,7 +439,7 @@ The room texts were decided on 13.11.2026 (rounds K to O), before the glossary. 
 
 ### BO.30 SEED on the front page
 
-**Open: neither proposal below was taken** (29.12.2026, see Decisions). A new one comes separately.
+**Neither proposal below was taken** (29.12.2026); the text decided later the same day is under Decisions.
 
 - **Where:** `index.html:1093`
 - **Now:** `Every repo carries a SEED, a session changelog, machine-readable build info, lessons and decision records. Atlas mirrors them; the repo is the truth.`
@@ -559,6 +559,9 @@ Recorded here as they are taken, one row per answer.
 | BO.14 | The front page's share image | decided 29.12.2026: **A**, the same words with `TAMPERE, FINLAND · EST. 2025`. Drawn the same day: source `docs/mockups/og-front.html`, picture `images/og-front.jpg`. Petri looks at it before `index.html:15` and `index.html:23` point to it; until then the page shows `images/og-cover.jpg` |
 | BO.15 | The author on the sub-pages | decided 29.12.2026: **A**, on all four: `"author": { "@type": "Person", "@id": "https://sunrisesoftware.app/#petri", "name": "Petri Korhonen", "jobTitle": "Full-stack AI Developer", "url": "https://sunrisesoftware.app/" }` |
 | BO.16 | `/reviewglass/`, "Where it stands" | decided 29.12.2026: **A**, `Pre-alpha: I use it every day. Its first release, a Windows installer that is not code-signed, came out on 27 Dec 2026.` |
+| BO.17 | ReviewGlass's state in `docs/facts.json` | decided 29.12.2026: **A**, the state stays; the record of what was checked moves to `b175463` and names the release |
+| BO.18 | The SF3D AI Lab row | decided 29.12.2026: **A**, `Research notes on multi-agent cognition running on AMD RDNA4 hardware: lab notes, negative results included, and a news feed assembled by an agent.` |
+| BO.19 | The SEED, its third line | decided 29.12.2026: `Role:       Full-stack AI Developer; founded Sunrise Software Oy, Tampere, Finland, in 2025` |
 | BO.21 | The rooms page's description | decided 29.12.2026: **A**, in all four places: `Before I settle how my software is built, two AI models from two model families argue the decision blind, two judge models score the arguments, and I decide.` |
 | BO.22 | The rooms page's lede | decided 29.12.2026: **A**, the text in the item above word for word: the glossary's definition first, and at the end `The rooms are part of Atlas, the control plane and shared record of everything I build.` |
 | BO.23 | "How a room is built", the first paragraph | decided 29.12.2026: the proposal in the item above word for word |
@@ -568,17 +571,18 @@ Recorded here as they are taken, one row per answer.
 | BO.27 | Atlas Connect in the video's caption | decided 29.12.2026: **A**, `One room in two minutes: R-G of 17 Oct 2026, replayed from its own record at four times speed, with the real room in Atlas Connect, the phone app for partners and me. Recorded 24 Oct 2026; the narration is my voice, generated from my script.` |
 | BO.28 | The video itself, its captions and its posters | decided 29.12.2026: **A**, all stay as published. `media/rooms-en.vtt` is a named exception in the guard (adr.sws.029) |
 | BO.29 | The decision rooms on the front page | decided 29.12.2026: **A**, added to the end of the Atlas plate's text: `A choice that would be hard to undo goes to a decision room: a structured debate between AI models from different model families, scored by judge models.` |
-| BO.30 | SEED on the front page | **open**: neither A nor B (29.12.2026). Petri: "SEED tiedostot ei enää ole olleet käytössä pitkään aikaan - tämä pitää korvata alan termillä tai nykyisellä rakenteella." Of the local checkouts only this repository still has a SEED file. A new proposal follows the field's term or the structure in use. The same holds for BO.19 and for the glossary's SEED row, which is corrected in Atlas |
+| BO.30 | SEED on the front page | decided 29.12.2026, neither A nor B: `Every repo carries its working instructions for the agents, a session changelog, machine-readable build info, lessons and decision records. Atlas mirrors them; the repo is the truth.` Petri: "SEED tiedostot ei enää ole olleet käytössä pitkään aikaan - tämä pitää korvata alan termillä tai nykyisellä rakenteella." Of the local checkouts only this repository still has a SEED file. The glossary's SEED row is corrected in Atlas |
 | BO.31 | The Atlas plate on the front page | decided 29.12.2026: **A**, `The control plane of the work: every project, every partner and every decision in one place, so nothing drifts from what matters.` The same sentence goes to `docs/facts.json` and the README's product table, so that the surfaces say the same (see the tasks below) |
 | BO.33 | The Atlas video's label | decided 29.12.2026: **A**, `Atlas, the control plane I built for my projects, in about a minute: every AI session forgets when it closes, so I built a notebook they all share. A partner and I each have our own LLM agents, and all of them write to the same place. Click to play with sound.` |
 | LI.3 | What Atlas is introduced as, on every surface | decided 29.12.2026: `control plane`; confirmed a second time with the lesson of 18.9.2026 in view. The wordings on the pages are BO.22, BO.31 and BO.33 |
 
-The pages change once, when the whole round is decided and Petri has given the word.
+The whole round was decided on 29.12.2026 and applied to the five pages the same day, except the two references to the
+share image (BO.14), which wait for Petri to see the picture. Line numbers above are those before the change.
 
 ### Tasks for the change itself
 
 Beside the pages' own texts:
 
-- `docs/facts.json:61`: Atlas's `text` becomes BO.31's sentence, in the same change as the plate. Then
+- `docs/facts.json:61`: Atlas's `text` is BO.31's sentence, changed with the plate, and the lab's row is BO.18's. Next,
   `node scripts/readme-facts.mjs <profile checkout>/README.md` writes the README's product table, which is pushed in the
   profile's own repository, and `check-site --readme` is run against it.
