@@ -26,16 +26,16 @@ no generic adjectives, the company name only in 0.3, 0.9 and the footer.
 
 | # | Where | Text | Status |
 |---|---|---|---|
-| 0.1 | Browser title | `Sunrise Software · Petri Korhonen` | OK |
-| 0.2 | Meta description (search and link previews) | `Software for people, built in Tampere, Finland by someone who spent twenty years understanding them: MasterForge, Quaesitor, Luviamo, Atlas and more.` | OK (edit 18.9.) |
+| 0.1 | Browser title | `Petri Korhonen, Full-stack AI Developer · Sunrise Software` | OK; changed 29.12.2026 (BO.7, `profile-site.md`) |
+| 0.2 | Meta description (search and link previews) | `Full-stack AI Developer in Tampere, Finland. I build AI systems end to end and lead the work around them: people, agents and decisions in one place.` | OK (edit 18.9.); changed 29.12.2026 (BO.8, `profile-site.md`) |
 | 0.3 | Nav wordmark | `Sunrise Software` | OK |
 | 0.4 | Nav links | `Products · Approach · Contact` (Cabinet dropped from the nav; the cabinet follows the products in the same section) | OK (edit 18.9.) |
 | 0.5 | Nav primary button | `GitHub ↗` | OK |
-| 0.6 | Hero kicker (small line above the headline) | `Sunrise Software · Tampere, Finland · Est. 2024` (no company form) | OK (edit 18.9.) |
+| 0.6 | Hero kicker (small line above the headline) | `Sunrise Software · Tampere, Finland · Est. 2025` (no company form) | OK (edit 18.9.); changed 29.12.2026 (BO.1, adr.sws.027, `profile-site.md`) |
 | 0.7 | **Headline** (the coloured clause is the emphasis) | `Understand the human first. **Then build the better product for them.**` (Petri's direction 18.9.: software for people, understanding the user, twenty years with people, not coding in a basement; version A1 chosen) | OK (edit 18.9.) |
 | 0.7 alt | Rejected alternatives, kept for the record | `Software built by one person, shipped early and kept alive in production.` / `One builder, a fleet of agents, and a control plane that keeps them honest.` / `Twenty years reading bodies. Now reading systems.` / `Software for people, built by someone who spent twenty years listening to them.` / `One logic behind every product.` / `Twenty years with people, not in a basement.` | drop |
 | 0.8 | Hero lede (one sentence under the headline) | `The world is open. Wherever better software is needed, from audio to public health, I build it.` (Petri's direction: broad range, open and innovative) | OK (edit 18.9.) |
-| 0.9 | Meta row, four cells | `Founder · Petri Korhonen` / `Location · Tampere, Finland` / `Code · github.com/pkorrrhonen-cmd ↗` / `Email · pete@sunrisesoftware.app` (mailto) | OK (edit 20.9.: Latest release needed a hand update at every product release, adr.sws.015) |
+| 0.9 | Meta row, four cells | `Full-stack AI Developer · Petri Korhonen` / `Location · Tampere, Finland` / `Code · github.com/pkorrrhonen-cmd ↗` / `Email · pete@sunrisesoftware.app` (mailto) | OK (edit 20.9.: Latest release needed a hand update at every product release, adr.sws.015); changed 29.12.2026 (BO.5, `profile-site.md`) |
 | 0.10 | Portrait caption | `Petri Korhonen` | OK (edit 18.9.) |
 
 ## 1. §01 The connection
@@ -98,7 +98,7 @@ order inside them is confirmed in the app-view round. Texts below are per produc
 | 2.26 | Plate: the schematic's labels | `THE MODEL · SOURCE OF TRUTH` / `systems · modules · connections · decisions` / `19 systems · 208 modules · 175 connections · 116 ADRs` / `VALIDATED IN CI · 7.9.2026` / `every module a contract · every decision a record` / `DOOR 1 · CLAUDE CHAT` / `remote MCP · OAuth 2.1 · scoped` / `DOOR 2 · CLAUDE CODE` / `proposes, never promotes` / `DOOR 3 · ATLAS CONNECT` / `the phone app for partners` / `messages · workspace · decisions` / `policy · fail-closed` / `proposal → human → git` / `same log, same gate` / system names along the bottom | later |
 | 2.27 | Status line | `In use · 2026 →` (one status scale; version dropped 20.9., adr.sws.015) | OK (edit 20.9.) |
 | 2.28 | Name | `Atlas` | OK |
-| 2.29 | Tagline | `The backbone of the work: every project, every partner and every decision in one place, so nothing drifts from what matters.` (Petri's direction 18.9.: project management and teamwork, situational awareness, library and second memory, tools to validate and build ideas, structure against drift, the link between all parties) | OK (edit 18.9.) |
+| 2.29 | Tagline | `The control plane of the work: every project, every partner and every decision in one place, so nothing drifts from what matters.` (Petri's direction 18.9.: project management and teamwork, situational awareness, library and second memory, tools to validate and build ideas, structure against drift, the link between all parties) | OK (edit 18.9.); changed 29.12.2026 (BO.31, `profile-site.md`) |
 | 2.30 | Body 1 | `Atlas is how the work is run. Partners and projects work inside it: who is doing what, what is waiting on whom, which decisions are open and which are made, all in one place, on the phone as well.` | OK (edit 18.9.) |
 | 2.31 | Body 2 | `It is also the library and the second memory: everything built, with the reasons behind it, kept beside the code. And it carries its own tools for validating an idea and building it, so a project stays on its core instead of drifting.` | OK (edit 18.9.) |
 | 2.32 | Spec strip | `Projects · partners · decisions` / `The library of everything built` / `Ideas validated before they are built` | OK (edit 18.9.) |
@@ -195,7 +195,7 @@ Each row has: year, name, status tag, one-line description, drawer paragraph, fa
 | 5.8 | Method: Build | `Claude Code sessions in git worktrees, one branch and one pull request each, squash-merged. The agent types; I read, decide and merge.` | OK |
 | 5.9 | Method: Gate | `CI is the gate, not the prompt: lint, types and tests in every repo, committed drift and render baselines in Atlas, a security lens on a schedule.` | OK |
 | 5.10 | Method: Run | `Cloudflare Pages, Workers, D1 and R2 for the web; Hetzner for Python engines and routing; a home AMD box for local inference; Tailscale between them.` | OK |
-| 5.11 | Method: Record | `Every repo carries a SEED, a session changelog, machine-readable build info, lessons and decision records. Atlas mirrors them; the repo is the truth.` | OK |
+| 5.11 | Method: Record | `Every repo carries its working instructions for the agents, a session changelog, machine-readable build info, lessons and decision records. Atlas mirrors them; the repo is the truth.` | OK; changed 29.12.2026 (BO.30, `profile-site.md`) |
 
 ## 6. §05 Correspondence and footer
 
@@ -207,7 +207,7 @@ Each row has: year, name, status tag, one-line description, drawer paragraph, fa
 | 6.4 | Email | `pete@sunrisesoftware.app` | OK |
 | 6.5 | Link list `[apps]` | `MasterForge · masterforge.app` / `Luviamo · luviamo.app` / `SpectralForge · spectral.masterforge.app` / `Virustutka · virustutka.app` / `Ultra Gravel · ultragravel.app` / `TilastoSilta · tilastosilta.fi` / `SF3D AI Lab · sf3d.fi` / `GitHub ↗` (Quaesitor out; Somnus and Atlas have no public address) | OK (edit 18.9.) |
 | 6.6 | Footer left | `Sunrise Software Oy · Tampere, Finland` (the official name once on the page) | OK |
-| 6.7 | Footer middle | `Est. 2024` | OK (edit 18.9.: no "Independent") |
+| 6.7 | Footer middle | `Est. 2025` | OK (edit 18.9.: no "Independent"); changed 29.12.2026 (BO.2, adr.sws.027, `profile-site.md`) |
 | 6.8 | Footer right | `Revised 18 Sep 2026` (the date moves with every revision, CI checks it) | OK |
 
 ## 7. Not on the page but shipped with it
