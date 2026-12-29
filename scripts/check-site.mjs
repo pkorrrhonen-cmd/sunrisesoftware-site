@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { loadFacts, validateFacts, checkPages, selfTest, renderReadmeBlock, readmeBlock } from './facts.mjs';
 import { validateProfile, checkProfilePage, checkProfileReadme, profileSelfTest } from './profile.mjs';
 import { checkTerms, sayTerm, termsSelfTest, failTerms, EXCEPTIONS, GLOSSARY } from './terms.mjs';
-import { validateCards, checkCard, cardTerms, fetchCard, cardsSelfTest } from './cards.mjs';
+import { validateCards, checkCard, cardTerms, checkRobots, robotsUrl, fetchCard, cardsSelfTest, AI_CRAWLERS } from './cards.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://sunrisesoftware.app';
@@ -279,6 +279,8 @@ if (process.argv.includes('--cards') && cardErrors.length === 0 && profileErrors
       if (got.html) termFinds.push(...cardTerms(page, got.html).map((f) => sayTerm(page.url, f)));
       cardsRead.push(`${page.url} ${found.length === 0 ? 'matches' : 'differs'}`);
     }
+    for (const f of checkRobots(card, await fetchCard({ url: robotsUrl(card) }))) fail(`card: ${f}`);
+    cardsRead.push(`${AI_CRAWLERS.join(' and ')} ${card.ai_crawlers} in its robots.txt, as the facts say`);
   }
 }
 

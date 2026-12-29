@@ -40,6 +40,12 @@ The session's proposals for how, open to change without a new decision:
   - the profile guard's rules on what the card says of Petri: his title, the job title in the structured data, the placings,
     and the founding year of Sunrise Software if the card names it. A founding year of the card's own company is compared
     with the card's facts, not with the profile
+- **Whether the card lets AI crawlers in is a fact, and the check compares the live card with it** (the orchestrating
+  session's proposal, 29.12.2026). `ai_crawlers` in the `cards` block is `blocked` or `allowed`, and `--cards` reads the
+  card's `/robots.txt` and fails when `GPTBot` or `ClaudeBot` is treated otherwise on either page. Today it says `blocked`,
+  because Cloudflare adds such a block. Round BQ.7 decided that the block goes. When the live file has been read without it, the
+  fact turns to `allowed`, and from then on a block that comes back is a failure. Between the two moments `--cards` fails, as
+  the card and the fact disagree.
 - **It needs the network, so it is never in CI.** The session routine runs it, as it runs `--links` and `--readme`. CI runs its
   self-test and checks the shape of the block.
 - **A change to the card** is made in its own repository, deployed there, and followed here by the facts and a run of `--cards`.
@@ -50,7 +56,8 @@ The session's proposals for how, open to change without a new decision:
 - **The Finnish page against the glossary.** The phrase guard has English expressions only; the Finnish page is read by eye.
 - **The street address, the e-mail addresses and the other founder**, which are not in the facts.
 - **Whether a statement is true**, and whether the words fit the profile. That is round BQ.
-- **Files beside the two pages**: the icon, `robots.txt`, a sitemap.
+- **Files beside the two pages** other than `robots.txt`: the icon, a sitemap.
+- **A crawler stopped in another way.** `robots.txt` is a request; a firewall rule that refuses a crawler does not show in it.
 
 ## Consequences
 
