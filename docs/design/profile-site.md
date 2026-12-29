@@ -6,7 +6,7 @@ adr.sws.027 (Petri, 28.12.2026) gives every public surface one title (`Full-stac
 year (2025). The GitHub profile follows both since 28.12.2026; the site does not. This file lists every
 place on the site that states the year, the title or the person's data, one numbered item each. The answers are recorded
 under it as they are taken. **No page is changed by this file.** The guard that keeps these facts together afterwards is
-proposed in adr.sws.028.
+proposed in adr.sws.028. Section G, added the same day, lists where the pages differ from the shared glossary.
 
 A text under **Decided** has its words fixed by an accepted decision, named beside it. A text under **Proposals** is a
 proposal, shown verbatim, and becomes a text only when Petri chooses it. Line numbers are those of `main` at `de8ae26`;
@@ -302,6 +302,181 @@ nor the leading sentence, so BO.4 rests on BO.5, and BO.9 on BO.6.
 
 ---
 
+## G. The shared glossary
+
+Petri decided on 29.12.2026 that every public surface uses the same terms. The source is Atlas's artifact
+`GUIDE-ATLAS-ALAN-TERMIT`, read in full at v3 (29.12.2026); it is referred to here by its rows and not copied. All five
+pages were read against it by eye and with `scripts/terms.mjs` (adr.sws.029, proposed). **All texts below are proposals.**
+Numbers, dates and names are the same in the current and the proposed text.
+
+The room texts were decided on 13.11.2026 (rounds K to O), before the glossary. Each item says what changes in them.
+
+**Two things in the glossary need an answer before its words go to a page:**
+
+- **What the score is.** The glossary's row "score and bar" says `The judges' score for the room's choice`. The page's 0.15
+  is not that. It is the weakest support: the lower of the two participants' own final weights, 0.45 from Claude and 0.15
+  from GPT (SF3D AI Lab `origin/main`, `site/content/13-the-room-that-disagreed.md`; `docs/SEED-v5.3.0.md:189` says the
+  same). The judge models score the arguments, which is another number. BO.24 therefore says on the page what the score is.
+  The glossary's row should be corrected in Atlas; this repository cannot do it.
+- **"Control plane".** The glossary describes Atlas with these words. The site took them off on 18.9.2026
+  (`docs/LESSONS.md`, the entry "suositus ei ole päätös ennen kuin se on luettu ääneen"; `docs/design/copy-v3.md:69`). See
+  BO.31.
+
+### BO.21 The page's description
+
+- **Where:** `rooms/index.html:8`, `rooms/index.html:14`, `rooms/index.html:22`, `rooms/index.html:42` (the same text four
+  times: search, two share cards, the structured data)
+- **Now:** `Before I settle how my software is built, two AI agents from two model families argue the decision blind, two judging models score them, and I decide.`
+- **Glossary:** the rows "judge model" and "participant model".
+- **What the answer changes:** the text under the page's title in a search result, and, with A, what the two that argue
+  are called on the whole page: BO.22 to BO.26 are written for A.
+- **Proposals:**
+  - **A (recommended):** `Before I settle how my software is built, two AI models from two model families argue the decision blind, two judge models score the arguments, and I decide.`
+    `Agents` goes too: the glossary has one name for those that argue, and the page's title and heading already say `AI
+    models`. `Them` becomes `the arguments`, which is what the page itself says is scored.
+  - **B:** `Before I settle how my software is built, two AI agents from two model families argue the decision blind, two judge models score them, and I decide.`
+    Only the forbidden word goes. `Agents` then stays wherever the page has it today, and only `seat` becomes
+    `participant model`: one thing keeps two names.
+
+### BO.22 The lede
+
+- **Where:** `rooms/index.html:234`
+- **Now:** `When I have to decide how a feature or a part of my software is built, and the choice would be hard to undo, I ask my judging panel. Two AI agents from two different model families get the facts and the options, but never my choice. Each seals its first vote before it reads the other's, they argue in rounds, and two judging models score the arguments. If the panel disagrees with me, the decision comes back with its reasons, and I decide again. In Atlas, the shared record of everything I build, a panel is called a room.`
+- **Glossary:** the row "decision room" (its definition belongs to the first use), "participant model", "judge model", and
+  the list of words not used in public: panel as a name.
+- **What the answer changes:** the first paragraph of the page, and the only place where a decision room is defined.
+- **Proposals:**
+  - **A (recommended):** `When I have to decide how a feature or a part of my software is built, and the choice would be hard to undo, I ask a decision room: a structured debate between AI models from different model families about the decision I have made, scored by judge models. Two participant models get the facts and the options, but never my choice. Each seals its first vote before it reads the other's, they argue in rounds, and two judge models score the arguments. If the room disagrees with me, the decision comes back with its reasons, and I decide again. The rooms are part of Atlas, the shared record of everything I build.`
+    Stays: the order of the story and every fact. Goes: `my judging panel`, and the sentence that renamed the panel a room.
+  - **B:** `When I have to decide how a feature or a part of my software is built, and the choice would be hard to undo, I ask a decision room, a panel of AI models from two different model families that debates the decision and is scored by judge models. The two participant models get the facts and the options, but never my choice. Each seals its first vote before it reads the other's, they argue in rounds, and two judge models score the arguments. If the room disagrees with me, the decision comes back with its reasons, and I decide again. The rooms are part of Atlas, the shared record of everything I build.`
+    Keeps `a panel of AI models` from the heading, which the glossary allows inside the definition.
+- `The shared record of everything I build` is one of the descriptions in BO.31 and follows its answer.
+
+### BO.23 "How a room is built", the first paragraph
+
+- **Where:** `rooms/index.html:250`
+- **Now:** `A room is a multi-agent debate with rules against the way such debates go wrong. Language models in a panel tend to agree with each other instead of checking each other, which the field calls sycophancy and conformity, and published comparisons find that a debate often does no better than asking one model several times, with mixed model families doing better. So the two seats come from two families, Claude and GPT, and each seals its first vote before it can read the other's; the votes are revealed together. Then come two rounds of arguments, in which a seat can have a web page fetched and kept as evidence. Between the rounds two judging models score the arguments, not the votes: Jev, a fast judging model from TypeSafe, whose score counts, and Clef, on trial, whose readings are kept but not counted.`
+- **Glossary:** "participant model", "judge model", and the names Jev and Clef (`Say what the model does`).
+- **What the answer changes:** four words in the paragraph; no sentence is added or removed.
+- **Proposal (recommended):** `A room is a multi-agent debate with rules against the way such debates go wrong. Language models in a panel tend to agree with each other instead of checking each other, which the field calls sycophancy and conformity, and published comparisons find that a debate often does no better than asking one model several times, with mixed model families doing better. So the two participant models come from two families, Claude and GPT, and each seals its first vote before it can read the other's; the votes are revealed together. Then come two rounds of arguments, in which a participant model can have a web page fetched and kept as evidence. Between the rounds two judge models score the arguments, not the votes: Jev, a fast judge model from TypeSafe, whose score counts, and Clef, on trial, whose readings are kept but not counted.`
+- `Language models in a panel` stays: it speaks of panels in research, not of a room by another name.
+
+### BO.24 The room's score: the second paragraph, and the 0.15
+
+- **Where:** `rooms/index.html:251` (the paragraph) and `rooms/index.html:255` (one sentence)
+- **Now, the paragraph:** `The room does not average its seats. It reads each option at the seat that supports it least and picks the option whose weakest support is highest. That is the maximin rule (Wald, 1950): one enthusiastic seat cannot carry an option the other barely accepts, and a low value is the room saying it is unsure.`
+- **Now, the sentence:** `Its value was only 0.15, far under the bar of 0.6 written down before the room ran, so I read it as a warning rather than as the room knowing better.`
+- **Glossary:** "score and bar", "participant model", "maximin rule".
+- **What the answer changes:** the name of the number the page reports, and whether a reader can tell it from the judge
+  models' score.
+- **Proposals:** (the sentence is the same in both: `Its score was only 0.15, far under the bar of 0.6 written down before the room ran, so I read it as a warning rather than as the room knowing better.`)
+  - **A (recommended):** `The room does not average its participant models. It reads each option at the model that supports it least, and that weakest support is the option's score. The room picks the option whose score is highest. That is the maximin rule (Wald, 1950): one enthusiastic model cannot carry an option the other barely accepts, and a low score is the room saying it is unsure.`
+    Says what the score is. The fact is the page's own: only the name is new.
+  - **B:** `The room does not average its participant models. It reads each option at the model that supports it least and picks the option whose weakest support is highest. That is the maximin rule (Wald, 1950): one enthusiastic model cannot carry an option the other barely accepts, and a low score is the room saying it is unsure.`
+    Words changed one for one. A reader who has just read that Jev's score counts may take 0.15 for Jev's.
+
+### BO.25 The challenger
+
+- **Where:** `rooms/index.html:259`, two places in one paragraph; the rest of it stays as it is
+- **Now:** `Since 30 Oct 2026 a room can take a third agent that never votes. Each round this challenger writes up to three objections to the option in the lead, the judges read whether each one carries weight, and both agents have to answer every one that does before their final vote.` and `My challenger also comes from the same family as one of the agents and shares its blind spots, so whether it helps is measured over the rooms, not assumed.`
+- **Glossary:** "participant model" and "challenger". `Agent` is not on the list of forbidden words; the ground is the
+  glossary's first rule, one concept and one term.
+- **What the answer changes:** nothing if BO.21 is B; with A the page otherwise calls the same models by two names.
+- **Proposal (recommended with BO.21 A):** `Since 30 Oct 2026 a room can take a third participant model that never votes. Each round this challenger writes up to three objections to the option in the lead, the judges read whether each one carries weight, and both of the others have to answer every one that does before their final vote.` and `My challenger also comes from the same family as one of the two and shares its blind spots, so whether it helps is measured over the rooms, not assumed.`
+
+### BO.26 The video's label and its description
+
+- **Where:** `rooms/index.html:240` (`aria-label`) and `rooms/index.html:52` (the structured data), the same text
+- **Now:** `A video: a decision about which secret scanner a security gate should use, the blind room it went to, two AI agents voting and arguing in two rounds, the room's answer on a condition, the code that followed it, and the decisions the rooms had checked by 24 Oct 2026.`
+- **Glossary:** a room is a `decision room` at its first use, and the structured data is read apart from the page;
+  "participant model".
+- **What the answer changes:** what a screen reader and a search engine say about the video.
+- **Proposals:**
+  - **A (recommended):** `A video: a decision about which secret scanner a security gate should use, the decision room it went to blind, two AI models voting and arguing in two rounds, the room's answer on a condition, the code that followed it, and the decisions the rooms had checked by 24 Oct 2026.`
+  - **B:** as A, with `two AI agents` kept (goes with BO.21 B).
+
+### BO.27 Atlas Connect in the video's caption
+
+- **Where:** `rooms/index.html:244`
+- **Now:** `One room in two minutes: R-G of 17 Oct 2026, replayed from its own record at four times speed, with the real room in Atlas Connect. Recorded 24 Oct 2026; the narration is my voice, generated from my script.`
+- **Glossary:** the proper names: each is defined at its first use. This is the only place on the site that names Atlas
+  Connect, and it does not say what it is.
+- **What the answer changes:** whether a reader knows what they see at the end of the caption's first sentence.
+- **Proposals:**
+  - **A (recommended):** `One room in two minutes: R-G of 17 Oct 2026, replayed from its own record at four times speed, with the real room in Atlas Connect, the phone app for partners and me. Recorded 24 Oct 2026; the narration is my voice, generated from my script.`
+  - **B:** as it is.
+
+### BO.28 The video itself, its captions and its posters
+
+- **Where:** `media/rooms-en.vtt:37`, `media/rooms-en.vtt:57`, `media/rooms-en.vtt:73`, `media/rooms-en.vtt:105`; the
+  same words are spoken in `media/rooms-en.mp4` and `media/rooms-en-916.mp4`, and the posters show `2 seats` as drawn text
+- **Now:** `my machine seats two models from two families, Claude and GPT.`; `a fast judging model from TypeSafe`; `The weaker seat gives it only zero point one five.`; `a fast judging model scores, and I decide.`
+- **Glossary:** "participant model", "judge model". It also says that changing what sf3d.fi has published is Petri's
+  decision, and that it has not been made; this is the same video.
+- **What the answer changes:** whether the video is made again. The captions follow the voice, so they cannot be changed
+  alone: a caption that says other words than the narration is wrong.
+- **Proposals:**
+  - **A (recommended):** as it is. The caption under the video dates it (`Recorded 24 Oct 2026`), and new videos use the
+    glossary. The guard then needs a named exception for this one captions file (adr.sws.029).
+  - **B:** a new narration and render in the lab, for this page and for sf3d.fi together. The lines would be written there.
+
+### BO.29 The decision rooms on the front page
+
+- **Where:** `index.html:815`, the button on the Atlas plate, and `index.html:814`, the text above it
+- **Now:** `How the decision rooms work`, the page's first and only mention, with no definition; the text above ends `And it carries its own tools for validating an idea and building it, so a project stays on its core instead of drifting.`
+- **Glossary:** rule 3: the first use on a page carries the term and a one-sentence definition; and "room" is not used
+  without one.
+- **What the answer changes:** whether the front page says what a decision room is, or only the page behind the button.
+  Round N.4 (13.11.2026) decided that the plate's text does not change; the glossary is newer.
+- **Proposals:**
+  - **A (recommended):** a sentence added to the end of the text: `A choice that would be hard to undo goes to a decision room: a structured debate between AI models from different model families, scored by judge models.` The plate grows by about two lines, to be looked at in the preview at both widths.
+  - **B:** as it is, with the button taken as a link to the definition. The rule then has a recorded exception: a link's
+    own text.
+
+### BO.30 SEED on the front page
+
+- **Where:** `index.html:1093`
+- **Now:** `Every repo carries a SEED, a session changelog, machine-readable build info, lessons and decision records. Atlas mirrors them; the repo is the truth.`
+- **Glossary:** the proper names: SEED is allowed and is defined at its first use.
+- **What the answer changes:** whether a reader outside knows what the first word of the list means.
+- **Proposals:**
+  - **A (recommended):** `Every repo carries a SEED (its project brief), a session changelog, machine-readable build info, lessons and decision records. Atlas mirrors them; the repo is the truth.`
+  - **B:** as it is.
+
+### BO.31 What Atlas is called: the places, no proposal
+
+Petri chooses one description; it is not proposed here. These are the places it would reach:
+
+| Where | Now |
+|---|---|
+| `index.html:813`, the plate's tagline | `The backbone of the work: every project, every partner and every decision in one place, so nothing drifts from what matters.` |
+| `index.html:814`, the plate's text | `Atlas is how the work is run.` and `It is also the library and the second memory: everything built, with the reasons behind it, kept beside the code.` |
+| `index.html:808`, a chip on the plate | `The library of everything built` |
+| `index.html:803`, the video's label | `every AI session forgets when it closes, so I built a notebook they all share.` The label repeats what the video says, so it changes with the video and not before it |
+| `rooms/index.html:234`, the lede | `the shared record of everything I build` |
+| `docs/facts.json:60`, and from it the profile README's row (`README.md:54` there) | the plate's tagline, word for word |
+| the profile README as pushed (`e286304`), `README.md:7` and `README.md:13` there | `a platform I built for this purpose` and `a workspace I built for it` |
+
+- **What the answer changes:** all of the above, `docs/design/copy-v3.md:101` and `docs/design/copy-v4-pages.md:348`. The
+  fact and the plate change together. If the chosen description has the words `control plane`, the lesson of 18.9.2026 is
+  amended in the same change, or the next session takes them off again.
+
+### BO.32 The documents behind the room texts
+
+- **Where:** `docs/design/copy-v4-pages.md`, rows R.2, R.6, R.8 to R.11 and R.14; `docs/design/copy-v3.md:198` (BO.30);
+  `docs/SEED-v5.3.0.md:184`, `docs/SEED-v5.3.0.md:186`, `docs/SEED-v5.3.0.md:189` (`seats`, `the room's value`)
+- **What the answer changes:** the record. No question of its own: each row follows its item above.
+
+### Outside the pages
+
+The profile README as pushed (`e286304`, 29.12.2026) has two expressions the glossary replaces. Both were being corrected in
+its own repository while this list was written, so they get no proposals here:
+
+- `README.md:17`: `one team room in Atlas`; the glossary's term is `team workspace`.
+- `README.md:19`: `a room of models from two vendors`; the glossary's term is `decision room`, defined at its first use.
+
+---
+
 ## Read, and in no need of a change
 
 - **The events.** The page and the README give the same three dates, placings and names. They name the CASSINI event's
@@ -313,11 +488,18 @@ nor the leading sentence, so BO.4 rests on BO.5, and BO.9 on BO.6.
   (`index.html:715`). Neither names the employer, and the page states no second title.
 - **`founder` in the Organization** (`index.html:52`): kept by adr.sws.027.
 - **The products' years**: `check-site` guards them, and they agree.
+- **The glossary's other words.** `A panel of AI models` in the rooms page's heading, share image and alt text
+  (`rooms/index.html:18`, `:24`, `:233`) is allowed inside the definition. `Seals its first vote`, `the judges` after the
+  first `judge models`, `challenger`, `bar`, `outcome`, `pre-registered` and `maximin` match the glossary's rows.
+- **The same words in another meaning:** a coin's `value`, a `chat thread`, `the next room`, GridGuard's `control room`,
+  ReviewGlass's and SpectralForge's `panel`, a progress `bar`. `/hometeam/`, `/silent-context/` and `/reviewglass/` differ
+  from the glossary nowhere.
 
 ## The rounds, as they could be asked
 
 BO.1 to BO.4 are applied without a question. Then four at a time: BO.5 to BO.8, BO.9 to BO.12, BO.13 to BO.16, and
-BO.17 to BO.19 (its third line). BO.20 follows from the others.
+BO.17 to BO.19 (its third line). BO.20 follows from the others. The glossary: BO.21, BO.22, BO.24 and BO.29, then BO.26 to
+BO.28 and BO.30. BO.23 and BO.25 have one proposal each and follow BO.21; BO.31 waits for the description; BO.32 follows.
 
 ## Decisions
 

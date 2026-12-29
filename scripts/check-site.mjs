@@ -8,6 +8,7 @@ import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadFacts, validateFacts, checkPages, selfTest, renderReadmeBlock, readmeBlock } from './facts.mjs';
 import { validateProfile, checkProfilePage, checkProfileReadme, profileSelfTest } from './profile.mjs';
+import { checkTerms, sayTerm, termsSelfTest, GLOSSARY, TERMS_FAIL } from './terms.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://sunrisesoftware.app';
@@ -223,7 +224,17 @@ if (profileErrors.length === 0) {
   }
 }
 
-// 9b. Optional: the profile README's generated product table equals what readme-facts.mjs would
+// 9b. The shared glossary's phrases (adr.sws.029, proposed): the pages, the 404 page, the captions under media/,
+// and docs/facts.json, which feeds the README; the README itself below. The findings are printed and change
+// nothing in the result while TERMS_FAIL is false (terms.mjs); a broken self-test fails, as with every guard.
+for (const b of termsSelfTest()) fail(b);
+const termFinds = [];
+const readTerms = (name, text) => termFinds.push(...checkTerms(name, text).map((f) => sayTerm(name, f)));
+for (const file of [...pages.map((p) => p.file), '404.html', ...readdirSync(resolve(root, 'media')).filter((f) => f.endsWith('.vtt')).map((f) => `media/${f}`), 'docs/facts.json']) {
+  if (existsSync(resolve(root, file))) readTerms(file, readFileSync(resolve(root, file), 'utf8'));
+}
+
+// 9c. Optional: the profile README's generated product table equals what readme-facts.mjs would
 // write, and the README carries none of the forbidden strings. Not run in CI (the README is in
 // another repository); the session routine runs it against the profile checkout.
 const readmeAt = process.argv.indexOf('--readme');
@@ -241,6 +252,7 @@ if (readmeAt > 0) {
     for (const s of forbidden) if (readme.toLowerCase().includes(s.toLowerCase())) fail(`forbidden string in ${path}: "${s}"`);
     if (/—/.test(readme)) fail(`em dash in ${path}`);
     if (profileErrors.length === 0) for (const f of checkProfileReadme(path, readme, facts.profile)) fail(`profile: ${f}`);
+    readTerms(path, readme);
     readmeChecked = path;
   }
 }
@@ -269,6 +281,10 @@ if (process.argv.includes('--links')) {
 // A pending difference is a decided fact the page does not carry yet (docs/facts.json "pending"):
 // shown on every run so it is not forgotten, and a failure once the page is fixed and the record stays.
 for (const n of factCheck.notes) console.log(n);
+
+if (TERMS_FAIL) termFinds.forEach(fail);
+else for (const f of termFinds) console.log(f);
+console.log(`terms: ${termFinds.length} finding(s) against ${GLOSSARY.slug} v${GLOSSARY.version}${TERMS_FAIL ? '' : ', shown only: they do not fail the check (adr.sws.029, proposed)'}`);
 
 if (failures.length) {
   console.error(`\n${failures.length} check(s) failed:`);

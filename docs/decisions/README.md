@@ -38,3 +38,4 @@ decision). A decision is never deleted: a wrong one is superseded and the file s
 | [adr.sws.026](adr.sws.026.md) | The page is a story scrolled through: glass, a product stage, a carousel and a timeline | accepted 6.12.2026, not built |
 | [adr.sws.027](adr.sws.027.md) | The public profile carries one title, one founding year and one core sentence | accepted 28.12.2026, on GitHub; the page not yet |
 | [adr.sws.028](adr.sws.028.md) | The profile facts live in one block and are guarded on every page | proposed 29.12.2026 |
+| [adr.sws.029](adr.sws.029.md) | The public texts follow the shared glossary, and a phrase guard watches them | proposed 29.12.2026 |
