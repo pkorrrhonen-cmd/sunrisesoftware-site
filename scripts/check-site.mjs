@@ -1,14 +1,16 @@
-// Dependency-free checks for the static site. Run: node scripts/check-site.mjs [--links] [--readme <path>]
-// CI runs it without --links (no network in the gate); --links HEAD-checks every external URL.
+// Dependency-free checks for the static site. Run: node scripts/check-site.mjs [--links] [--readme <path>] [--cards]
+// CI runs it without --links and --cards (no network in the gate); --links HEAD-checks every external URL.
 // --readme <path> also compares the profile README with docs/facts.json: its product table (adr.sws.014)
 // and its title, founding year, leading sentence and events (adr.sws.028).
+// --cards fetches the card sites and compares them with the "cards" block of docs/facts.json (adr.sws.030).
 // Every page the sitemap names is checked: the front page and each sub-page (the SEED, section 5.8).
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadFacts, validateFacts, checkPages, selfTest, renderReadmeBlock, readmeBlock } from './facts.mjs';
 import { validateProfile, checkProfilePage, checkProfileReadme, profileSelfTest } from './profile.mjs';
-import { checkTerms, sayTerm, termsSelfTest, EXCEPTIONS, GLOSSARY, TERMS_FAIL } from './terms.mjs';
+import { checkTerms, sayTerm, termsSelfTest, failTerms, EXCEPTIONS, GLOSSARY } from './terms.mjs';
+import { validateCards, checkCard, cardTerms, fetchCard, cardsSelfTest } from './cards.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://sunrisesoftware.app';
@@ -224,10 +226,15 @@ if (profileErrors.length === 0) {
   }
 }
 
-// 9b. The shared glossary's phrases (adr.sws.029, proposed): the pages, the 404 page, the captions under media/,
-// and docs/facts.json, which feeds the README; the README itself below. The findings are printed and change
-// nothing in the result while TERMS_FAIL is false (terms.mjs); a broken self-test fails, as with every guard.
+// 9b. The shared glossary's phrases (adr.sws.029): the pages, the 404 page, the captions under media/, and
+// docs/facts.json, which feeds the README; the README and the cards below. A finding fails the check. The
+// self-test runs first, and then a made-up finding goes through the step that fails the real ones.
 for (const b of termsSelfTest()) fail(b);
+{
+  const heard = [];
+  failTerms(checkTerms('x.html', '<p>a team room</p>'), (f) => heard.push(f));
+  if (heard.length !== 1) fail('terms guard broken: a finding does not fail the check (failTerms and TERMS_FAIL in scripts/terms.mjs)');
+}
 const termFinds = [];
 const readTerms = (name, text) => termFinds.push(...checkTerms(name, text).map((f) => sayTerm(name, f)));
 for (const file of [...pages.map((p) => p.file), '404.html', ...readdirSync(resolve(root, 'media')).filter((f) => f.endsWith('.vtt')).map((f) => `media/${f}`), 'docs/facts.json']) {
@@ -257,6 +264,24 @@ if (readmeAt > 0) {
   }
 }
 
+// 9d. The card sites (adr.sws.030). The self-test and the shape of the facts are checked on every run; the live
+// pages only with --cards, as that needs the network. The session routine runs it.
+for (const b of cardsSelfTest()) fail(b);
+const cardErrors = validateCards(facts.cards);
+for (const e of cardErrors) fail(e);
+const cardsRead = [];
+if (process.argv.includes('--cards') && cardErrors.length === 0 && profileErrors.length === 0) {
+  for (const card of facts.cards.sites) {
+    for (const page of card.pages) {
+      const got = await fetchCard(page);
+      const found = checkCard(card, page, got, facts.profile);
+      for (const f of found) fail(`card: ${f}`);
+      if (got.html) termFinds.push(...cardTerms(page, got.html).map((f) => sayTerm(page.url, f)));
+      cardsRead.push(`${page.url} ${found.length === 0 ? 'matches' : 'differs'}`);
+    }
+  }
+}
+
 // 10. Optional: external links answer (2xx/3xx). Not run in CI.
 if (process.argv.includes('--links')) {
   const urls = [...new Set(allHtml.flatMap((h) => [...h.matchAll(/href="(https?:\/\/[^"]+)"/g)].map((m) => m[1])))]
@@ -282,9 +307,8 @@ if (process.argv.includes('--links')) {
 // shown on every run so it is not forgotten, and a failure once the page is fixed and the record stays.
 for (const n of factCheck.notes) console.log(n);
 
-if (TERMS_FAIL) termFinds.forEach(fail);
-else for (const f of termFinds) console.log(f);
-console.log(`terms: ${termFinds.length} finding(s) against ${GLOSSARY.slug} v${GLOSSARY.version}, excepted by name: ${EXCEPTIONS.map((e) => e.file).join(', ') || 'none'}${TERMS_FAIL ? '' : ', shown only: they do not fail the check (adr.sws.029, proposed)'}`);
+failTerms(termFinds, fail);
+console.log(`terms: ${termFinds.length} finding(s) against ${GLOSSARY.slug} v${GLOSSARY.version}, each fails the check; excepted by name: ${EXCEPTIONS.map((e) => e.file).join(', ') || 'none'}`);
 
 if (failures.length) {
   console.error(`\n${failures.length} check(s) failed:`);
@@ -293,4 +317,5 @@ if (failures.length) {
 }
 console.log(`${pages.length} page(s) ok (${pages.map((p) => p.path).join(', ')}): ${localCount} local files, revision ${buildInfo.updated}, version ${buildInfo.version}`);
 console.log(`facts ok: ${facts.groups.reduce((n, g) => n + g.products.length, 0)} products against docs/facts.json (checked ${facts.checked}), ${factCheck.notes.length} pending${readmeChecked ? `; ${readmeChecked} matches` : ''}`);
+if (cardsRead.length) console.log(`cards ok: ${cardsRead.join(', ')}`);
 console.log(`profile ok: "${facts.profile.title}", founded ${facts.profile.founded}, ${facts.profile.events.length} events on ${pages.length} page(s) and 404.html`);
