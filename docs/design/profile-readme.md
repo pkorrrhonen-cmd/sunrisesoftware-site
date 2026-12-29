@@ -45,7 +45,7 @@ rows say "the employer's applications".
 | GH.11 | ReviewGlass row | `Open source (Apache-2.0). A Windows 11 desktop companion for AI-assisted coding sessions: a magnifier glass over the session, a panel of every running session with the account quota, and later a live diff. Tauri v2, Rust core.` | open |
 | GH.12 | Ultra Gravel and Salpa Defence rows | Ultra Gravel's `Where` is `app` (no link); Salpa: `Demo running, product in design.` | open |
 | GH.13 | The second paragraph | `Two decades of extreme overclocking under the alias SF3D.` The README's own `Before software` says 2006 to 2016, and the page says ten years | open |
-| GH.14 | `How I work`, the first sentence | `The whole family is held in **Atlas**, a control plane of my own:` ("control plane" is the old Atlas word, LESSONS 18.9.2026; the page says "the backbone of the work") | open |
+| GH.14 | `How I work`, the first sentence | `The whole family is held in **Atlas**, a control plane of my own:` ("control plane" is the old Atlas word, LESSONS 18.9.2026; the page says "the backbone of the work". Note 29.12.2026: reversed, the README says "a control plane I built for it" since commit `40ac5bd`, Petri's decision per the shared glossary) | open |
 | GH.15 | `Infrastructure`, the Somnus line | `an always-on cognition layer for Quaesitor` (follows GH.6) | open |
 
 ## Decisions

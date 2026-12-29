@@ -66,7 +66,7 @@ order inside them is confirmed in the app-view round. Texts below are per produc
 | # | Where | Text | Status |
 |---|---|---|---|
 | 2.1 | Section mark | `§02 · Products` | OK (edit 18.9.) |
-| 2.2 | Title | `Products people pay for, and the instruments behind them.` (Petri 18.9. evening: "control plane" was the old Atlas wording and had not been decided together; replaced) | OK (edit 18.9.) |
+| 2.2 | Title | `Products people pay for, and the instruments behind them.` (Petri 18.9. evening: "control plane" was the old Atlas wording and had not been decided together; replaced. Note 29.12.2026: this title stays, but since 29.12.2026 Atlas is introduced as a "control plane" on every public surface, Petri's decision with this note read, per the shared glossary `GUIDE-ATLAS-ALAN-TERMIT` v3) | OK (edit 18.9.) |
 | **MasterForge** | | | |
 | 2.3 | Plate caption (over the living cover) | `Pro Master · live meters` | later (app-view round) |
 | 2.4 | Status line | `Live · paying customers · 2026 →` (19.9.: 2024, the years match the company; 20.9.: version dropped, adr.sws.015; 17.11.: 2026, the year of commercial use, not the company's, profile-readme GH.9) | OK (edit 17.11.) |

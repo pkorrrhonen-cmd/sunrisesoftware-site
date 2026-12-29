@@ -673,6 +673,9 @@ ja "Smaller" minun sanani. Kumpaakaan ei ollut päätetty yhdessä.
 - Sivulle näkyvä otsikko on aina oma kohtansa, ei niputettuna osiomerkin kanssa.
 - Kun aiempi päätös muuttaa jonkin kuvauksen (Atlas ei ole enää control plane), etsi sama sana
   muualta listasta ennen seuraavaa laatikkoa.
+  **Huomautus 29.12.2026:** esimerkin sisältö on kumottu, sääntö pätee yhä. Petri vahvisti 29.12.2026
+  laatikossa, tämä kirjaus luettuaan, että Atlas esitellään jokaisella julkisella pinnalla taas sanalla
+  "control plane" (yhteinen sanasto `GUIDE-ATLAS-ALAN-TERMIT` v3). Sanaa ei poisteta tämän kirjauksen nojalla.
 
 ## 17.9.2026: headless-selain palaa ennen kuin kuva on kirjoitettu
 

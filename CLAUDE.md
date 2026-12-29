@@ -68,6 +68,12 @@ The rules below hold once their decision is accepted; a `proposed` decision in
   rewritten against it: the current words, the proposal beside them, and what stays and what goes. A new visual for
   the profile takes its fonts, colours and box style from Atlas's current look, read from the Atlas repository before
   anything is drawn.
+- Every public surface uses one glossary: the site, the blog, the profile README and its banner, LinkedIn and the
+  videos take the public term of the Atlas artifact `GUIDE-ATLAS-ALAN-TERMIT` for every concept it lists
+  (Petri, 29.12.2026). The newest version is read before a public text is written or reviewed. A term is defined in
+  one sentence on its first use on a page; a term the glossary lacks is asked into it before it is used; and a term
+  changed on one surface is carried to the others in the same session. The glossary is Atlas's, this repository
+  only refers to it.
 - Facts on the page come from the product repos (`BUILD_INFO.json`, `README.md`, the live
   site), checked in the session, never from memory. The CHANGELOG entry says what was checked.
   The facts the page shares with the profile README (`github.com/pkorrrhonen-cmd`) live in
