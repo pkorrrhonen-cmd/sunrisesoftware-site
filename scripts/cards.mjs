@@ -13,6 +13,9 @@ import { checkTerms } from './terms.mjs';
 
 const LANGS = ['fi', 'en'];
 const isText = (x) => typeof x === 'string' && x.trim() !== '';
+// The crawlers whose way in is a fact of the card, and the two answers the fact can have (round BQ.7).
+export const AI_CRAWLERS = ['GPTBot', 'ClaudeBot'];
+const CRAWLER_STATES = ['blocked', 'allowed'];
 const isHttps = (x) => /^https:\/\/\S+$/.test(x || '');
 
 // The shape of the block, so a typo fails loudly instead of switching a check off.
@@ -35,6 +38,7 @@ export function validateCards(cards) {
     if (!Number.isInteger(c.company?.founders)) errors.push(`${at}: the number of founders is not a number`);
     if (c.company && c.company.founded !== null && !Number.isInteger(c.company.founded)) errors.push(`${at}: founded is a year, or null when the card states none`);
     if (!isText(c.person?.name)) errors.push(`${at}: the person has no name`);
+    if (!CRAWLER_STATES.includes(c.ai_crawlers)) errors.push(`${at}: ai_crawlers is not "${CRAWLER_STATES.join('" or "')}"`);
   }
   return errors;
 }
@@ -145,6 +149,41 @@ export function checkCard(card, page, got, profile) {
 // The glossary's phrases (adr.sws.029) in an English page. The glossary's Finnish terms have no guard yet.
 export const cardTerms = (page, html) => (page.lang === 'en' ? checkTerms(`${page.url.replace(/^https:\/\//, '')}index.html`, html) : []);
 
+// Whether robots.txt lets a crawler read a path (RFC 9309): the groups that name the crawler, or the ones for *
+// when none does; the longest rule that fits decides, and an allow wins a tie. A text without rules, such as a
+// web page in the place of a missing file, forbids nothing.
+export function robotsAllows(robots, crawler, path) {
+  const groups = [];
+  let open = null;
+  for (const raw of robots.split(/\r?\n/)) {
+    const m = raw.replace(/#.*/, '').match(/^\s*(user-agent|allow|disallow)\s*:\s*(.*?)\s*$/i);
+    if (!m) continue;
+    const key = m[1].toLowerCase();
+    if (key === 'user-agent') {
+      if (!open || open.rules.length) groups.push(open = { agents: [], rules: [] });
+      open.agents.push(m[2].toLowerCase());
+    } else if (open) open.rules.push({ allow: key === 'allow', path: m[2] });
+  }
+  const named = groups.filter((g) => g.agents.includes(crawler.toLowerCase()));
+  const rules = (named.length ? named : groups.filter((g) => g.agents.includes('*'))).flatMap((g) => g.rules);
+  const fits = (rule) => rule.path !== '' && new RegExp(`^${rule.path.replace(/[.+?^{}()|[\]\\]/g, '\\$&').replaceAll('*', '.*')}`).test(path);
+  const best = rules.filter(fits).sort((a, b) => b.path.length - a.path.length || Number(b.allow) - Number(a.allow))[0];
+  return !best || best.allow;
+}
+
+// The card's robots.txt against the fact. Every page of the card counts, for every crawler above.
+export const robotsUrl = (card) => new URL('/robots.txt', card.pages[0].url).href;
+export function checkRobots(card, got) {
+  const at = robotsUrl(card);
+  if (got.error) return [`${at}: no answer (${got.error})`];
+  if (got.status !== 200 && got.status !== 404) return [`${at}: answered ${got.status}`];
+  const robots = got.status === 404 ? '' : got.html;
+  return AI_CRAWLERS.flatMap((crawler) => card.pages.flatMap((page) => {
+    const state = robotsAllows(robots, crawler, new URL(page.url).pathname) ? 'allowed' : 'blocked';
+    return state === card.ai_crawlers ? [] : [`${at}: ${crawler} is ${state} from ${page.url}, the facts say "${card.ai_crawlers}"`];
+  }));
+}
+
 export async function fetchCard(page) {
   try {
     const r = await fetch(page.url, { redirect: 'follow', signal: AbortSignal.timeout(20000) });
@@ -164,7 +203,7 @@ export function cardsSelfTest() {
     sameAs: ['https://example.com/p'], events: [{ date: '2026-11-08', name: 'Some Hackathon', subject: 'A thing', result: 'third of fifteen' }],
   };
   const card = {
-    site: 'card.example', source: 's', deploy: 'd', checked: 'c',
+    site: 'card.example', source: 's', deploy: 'd', checked: 'c', ai_crawlers: 'blocked',
     pages: [{ lang: 'fi', url: 'https://card.example/', structured_data: true }, { lang: 'en', url: 'https://card.example/en/', structured_data: false }],
     company: { name: 'Example Oy', business_id: '1234567-1', town: 'Tampere', founders: 2, founded: null, product: { name: 'Thing', href: { fi: 'https://thing.example', en: 'https://thing.example/en/' } } },
     person: { name: 'Petri Korhonen', role: { fi: 'Perustaja · kehitys', en: 'Founder · development' } },
@@ -231,6 +270,46 @@ export function cardsSelfTest() {
     if (!right) broken.push(`cards check broken: ${what}: expected ${want === null ? 'no failure' : `one with "${want}"`}, got [${fails.join(' | ')}]`);
   }
 
+  // robots.txt: [what, the text, GPTBot allowed on /en/, ClaudeBot allowed on /en/].
+  const both = 'User-agent: GPTBot\nDisallow: /\n\nUser-agent: ClaudeBot\nDisallow: /\n';
+  const robots = [
+    ['both turned away by name, with everything open to the rest', `User-agent: *\nAllow: /\n\n${both}\nUser-agent: *\nAllow: /\n`, false, false],
+    ['everything open', 'User-agent: *\nAllow: /\n', true, true],
+    ['everything closed', 'User-agent: *\nDisallow: /\n', false, false],
+    ['two names over one rule', 'User-agent: GPTBot\nUser-agent: claudebot\nDisallow: /\n', false, false],
+    ['one of the two', 'User-agent: GPTBot\nDisallow: /\n', false, true],
+    ['its own group goes before the one for all', 'User-agent: *\nDisallow: /\nUser-agent: GPTBot\nAllow: /\n', true, false],
+    ['two groups for one name', 'User-agent: GPTBot\nAllow: /fi/\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: GPTBot\nDisallow: /\n', false, true],
+    ['the longer rule decides', 'User-agent: *\nDisallow: /\nAllow: /en/\n', true, true],
+    ['the longer rule decides, the other way', 'User-agent: *\nAllow: /\nDisallow: /en/\n', false, false],
+    ['a comment after a rule', 'User-agent: * # all\nDisallow: / # everything\n', false, false],
+    ['an allow wins a tie', 'User-agent: *\nDisallow: /en/\nAllow: /en/\n', true, true],
+    ['a rule for another path', 'User-agent: *\nDisallow: /docs/\n', true, true],
+    ['a rule with a star', 'User-agent: *\nDisallow: /*n/\n', false, false],
+    ['a rule that ends elsewhere', 'User-agent: *\nDisallow: /e$\n', true, true],
+    ['a rule that ends here', 'User-agent: *\nDisallow: /en/$\n', false, false],
+    ['an empty disallow forbids nothing', 'User-agent: *\nDisallow:\n', true, true],
+    ['a rule in a comment', 'User-agent: *\n# Disallow: /\nAllow: /\n', true, true],
+    ['a name that only begins the same', 'User-agent: GPTBot-Other\nDisallow: /\n', true, true],
+    ['a web page in its place', en, true, true],
+  ];
+  for (const [what, robotsText, gpt, claude] of robots) {
+    const got = AI_CRAWLERS.map((c) => robotsAllows(robotsText, c, '/en/'));
+    if (got[0] !== gpt || got[1] !== claude) broken.push(`cards robots check broken: ${what}: expected ${gpt} and ${claude}, got ${got.join(' and ')}`);
+  }
+  const open = { ...card, ai_crawlers: 'allowed' };
+  const answers = [
+    ['blocked, as the facts say', card, { status: 200, html: both }, 0], ['open, as the facts say', open, { status: 200, html: '' }, 0],
+    ['no file, and the facts say open', open, { status: 404, html: both }, 0],
+    ['opened, while the facts say blocked', card, { status: 200, html: '' }, 4], ['closed again, while the facts say open', open, { status: 200, html: both }, 4],
+    ['one crawler of two', card, { status: 200, html: 'User-agent: GPTBot\nDisallow: /' }, 2], ['one page of two', card, { status: 200, html: 'User-agent: *\nDisallow: /en/' }, 2],
+    ['no answer', open, { error: 'timeout' }, 1], ['a server error', open, { status: 503, html: '' }, 1],
+  ];
+  for (const [what, c, got, want] of answers) {
+    const n = checkRobots(c, got).length;
+    if (n !== want) broken.push(`cards robots check broken: ${what}: expected ${want} failure(s), got ${n}`);
+  }
+
   const seen = (i, html) => cardTerms(card.pages[i], html).map((f) => f.said).join();
   if (seen(1, add(en, '<p>a team <b>room</b></p>')) !== 'team room') broken.push('cards check broken: a forbidden expression on the English card is not found');
   if (seen(1, en) !== '') broken.push('cards check broken: the English sample has a forbidden expression');
@@ -243,6 +322,7 @@ export function cardsSelfTest() {
     ['an address without https', (c) => { c.pages[0].url = 'card.example'; }], ['no product address in a language', (c) => { delete c.company.product.href.en; }],
     ['no product name', (c) => { delete c.company.product.name; }], ['no name for the person', (c) => { c.person.name = ''; }],
     ['no role in a language', (c) => { delete c.person.role.en; }], ['no business id', (c) => { delete c.company.business_id; }],
+    ['no word on the crawlers', (c) => { delete c.ai_crawlers; }], ['another word on the crawlers', (c) => { c.ai_crawlers = 'yes'; }],
     ['founded left out', (c) => { delete c.company.founded; }], ['founders as a word', (c) => { c.company.founders = 'two'; }],
   ];
   for (const [what, change] of faults) if (without(change).length === 0) broken.push(`cards facts validation broken: it passes ${what}`);

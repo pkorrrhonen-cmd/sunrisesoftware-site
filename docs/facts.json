@@ -38,7 +38,8 @@
           "name": "Petri Korhonen",
           "role": { "fi": "Perustaja · kehitys, teknologia ja tietosuoja", "en": "Founder · development, technology and data protection" }
         },
-        "checked": "both live pages read in full and compared with the source folder at origin/main f29b452: the same but for the e-mail addresses, which Cloudflare hides in the served text (29.12.2026)"
+        "ai_crawlers": "blocked",
+        "checked": "both live pages read in full and compared with the source folder at origin/main f29b452: the same but for the e-mail addresses, which Cloudflare hides in the served text. /robots.txt: a block Cloudflare adds in front of the card's own rules turns GPTBot and ClaudeBot away (29.12.2026); round BQ.7 decided that it goes, and ai_crawlers turns to allowed when the live file has been read without it"
       }
     ]
   },

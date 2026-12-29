@@ -1,8 +1,8 @@
 # The card sites against the profile: round BQ (session 16, 29.12.2026)
 
 innovasystems.fi was read against the profile facts (adr.sws.027, adr.sws.028) and the shared glossary. The card's source
-is in another repository, so nothing below is changed here: this file is the list, and the answers are recorded under it as
-they are taken. The facts and the check are adr.sws.030.
+is in another repository, so all but BQ.1 are changed there: this file is the list, and the answers are recorded under it
+as they are taken. The facts and the check are adr.sws.030.
 
 A text under **Proposals** is a proposal, shown verbatim, and becomes a text only when Petri chooses it.
 
@@ -28,103 +28,158 @@ A text under **Proposals** is a proposal, shown verbatim, and becomes a text onl
 
 ## Where they differ
 
+Each item says what stands now, the choices word for word, what the answer changes, and where the change is made. "The
+card's repository" is `Sunrisesoftware-app/Luviamo`, folder `innovasystems/`: a change there is deployed by hand, and the facts
+here follow in the same session.
+
 ### BQ.1 Whose product Luviamo is
+
+**Decided 29.12.2026: the publisher is Innovasystems Oy.** The structured data says only what the page says (adr.sws.019), so
+the Luviamo plate has to name the company too. Its words are open: **BQ.1b** below.
 
 - **Card:** `Our first product is Luviamo` (en), `Ensimmäinen tuotteemme on Luviamo` (fi), and `brand` in the structured data.
   luviamo.app's footer names the same company.
-- **This site:** the structured data names Sunrise Software Oy as Luviamo's publisher: `index.html:84`,
-  `"publisher": { "@id": "https://sunrisesoftware.app/#org" }`. The visible page names no company for it.
-- **What the answer changes:** this site, not the card. Today a machine reading both gets two publishers for one product.
-- **Proposals:**
-  - **A (recommended):** the site's line becomes `"publisher": { "@type": "Organization", "name": "Innovasystems Oy", "url": "https://innovasystems.fi/" }`.
-    The structured data says only what the page says (adr.sws.019), so the plate then needs the company's name too, and its
-    words are a question of their own.
-  - **B:** the site's `publisher` line is removed for Luviamo; the page then says nothing of the company, and nothing wrong.
-  - **C:** as it is.
+- **This site, now, in two places of the structured data:**
+  - `index.html:84`, Luviamo's publisher is Sunrise Software Oy: `"publisher": { "@id": "https://sunrisesoftware.app/#org" }`
+  - `index.html:56`, Sunrise Software Oy's own `sameAs` has `"https://luviamo.app/"`, which says that the address is that company's
+- **Where the change is made:** this repository.
+- **The structured data that follows from the decision:**
+  - `"publisher": { "@type": "Organization", "name": "Innovasystems Oy", "url": "https://innovasystems.fi/" }`
+  - `"https://luviamo.app/"` leaves the `sameAs` of Sunrise Software Oy. Found only now, so it is confirmed with BQ.1b.
+  - `author` stays Petri.
 
-### BQ.2 Petri's role
+#### BQ.1b The words on the Luviamo plate
 
-- **Card:** `Founder · development, technology and data protection` (en), `Perustaja · kehitys, teknologia ja tietosuoja` (fi).
-- **Profile:** the title `Full-stack AI Developer`; `Founder` leads nowhere on the site and on GitHub, and LinkedIn has its own
-  form (adr.sws.027). That decision was made for those three surfaces. It does not mention this card.
-- **What the answer changes:** the founders' section on both pages, and the role in `docs/facts.json`.
+- **Now** (`index.html:777`): `Ideate, plan, produce, publish, track: one platform that learns the brand voice and carries it through the whole lifecycle, publishing to Facebook, Instagram and newsletters. Built for Nordic small businesses.`
+- **What the answer changes:** the plate's last sentence, or its button row. Nothing else on the page.
 - **Proposals:**
-  - **A (recommended):** as it is. The line says how two founders divide the work in this company, and the other founder's
-    line has the same form.
-  - **B:** `Full-stack AI Developer · founder, development and data protection` (en). The title has no decided Finnish form, so
-    the Finnish line needs its own question.
+  - **A (recommended):** the last sentence becomes `Built for Nordic small businesses and published by Innovasystems Oy.`
+  - **B:** a sentence is added to the end: `It is published by Innovasystems Oy, a company I co-founded.` It says how Petri belongs
+    to the company, which A leaves out. At 1280 px the last line breaks as `co-` and `founded.`
+  - **C:** the text stays, and a quiet label comes beside the button, as on the Atlas plate: `Published by Innovasystems Oy`
+- **Measured in copies of the page** (29.12.2026; the plates' text heights in px, and whether the stage of section 02 is on):
+
+  | Window | Now | A | B | C | Stage |
+  |---|---|---|---|---|---|
+  | 1024 x 700 | 320 | 320 | 343 | 340 | off in all four, as today |
+  | 1024 x 720, 1024 x 768 | 316 | 339 | 339 | 336 | on in all four |
+  | 1280 x 700, 720 and 768 | 325 | 325 | 347 | 345 | on in all four |
+  | 1366 and 1440 x 700, 720 and 768 | 326 | 326 | 348 | 346 | on in all four |
+
+  The Atlas plate is the tallest (488 to 505 px) and sets the limit, so none of the three moves the stage. At 390 px nothing runs
+  over the side. `check-site` passes with each.
+- **Goes with the change:** `docs/design/copy-v3.md` row 2.23, `docs/SEED-v5.3.0.md:404` and `:406`, and a note in adr.sws.019, whose
+  text says that every product's publisher is the site's own Organization. The README's and LinkedIn's Luviamo rows name no
+  publisher in `docs/facts.json`, so nothing follows there from this repository.
+
+### BQ.2 Petri's role on the card
+
+- **Now:** `Founder · development, technology and data protection` (en), `Perustaja · kehitys, teknologia ja tietosuoja` (fi).
+  The profile's title is `Full-stack AI Developer`, and `Founder` leads nowhere on the site and on GitHub (adr.sws.027). That
+  decision was made for the site, GitHub and LinkedIn; it does not mention this card.
+- **What the answer changes:** Petri's line in the founders' section, in both languages.
+- **Where the change is made:** the card's repository, and the role in `docs/facts.json`.
+- **Proposals:**
+  - **A (recommended):** as it is. The line says how the two founders divide the work, and the other founder's line has the same
+    form.
+  - **B:** `Full-stack AI Developer · founder, development, technology and data protection` (en),
+    `Full-stack AI Developer · perustaja, kehitys, teknologia ja tietosuoja` (fi). The title in English in both, as it has no decided
+    Finnish form. The two founders' lines are then of different form.
 
 ### BQ.3 The person in the structured data
 
-- **Card:** the `founder` entry for Petri has a name and an e-mail address, nothing else.
-- **Profile:** the Person `https://sunrisesoftware.app/#petri` with a title, a description and three addresses (`sameAs`).
-- **What the answer changes:** whether a machine can tell that the card's Petri Korhonen and the site's are one person. Nothing
-  visible changes.
+- **Now:** the `founder` entry for Petri has a name and an e-mail address. Nothing ties it to the Person of this site,
+  `https://sunrisesoftware.app/#petri`.
+- **What the answer changes:** whether a machine can tell that the two are one person. Nothing visible changes.
+- **Where the change is made:** the card's repository.
 - **Proposals:**
-  - **A (recommended):** two fields are added to the entry: `"@id": "https://sunrisesoftware.app/#petri", "url": "https://sunrisesoftware.app/"`.
-  - **B:** A, and `"jobTitle": "Full-stack AI Developer"`. Only with BQ.2 B, or the card gives him two roles.
+  - **A (recommended):** two fields are added: `"@id": "https://sunrisesoftware.app/#petri", "url": "https://sunrisesoftware.app/"`
+  - **B:** three fields are added: `"@id": "https://sunrisesoftware.app/#petri", "url": "https://sunrisesoftware.app/", "jobTitle": "Full-stack AI Developer"`.
+    Fits only with BQ.2 B, or the card gives him two roles.
   - **C:** as it is.
 
-### BQ.4 What Luviamo is called
+### BQ.4 What Luviamo is called on the card
 
-- **Card:** `a marketing workspace for small and mid-sized businesses`; `Luviamo brings the entire marketing lifecycle into one application`,
-  the opening of luviamo.app's own description too.
-- **Site and README:** `One brand voice. The whole marketing lifecycle: ...`, `Built for Nordic small businesses` (the plate);
-  `Marketing lifecycle platform for Nordic SMBs: ...` (`docs/facts.json`, the README's table).
-- **What the answer changes:** one word for the kind of product (workspace, application, platform) and one for whom it is made.
+- **Now:** `Our first product is Luviamo, a marketing workspace for small and mid-sized businesses.` (en),
+  `Ensimmäinen tuotteemme on Luviamo, markkinoinnin työtila pienille ja keskisuurille yrityksille.` (fi). The README's table says
+  `Marketing lifecycle platform for Nordic SMBs`, the plate on this site `one platform` and `Built for Nordic small businesses`, and
+  luviamo.app `one application`.
+- **What the answer changes:** the word for the kind of product in the card's opening.
+- **Where the change is made:** the card's repository.
 - **Proposals:**
-  - **A (recommended):** as it is. The surfaces say the same thing in different words, and the card follows the product's own page.
-  - **B:** the card's lead takes the README's word: `Our first product is Luviamo, a marketing lifecycle platform for small and mid-sized businesses.`
+  - **A (recommended):** as it is. The surfaces say the same thing in different words, and further down the card uses
+    luviamo.app's own sentence.
+  - **B:** `Our first product is Luviamo, a marketing lifecycle platform for small and mid-sized businesses.` (en),
+    `Ensimmäinen tuotteemme on Luviamo, markkinoinnin koko elinkaaren alusta pienille ja keskisuurille yrityksille.` (fi)
 
 ### BQ.5 The English page has no structured data
 
-- **Card:** the Organization block stands on the Finnish page only.
-- **This site:** every page has its own structured data.
-- **What the answer changes:** whether a reader of the English page alone gets the company, its founders and its product as data.
+- **Now:** the Organization block stands on the Finnish page only. On this site every page has its own.
+- **What the answer changes:** whether a machine that reads only the English page gets the company, its founders and its product
+  as data. Nothing visible changes.
+- **Where the change is made:** the card's repository, and `structured_data` in `docs/facts.json`.
 - **Proposals:**
-  - **A (recommended):** the same block on `/en/`, with the English address as its page. `structured_data` in the facts turns to
-    `true` in the same change.
+  - **A (recommended):** the Finnish page's block, unchanged, on the English page too. With BQ.3's answer in both.
   - **B:** as it is.
 
 ### BQ.6 Addresses that do not exist answer with the front page
 
-- **Card:** every unknown address gives the Finnish front page with status 200, `/favicon.ico` and `/sitemap.xml` included.
-- **This site:** had the same fault and corrected it (adr.sws.017): a 404 page and real files.
-- **What the answer changes:** search engines read such answers as pages of their own, and a program asking for the icon by name
-  gets a web page.
+- **Now:** every unknown address gives the Finnish front page with status 200, `/favicon.ico` and `/sitemap.xml` included. This
+  site had the same fault and corrected it (adr.sws.017).
+- **What the answer changes:** a search engine reads such answers as pages of their own, and a program that asks for the icon by
+  name gets a web page. For a visitor, a mistyped address would say so.
+- **Where the change is made:** the card's repository.
 - **Proposals:**
-  - **A (recommended):** the card gets a `404.html`, a `sitemap.xml` with its two addresses, and a `favicon.ico`. No `llms.txt`,
-    which this site does not have either.
-  - **B:** only the `404.html`, which corrects the wrong answers and adds nothing else.
+  - **A (recommended):** three files. `404.html` in both languages, in the card's own style: the heading
+    `Sivua ei löydy. Page not found.`, the text `Tässä osoitteessa ei ole mitään. There is nothing at this address.`, the links
+    `Etusivulle` and `Front page in English`. `sitemap.xml` with the card's two addresses. `favicon.ico` drawn from the icon the
+    card has.
+  - **B:** `404.html` alone, with the same words. The wrong answers are corrected, and the two files are still missing.
   - **C:** as it is.
 
 ### BQ.7 AI crawlers are turned away
 
-- **Card:** Cloudflare adds a managed block to `/robots.txt`: `search=yes, ai-train=no, use=reference`, and `Disallow: /` for
-  crawlers by name, `ClaudeBot`, `GPTBot`, `CCBot` and `Google-Extended` among them. The card's own rules after it allow everything.
+**Decided 29.12.2026: the block goes.** It is a setting of the domain in Cloudflare, so Petri makes the change in its control
+panel, and no file changes. The result is read afterwards with `check-site --cards`.
+
+- **Card, now:** Cloudflare adds a managed block to `/robots.txt`: `search=yes, ai-train=no, use=reference`, and `Disallow: /` for
+  crawlers by name, `ClaudeBot`, `GPTBot`, `CCBot` and `Google-Extended` among them. The card's own rules after it allow
+  everything. Googlebot and Bingbot are not in the list; `Baiduspider` and `PetalBot`, which are search crawlers, are. The
+  fetchers assistants use for a live question are not in it (`ChatGPT-User`, `Claude-User`, `PerplexityBot`).
 - **This site:** no such block; every crawler may read the pages.
-- **What the answer changes:** whether those crawlers may read the card. It is a setting of the domain in Cloudflare, not in any
-  file, so a change to the source does not touch it. Googlebot and Bingbot are not in the list; `Baiduspider` and `PetalBot`,
-  which are search crawlers, are. The fetchers assistants use for a live question are not in it (`ChatGPT-User`,
-  `Claude-User`, `PerplexityBot`).
-- **Proposals:**
-  - **A (recommended):** the managed block is turned off, so the card is as open as this site.
-  - **B:** as it is, if the block was turned on by choice. Whether it was is not known here.
+- **After the change:** `/robots.txt` is read, `ai_crawlers` in `docs/facts.json` turns from `blocked` to `allowed`, and `--cards`
+  passes again (adr.sws.030).
 
 ### BQ.8 No picture when the card is shared
 
-- **Card:** a title and a description for a shared link, no `og:image`.
-- **This site:** every page has one.
+- **Now:** a shared link has a title and a description, no picture (`og:image`). On this site every page has one.
 - **What the answer changes:** how a shared link looks in LinkedIn or a chat.
+- **Where the change is made:** the card's repository; the picture is drawn and looked at first.
 - **Proposals:**
   - **A (recommended):** as it is, until the card's look is worked on for another reason.
-  - **B:** a picture in the card's own style, 1200 x 630, one for both languages.
+  - **B:** a picture for each language, 1200 x 630, in the card's own colours and typeface: `Innovasystems Oy` and the page's own
+    heading, `Ideoista toimiviksi järjestelmiksi.` (fi) or `From ideas to working systems.` (en).
 
 ## Read, and no question
 
 - The e-mail addresses are hidden from collectors in the page's text, but stand in plain form in its structured data. The hiding
   therefore does little. This concerns the card's own upkeep, not the profile.
 
+## The order of the questions
+
+Two boxes. **First:** BQ.1b (with the `sameAs` line), BQ.2, BQ.4, BQ.6. **Second:** BQ.3, which rests on BQ.2, then BQ.5, which carries
+BQ.3's answer, and BQ.8.
+
 ## Decisions
 
-None yet. BQ.2 comes before BQ.3, as BQ.3 B rests on it.
+| Item | About | Decision |
+|---|---|---|
+| BQ.1 | Whose product Luviamo is | decided 29.12.2026 (Petri, decision box): the publisher is **Innovasystems Oy**. The front page's structured data changes, and the plate names the company. The plate's words are BQ.1b |
+| BQ.1b | The words on the Luviamo plate | open |
+| BQ.2 | Petri's role on the card | not asked yet |
+| BQ.3 | The person in the structured data | not asked yet |
+| BQ.4 | What Luviamo is called on the card | not asked yet |
+| BQ.5 | Structured data on the English page | not asked yet |
+| BQ.6 | Addresses that do not exist | not asked yet |
+| BQ.7 | AI crawlers | decided 29.12.2026 (Petri, decision box): **the block goes**. Petri makes the change in Cloudflare; not done yet, so `ai_crawlers` is `blocked` |
+| BQ.8 | The picture of a shared link | not asked yet |
