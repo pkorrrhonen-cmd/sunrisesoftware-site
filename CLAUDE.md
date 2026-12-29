@@ -74,7 +74,8 @@ The rules below hold once their decision is accepted; a `proposed` decision in
   (Petri, 29.12.2026). The newest version is read before a public text is written or reviewed. A term is defined in
   one sentence on its first use on a page; a term the glossary lacks is asked into it before it is used; and a term
   changed on one surface is carried to the others in the same session. The glossary is Atlas's, this repository
-  only refers to it.
+  only refers to it. `scripts/terms.mjs` fails the check on an expression the glossary does not use (adr.sws.029);
+  the card sites (adr.sws.030) are surfaces too.
 - Facts on the page come from the product repos (`BUILD_INFO.json`, `README.md`, the live
   site), checked in the session, never from memory. The CHANGELOG entry says what was checked.
   The facts the page shares with the profile README (`github.com/pkorrrhonen-cmd`) live in
@@ -110,7 +111,9 @@ The rules below hold once their decision is accepted; a `proposed` decision in
    look at it, at desktop and at phone width, before merging.
 3. Verify: `node scripts/check-site.mjs` (CI runs the same script). `--links` also checks the
    external links, which CI does not do. `--readme <profile checkout>/README.md` also checks the
-   profile README's product table against `docs/facts.json`, which CI cannot do.
+   profile README's product table and its profile facts against `docs/facts.json`, which CI cannot do.
+   `--cards` also fetches the card sites whose source lives in another repository (innovasystems.fi) and
+   compares them with the `cards` block of `docs/facts.json` (adr.sws.030); CI does not read the network.
 4. End: a CHANGELOG entry; `BUILD_INFO.json` (`version`, `updated`, `state`, `next`); the
    footer date; `LESSONS.md` if a mistake taught something; a decision file if a decision was
    made; the SEED if the spec changed. The session is not over before this list is done.

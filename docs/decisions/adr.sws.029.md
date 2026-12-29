@@ -2,17 +2,17 @@
 
 | | |
 |---|---|
-| Status | proposed (session 16, 29.12.2026; waits for Petri) |
+| Status | accepted (Petri, 29.12.2026, session 16, decision box: the guard fails the check) |
 | Date | 2026-12-29 |
-| Decided by | not decided |
+| Decided by | Petri Korhonen |
 | Links | sws.site; Atlas `GUIDE-ATLAS-ALAN-TERMIT`; the profile README (`pkorrrhonen-cmd/pkorrrhonen-cmd`) |
 | Builds on | adr.sws.014 (one source, referred to and not copied), adr.sws.018 (the rooms page uses the field's names), adr.sws.028 (the profile facts' guard, proposed) |
 
 ## Context
 
 On 29.12.2026 Petri decided that every public surface (the site, the blog, the GitHub profile, LinkedIn, the videos) uses
-the same terms, and that the glossary in Atlas, `GUIDE-ATLAS-ALAN-TERMIT`, is their source. That decision is made; this
-record proposes how this repository follows it.
+the same terms, and that the glossary in Atlas, `GUIDE-ATLAS-ALAN-TERMIT`, is their source. This record
+says how this repository follows it.
 
 The rooms page was written on 13.11.2026, before the glossary. It calls one thing a panel and a room, one model a seat and
 an agent, and the judge models judging models (`docs/design/profile-site.md`, BO.21 to BO.28). Nothing noticed, because no
@@ -55,9 +55,11 @@ window.
   leads to the page that defines it: the front page's button `How the decision rooms work` leads to `/rooms/`, whose first
   paragraph is the definition. It covers the link's own text only, not the text beside it. `scripts/terms.mjs` does not
   check definitions, so the exception stands in this record and has nothing to except in the script.
-- **In the first step it only shows.** `check-site` prints the findings with file, line and the right term, and its result
-  does not change. When this decision is accepted and round BO's glossary items are on the pages, `TERMS_FAIL` in
-  `scripts/terms.mjs` turns to `true` and a finding fails CI. Only a broken self-test fails from the start.
+- **A finding fails the check, in CI too.** `check-site` names the file, the line and the glossary's term, and exits with 1;
+  so does `node scripts/terms.mjs <file>` on a draft. In the first step (PR #59) it only showed its findings; since the
+  acceptance, with round BO's texts on the pages, `TERMS_FAIL` in `scripts/terms.mjs` is `true`. On every run `check-site`
+  first gives a made-up finding to the same step that fails the real ones, so a guard that finds and lets through is
+  itself a failure (LESSONS 11.11.2026).
 - **The glossary's version** is written in `scripts/terms.mjs` (`GLOSSARY`: the slug, the version, the day it was read) and
   printed on every run. The newest one is read with `atlas_get_artifact` by the slug, which always answers with the newest
   version. A session that writes a public text reads it first; when the version is newer than the one in the file, it reads
@@ -76,8 +78,8 @@ window.
 
 ## Consequences
 
-- On 29.12.2026 the guard finds 17 places in this repository, all in `rooms/index.html`, beside the four excepted ones. The
-  texts decided in round BO (BO.21 to BO.26) take all 17 away.
+- On 29.12.2026, before round BO, the guard found 17 places in this repository, all in `rooms/index.html`, beside the four
+  excepted ones. The texts decided in round BO (BO.21 to BO.26) took all 17 away.
 - A blog page is read from the day the sitemap names it. Mockups and documents are not read, as they are not public texts of
   the site.
 - A word that comes to be used wrongly gets a rule and its strings in the same change.

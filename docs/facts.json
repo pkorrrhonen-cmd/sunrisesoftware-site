@@ -15,6 +15,33 @@
       { "date": "2026-10-18", "name": "AMD Developer Hackathon", "subject": "As Prescribed", "result": null }
     ]
   },
+  "cards": {
+    "about": "The card sites: company pages whose source is kept and deployed in another repository, while their facts and their check are here (adr.sws.030). scripts/cards.mjs compares the live pages with this block when check-site runs with --cards, never in CI. It holds what the card says, not what it ought to say; the differences from the profile are Petri's to decide (docs/design/cards.md). Only what the live card publishes is written here, and of that only what the check needs: the street address, the e-mail addresses and the other founder's name are left out.",
+    "sites": [
+      {
+        "site": "innovasystems.fi",
+        "source": "Sunrisesoftware-app/Luviamo (a private repository), the folder innovasystems/, since its pull request 942 of 10.12.2026",
+        "deploy": "by hand with wrangler to the Cloudflare Pages project innovasystems",
+        "pages": [
+          { "lang": "fi", "url": "https://innovasystems.fi/", "structured_data": true },
+          { "lang": "en", "url": "https://innovasystems.fi/en/", "structured_data": false }
+        ],
+        "company": {
+          "name": "Innovasystems Oy",
+          "business_id": "3639849-5",
+          "town": "Tampere",
+          "founders": 2,
+          "founded": null,
+          "product": { "name": "Luviamo", "href": { "fi": "https://luviamo.app", "en": "https://luviamo.app/en/" } }
+        },
+        "person": {
+          "name": "Petri Korhonen",
+          "role": { "fi": "Perustaja · kehitys, teknologia ja tietosuoja", "en": "Founder · development, technology and data protection" }
+        },
+        "checked": "both live pages read in full and compared with the source folder at origin/main f29b452: the same but for the e-mail addresses, which Cloudflare hides in the served text (29.12.2026)"
+      }
+    ]
+  },
   "groups": [
     {
       "name": "Commercial products",
