@@ -21,11 +21,12 @@ On 29.12.2026 the site still says 2024 in the kicker, in the footer of all five 
 ## Decision
 
 - **The profile facts live in the `profile` block of `docs/facts.json`**: the name, the title, the founding year, the
-  leading sentence, the dated events (date, name, subject, and the placing in words or `null`), and what was checked and
+  leading sentence, the person's addresses, the dated events (date, name, subject, and the placing in words or `null`), and what was checked and
   when.
 - **`check-site` checks every page of the sitemap, and `404.html`, against that block**, in CI:
   - the hero kicker, and the footer of every page, say `Est. <year>`
   - the structured data's `foundingDate` and every `jobTitle` equal the facts, and the front page has both
+  - the Person's `sameAs` on the front page has every address of the facts
   - section 04 has the facts' events, in their order, each with its date, name, subject and placing, and no other event
   - an `award` in the structured data names an event of the facts with its placing
   - nowhere on any page: another founding year, another title for Petri, `Founder` as a label or an opening, another

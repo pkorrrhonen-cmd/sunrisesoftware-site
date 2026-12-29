@@ -250,7 +250,7 @@ nor the leading sentence, so BO.4 rests on BO.5, and BO.9 on BO.6.
 
 ### BO.17 ReviewGlass's state in `docs/facts.json`
 
-- **Where:** `docs/facts.json:103` and `docs/facts.json:104`
+- **Where:** `docs/facts.json:104` and `docs/facts.json:105`
 - **Now:** `"state": "Pre-alpha",` and `"detail": "daily use",`
 - **What was read on 29.12.2026:** ReviewGlass's own README on `origin/main` says "Status: pre-alpha. It is in daily use
   by its author." So the state holds after the release. (The next sentence there, "the first release is not out yet", is
@@ -258,13 +258,13 @@ nor the leading sentence, so BO.4 rests on BO.5, and BO.9 on BO.6.
 - **What the answer changes:** the card on the front page (`index.html:902`), the status on `/reviewglass/`
   (`reviewglass/index.html:230`) and the README's row, which all follow this fact.
 - **Proposals:**
-  - **A (recommended):** both as they are; only the record of what was checked (`docs/facts.json:110`, still at commit
+  - **A (recommended):** both as they are; only the record of what was checked (`docs/facts.json:111`, still at commit
     `7136169`) moves to `b175463` and names the release.
   - **B:** `"detail": "first release 27 Dec 2026",`. Changes the status in all three places.
 
 ### BO.18 The SF3D AI Lab row
 
-- **Where:** `docs/facts.json:98`, and from it the profile README's row (`README.md:63` there)
+- **Where:** `docs/facts.json:99`, and from it the profile README's row (`README.md:63` there)
 - **Now:** `Research notes on multi-agent cognition running on AMD RDNA4 hardware: lab notes, negative results included, and a news feed assembled by agents.`
 - **What was read on 29.12.2026:** the code has one news agent. The page already says so (`index.html:893`: `an autonomous
   news agent under a hard cost cap`), so the row disagrees with both.
@@ -450,11 +450,11 @@ The room texts were decided on 13.11.2026 (rounds K to O), before the glossary. 
 - **Where:** `index.html:813`, the tagline under the name: the first text on the front page that says what Atlas is
 - **Now:** `The backbone of the work: every project, every partner and every decision in one place, so nothing drifts from what matters.`
 - **Glossary:** the proper name Atlas; decided in round LI.3.
-- **What the answer changes:** where the front page introduces Atlas, and whether the fact in `docs/facts.json:60` and the
+- **What the answer changes:** where the front page introduces Atlas, and whether the fact in `docs/facts.json:61` and the
   README's product table change with it.
 - **Proposals:**
   - **A (recommended):** `The control plane of the work: every project, every partner and every decision in one place, so nothing drifts from what matters.`
-    One expression changes, and the introduction is the first thing read after the name. `docs/facts.json:60` holds the
+    One expression changes, and the introduction is the first thing read after the name. `docs/facts.json:61` holds the
     same sentence. It can stay, because the README introduces Atlas before its table and `check-site` does not compare
     this sentence; if it changes, the README's table is written again and pushed.
   - **B:** the tagline as it is, and the text under it (`index.html:814`) opens `Atlas is the control plane I built to run the work.`
@@ -546,7 +546,11 @@ Recorded here as they are taken, one row per answer.
 | BO.5 | The first cell of the hero's meta row | decided 29.12.2026: **A**, `<div><b>Full-stack AI Developer</b>Petri Korhonen</div>` |
 | BO.6 | The leading sentence on the visible page | decided 29.12.2026: **A**, a paragraph under the heading of section 05: `I build AI systems end to end and lead the work around them: people, agents and decisions in one place.` |
 | BO.7 | The browser title and the share titles | decided 29.12.2026: **A**, in all three: `Petri Korhonen, Full-stack AI Developer · Sunrise Software` |
+| BO.8 | The descriptions in search and in shared links | decided 29.12.2026: **A**, in all three: `Full-stack AI Developer in Tampere, Finland. I build AI systems end to end and lead the work around them: people, agents and decisions in one place.` |
 | BO.9 | The person's description in the structured data | decided 29.12.2026: **A**, `Full-stack AI Developer in Tampere, Finland. I build AI systems end to end and lead the work around them: people, agents and decisions in one place.` |
+| BO.10 | What the person knows about | decided 29.12.2026: **A**, `"knowsAbout": ["Software development with AI agents", "Digital health software", "Clinical physiotherapy", "Extreme overclocking"]` |
+| BO.11 | The two hackathon results | decided 29.12.2026: **A**, `"award": ["Second place, 12th CASSINI Hackathon, Espoo, 29 Nov 2026 (Team GridGuard)", "Third of fifteen, Since AI 2026, Turku, 8 Nov 2026 (Silent context)"]` |
+| BO.12 | The person's other addresses | decided 29.12.2026: LinkedIn joins, `"sameAs": ["https://github.com/pkorrrhonen-cmd", "https://www.linkedin.com/in/petri-korhonen-8ab890434/", "https://sf3d.fi/"]`. The addresses are in the `profile` block of `docs/facts.json`, and the guard asks for each of them |
 | LI.3 | What Atlas is introduced as, on every surface | decided 29.12.2026: `control plane`; confirmed a second time with the lesson of 18.9.2026 in view. The wordings on the pages (BO.22, BO.31, BO.33) are still open |
 
 The pages change once, when the whole round is decided and Petri has given the word.

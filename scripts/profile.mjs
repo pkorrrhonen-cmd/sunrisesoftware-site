@@ -1,5 +1,5 @@
-// The profile facts (adr.sws.027, adr.sws.028): the title, the founding year, the leading sentence
-// and the dated events, one place for all of them: the "profile" block of docs/facts.json.
+// The profile facts (adr.sws.027, adr.sws.028): the title, the founding year, the leading sentence,
+// the person's addresses and the dated events, one place for all of them: the "profile" block of docs/facts.json.
 // check-site.mjs checks every page against it in CI and, with --readme, the profile README.
 //
 // Most of these checks forbid something, so they carry their own self-test below (CLAUDE.md, LESSONS
@@ -25,6 +25,7 @@ export function validateProfile(profile) {
     if (typeof profile[key] !== 'string' || !profile[key].trim()) errors.push(`facts profile: no ${key}`);
   }
   if (!Number.isInteger(profile.founded) || profile.founded < 2000 || profile.founded > 2100) errors.push('facts profile: founded is not a year');
+  if (!Array.isArray(profile.sameAs) || profile.sameAs.length === 0 || !profile.sameAs.every((u) => /^https:\/\/\S+$/.test(u))) errors.push('facts profile: sameAs is not a list of https addresses');
   if (!Array.isArray(profile.events) || profile.events.length === 0) errors.push('facts profile: no events');
   for (const e of profile.events || []) {
     const at = `facts profile event ${e.name || '(no name)'}`;
@@ -184,6 +185,8 @@ export function checkProfilePage(name, html, profile, kind) {
   }
   if (kind === 'front') {
     if (!graph.some((x) => isA(x, 'Organization') && 'foundingDate' in x)) fails.push(`${name}: the structured data's Organization has no foundingDate`);
+    const same = graph.filter((x) => isA(x, 'Person') && x.name === profile.name).flatMap((x) => x.sameAs || []);
+    for (const u of profile.sameAs) if (!same.includes(u)) fails.push(`${name}: the structured data's Person does not have ${u} in its sameAs`);
     if (!graph.some((x) => isA(x, 'Person') && x.name === profile.name && 'jobTitle' in x)) fails.push(`${name}: the structured data has no Person named ${profile.name} with a jobTitle`);
     const items = [...copy.matchAll(/<li class="tl-item"[^>]*>([\s\S]*?)<\/li>/g)].map((m) => {
       const time = m[1].match(/<time datetime="([^"]+)"[^>]*>([^<]*)<\/time>/);
@@ -232,7 +235,7 @@ export function profileSelfTest() {
   const profile = {
     name: 'Petri Korhonen', title: 'Full-stack AI Developer', founded: 2025,
     leading: 'I build AI systems end to end and lead the work around them: people, agents and decisions in one place.',
-    checked: 'self-test',
+    checked: 'self-test', sameAs: ['https://github.com/x', 'https://www.linkedin.com/in/x/'],
     events: [
       { date: '2026-11-29', name: 'CASSINI Hackathon', subject: 'GridGuard', result: 'second place' },
       { date: '2026-10-18', name: 'AMD Developer Hackathon', subject: 'As Prescribed', result: null },
@@ -263,7 +266,7 @@ export function profileSelfTest() {
 
   const graph = (org, person) => `<script type="application/ld+json">${JSON.stringify({ '@graph': [{ '@type': 'Organization', ...org }, { '@type': 'Person', name: 'Petri Korhonen', ...person }] })}</script>`;
   const item = (iso, shown, body) => `<li class="tl-item"><time datetime="${iso}">${shown}</time><article><h3>${body}</h3></article></li>`;
-  const front = `<head><title>T</title>${graph({ foundingDate: '2025' }, { jobTitle: 'Full-stack AI Developer', description: profile.leading, award: ['GridGuard, second place at the CASSINI Hackathon'] })}<style>.est{}</style></head>
+  const front = `<head><title>T</title>${graph({ foundingDate: '2025', sameAs: ['https://x.example/'] }, { sameAs: ['https://github.com/x', 'https://www.linkedin.com/in/x/'], jobTitle: 'Full-stack AI Developer', description: profile.leading, award: ['GridGuard, second place at the CASSINI Hackathon'] })}<style>.est{}</style></head>
 <body><div class="kicker" data-reveal>Sunrise Software · Est. 2025</div><div><b>Full-stack AI Developer</b>Petri Korhonen</div><ol>${item('2026-11-29', '29 Nov 2026', 'GridGuard, second place at the CASSINI Hackathon in Finland')}${item('2026-10-18', '18 Oct 2026', 'As Prescribed, for the AMD Developer Hackathon')}</ol>
 <div class="foot"><span>Sunrise Software Oy</span><span>Est. 2025</span></div></body>`;
   const sub = '<body><h1>A page</h1><div class="foot"><span>Sunrise Software Oy</span><span>Est. 2025</span></div></body>';
@@ -289,6 +292,8 @@ export function profileSelfTest() {
     ['no foundingDate', page('front'), front, '"foundingDate":"2025"', '"x":"2025"', 'Organization has no foundingDate'],
     ['the old jobTitle', page('front'), front, '"jobTitle":"Full-stack AI Developer"', '"jobTitle":"Founder"', 'jobTitle is "Founder"'],
     ['no jobTitle', page('front'), front, '"jobTitle"', '"x"', 'no Person named Petri Korhonen with a jobTitle'],
+    ['an address missing from the person', page('front'), front, ',"https://www.linkedin.com/in/x/"]', ']', 'https://www.linkedin.com/in/x/ in its sameAs'],
+    ['the address on the company and not on the person', page('front'), front.replace(',"https://www.linkedin.com/in/x/"]', ']'), 'https://x.example/', 'https://www.linkedin.com/in/x/', 'https://www.linkedin.com/in/x/ in its sameAs'],
     ['Founder as the label', page('front'), front, '<b>Full-stack AI Developer</b>', '<b>Founder</b>', 'a title other than'],
     ['another title in an attribute', page('sub'), sub, '<h1>', '<img alt="Petri Korhonen, AI Developer"><h1>', 'a title other than'],
     ['withdrawn words in the structured data', page('front'), front, profile.leading, 'None of it is improvised.', 'a withdrawn sentence'],
@@ -324,8 +329,8 @@ export function profileSelfTest() {
 
   if (validateProfile(profile).length) broken.push(`profile validation broken: it rejects a good block (${validateProfile(profile).join('; ')})`);
   if (validateProfile(undefined).length !== 1) broken.push('profile validation broken: it accepts facts without a profile block');
-  const bad = { ...profile, founded: '2025', leading: '', events: [{ date: '29 Nov 2026', name: 'X', subject: 'Y', result: 'won' }] };
-  if (validateProfile(bad).length !== 4) broken.push(`profile validation broken: expected 4 errors, got ${validateProfile(bad).length} (${validateProfile(bad).join('; ')})`);
+  const bad = { ...profile, founded: '2025', leading: '', sameAs: ['github.com/x'], events: [{ date: '29 Nov 2026', name: 'X', subject: 'Y', result: 'won' }] };
+  if (validateProfile(bad).length !== 5) broken.push(`profile validation broken: expected 5 errors, got ${validateProfile(bad).length} (${validateProfile(bad).join('; ')})`);
   return broken;
 }
 
