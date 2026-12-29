@@ -445,7 +445,7 @@ h3{font-family:var(--display);font-weight:400;font-size:clamp(28px,3.2vw,42px);l
 .js .gcard-more{display:none}
 .gcard-more{padding:0 10px 14px;font-size:14px;color:var(--text-2);font-weight:300}
 .facts{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font:12px var(--mono);color:var(--text-2)}
-.gcard-more .link,.car-detail .link{display:inline-block;margin-top:12px;font:500 13px var(--sans);color:var(--sun-ink);text-decoration:none;border-bottom:1px solid rgba(197,122,44,.4);overflow-wrap:anywhere}
+.gcard-more .link,.car-detail .link,.blogline .link{display:inline-block;margin-top:12px;font:500 13px var(--sans);color:var(--sun-ink);text-decoration:none;border-bottom:1px solid rgba(197,122,44,.4);overflow-wrap:anywhere}
 .dlinks{display:flex;flex-wrap:wrap;gap:0 24px}
 html:not(.js) .car-ui,html:not(.js) .car-detail{display:none}   /* the buttons and the panel are the script's */
 html:not(.js) .car-track{padding-left:var(--gutter);padding-right:var(--gutter);scroll-padding:0 var(--gutter);scroll-snap-type:x proximity}   /* without it the row starts at the page's left edge */
@@ -585,6 +585,8 @@ html:not(.js) .gcard{scroll-snap-align:start}
 .method{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:clamp(56px,8vw,90px);padding-top:30px;border-top:1px solid var(--rule)}
 .method .lbl{font:500 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--sun-ink);margin-bottom:10px}
 .method p{font-size:14px;color:var(--text-2);font-weight:300}
+.blogline{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin-top:clamp(36px,5vw,52px);font-size:16.5px;font-weight:300;color:var(--text-2)}
+.blogline .link{margin:0;color:var(--text)}
 
 /* ---------- The shore: lighter sea, standing on the beach in the morning sun (Petri 18.9.) ---------- */
 .sea{position:relative;z-index:1;margin-top:clamp(56px,8vw,100px);padding:30vh 0 40px;color:var(--paper);overflow:hidden;
@@ -673,7 +675,7 @@ html:not(.js) .gcard{scroll-snap-align:start}
       Sunrise Software
     </a>
     <div class="links">
-      <a href="#work">Products</a><a href="#recent">Recent</a><a href="#approach">Approach</a><a href="#contact">Contact</a>
+      <a href="#work">Products</a><a href="#recent">Recent</a><a href="#approach">Approach</a><a href="/blog/">Blog</a><a href="#contact">Contact</a>
       <a class="cta" href="https://github.com/pkorrrhonen-cmd" rel="me">GitHub ↗</a>
     </div>
   </div>
@@ -1095,6 +1097,7 @@ html:not(.js) .gcard{scroll-snap-align:start}
       <div data-reveal style="transition-delay:.16s"><div class="lbl">Run</div><p>Cloudflare Pages, Workers, D1 and R2 for the web; Hetzner for Python engines and routing; a home AMD box for local inference; Tailscale between them.</p></div>
       <div data-reveal style="transition-delay:.24s"><div class="lbl">Record</div><p>Every repo carries its working instructions for the agents, a session changelog, machine-readable build info, lessons and decision records. Atlas mirrors them; the repo is the truth.</p></div>
     </div>
+    <p class="blogline" data-reveal>I write about this work, one subject at a time. <a class="link" href="/blog/">Read the blog →</a></p>
   </div>
 </section>
 

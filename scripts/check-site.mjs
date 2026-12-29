@@ -3,7 +3,8 @@
 // --readme <path> also compares the profile README with docs/facts.json: its product table (adr.sws.014)
 // and its title, founding year, leading sentence and events (adr.sws.028).
 // --cards fetches the card sites and compares them with the "cards" block of docs/facts.json (adr.sws.030).
-// Every page the sitemap names is checked: the front page and each sub-page (the SEED, section 5.8).
+// Every page the sitemap names is checked: the front page and each sub-page (the SEED, section 5.8), the blog's index
+// and its posts (adr.sws.031).
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,6 +12,7 @@ import { loadFacts, validateFacts, checkPages, selfTest, renderReadmeBlock, read
 import { validateProfile, checkProfilePage, checkProfileReadme, profileSelfTest } from './profile.mjs';
 import { checkTerms, sayTerm, termsSelfTest, failTerms, EXCEPTIONS, GLOSSARY } from './terms.mjs';
 import { validateCards, checkCard, cardTerms, checkRobots, robotsUrl, fetchCard, cardsSelfTest, AI_CRAWLERS } from './cards.mjs';
+import { buildBlog, blogDifferences, blogSelfTest, withoutReleases, checkPostPage, unlinkedPosts, unlistedPosts, unknownArticles, draftPosts } from './blog.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://sunrisesoftware.app';
@@ -25,7 +27,8 @@ const pages = [...sitemap.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*(?:<lastmod>(\
   .map(([, loc, lastmod]) => {
     const path = loc.startsWith(SITE) ? loc.slice(SITE.length) : null;
     const file = path === null ? null : (path.replace(/^\//, '') + (path.endsWith('/') ? 'index.html' : ''));
-    return { loc, lastmod, path, file: file || 'index.html' };
+    // A post is a page under /blog/ (adr.sws.031): the blog's index links it, and it has dates of its own.
+    return { loc, lastmod, path, file: file || 'index.html', post: /^\/blog\/[^/]+\/$/.test(path || '') };
   });
 if (!pages.some((p) => p.loc === `${SITE}/`)) fail('sitemap.xml does not name the canonical address');
 for (const p of pages) {
@@ -42,6 +45,16 @@ for (const d of readdirSync(root)) {
     fail(`${d}/index.html is a page but sitemap.xml does not name ${SITE}/${d}/`);
   }
 }
+
+// ...and every post on disk, one level down.
+const blogDir = resolve(root, 'blog');
+const slugsOnDisk = existsSync(blogDir) ? readdirSync(blogDir).filter((d) => existsSync(resolve(blogDir, d, 'index.html'))) : [];
+for (const f of unlistedPosts(slugsOnDisk, pages.map((p) => p.path))) fail(f);
+
+// The facts are read here because the version guard on a post needs the names of the site's own products; they
+// are checked in section 9.
+const facts = loadFacts(root);
+const ownNames = (facts.groups || []).flatMap((g) => (g.products || []).map((p) => p.name));
 
 // The version guard. The escapes in this pattern were eaten once (\b became a literal backspace and
 // \d became "d"), so from 20.9. to 11.11.2026 the guard matched nothing at all.
@@ -145,7 +158,8 @@ for (const page of pages) {
 
   // 3b. No product version numbers: they age silently (adr.sws.015). Statuses carry a date.
   // Checked over the whole file so the drawn instruments' card data is covered too.
-  const versionHit = html.match(VERSION_RE);
+  // In a post another maker's release number passes when its source marks it (BP.18, scripts/blog.mjs).
+  const versionHit = (page.post ? withoutReleases(html, ownNames) : html).match(VERSION_RE);
   if (versionHit) fail(`product version number in ${name}: "${versionHit[0]}" (adr.sws.015: statuses carry a date, not a version)`);
 
   // 4. Forbidden strings.
@@ -154,9 +168,12 @@ for (const page of pages) {
   }
 
   // 5. The footer revision date: the front page's equals BUILD_INFO.updated (adr.sws.004), and
-  // every page's equals its own lastmod in the sitemap.
+  // every page's equals its own lastmod in the sitemap. A post has no footer date (BP.12): its Published and
+  // Updated are compared with the sitemap and the structured data instead.
   const revised = html.match(/data-revised="(\d{4}-\d{2}-\d{2})"/);
-  if (!revised) fail(`${name}: footer has no data-revised="YYYY-MM-DD" attribute`);
+  if (page.post) {
+    for (const f of checkPostPage(name, html, page.lastmod)) fail(f);
+  } else if (!revised) fail(`${name}: footer has no data-revised="YYYY-MM-DD" attribute`);
   else {
     if (front && revised[1] !== buildInfo.updated) {
       fail(`footer revision ${revised[1]} differs from docs/BUILD_INFO.json updated ${buildInfo.updated}`);
@@ -170,9 +187,11 @@ for (const page of pages) {
     // 6. The GitHub profile link appears where adr.sws.007 says (nav, meta row, §05, JSON-LD).
     const github = (html.match(/https:\/\/github\.com\/pkorrrhonen-cmd(?!\/)/g) || []).length;
     if (github < 4) fail(`GitHub profile link appears ${github} times, expected at least 4 (adr.sws.007)`);
-    // The front page links every sub-page.
+    // The front page links every sub-page and the blog's index; the index links the posts (6c).
     for (const p of pages) {
-      if (p.path && p.path !== '/' && !html.includes(`href="${p.path}"`)) fail(`the front page does not link ${p.path}`);
+      if (p.path && p.path !== '/' && !p.post && !html.includes(`href="${p.path}"`)) {
+        fail(`the front page does not link ${p.path}`);
+      }
     }
   } else {
     // 6b. A sub-page has the back button in the nav row and again at its foot (the SEED, 2.1).
@@ -181,6 +200,30 @@ for (const page of pages) {
     if (!/>[^<]*Back to the front page</.test(html)) fail(`${name}: no "Back to the front page" button`);
   }
 }
+
+// 6c. The blog (adr.sws.031). The self-test runs first. The committed pages, copies, feed, llms.txt and sitemap rows
+// are exactly what scripts/blog.mjs writes; the index links every post; every link to sf3d.fi goes to a known article;
+// and the sources, the feed and llms.txt keep the rules of the pages' words. A draft is a failure:
+// a preview and a pull request show it as it would be published, and the check stays red until Petri has read it (BP.10).
+for (const b of blogSelfTest()) fail(b);
+const blogTexts = [];
+try {
+  const { posts, files } = buildBlog(root);
+  for (const f of blogDifferences(root, files)) fail(f);
+  const onDisk = (f) => (existsSync(resolve(root, f)) ? readFileSync(resolve(root, f), 'utf8') : '');
+  if (posts.length) for (const f of unlinkedPosts(onDisk('blog/index.html'), pages.filter((p) => p.post).map((p) => p.path))) fail(f);
+  for (const p of pages) if (p.path && p.path.startsWith('/blog/')) for (const f of unknownArticles(p.file, onDisk(p.file))) fail(f);
+  for (const p of posts) blogTexts.push(`docs/blog/${p.slug}.md`);
+  blogTexts.push('llms.txt', ...(posts.length ? ['blog/feed.xml'] : []));
+  for (const f of blogTexts) {
+    const text = onDisk(f);
+    for (const s of forbidden) if (text.toLowerCase().includes(s.toLowerCase())) fail(`forbidden string in ${f}: "${s}"`);
+    const hit = withoutReleases(text, ownNames).match(VERSION_RE);
+    if (hit) fail(`product version number in ${f}: "${hit[0]}" (adr.sws.015; another maker's release is marked {release ...})`);
+    if (/\u2014|&mdash;/.test(text)) fail(`em dash in ${f}`);
+  }
+  for (const f of draftPosts(posts)) fail(f);
+} catch (e) { fail(`the blog cannot be built: ${e.message}`); }
 
 // 7. The front page's lastmod equals BUILD_INFO.updated (SEED 5.3).
 const frontPage = pages.find((p) => p.loc === `${SITE}/`);
@@ -198,7 +241,6 @@ for (const f of ['404.html', 'favicon.ico', 'icon-192.png', 'icon-512.png', 'ico
 // front page (its group, state, year, address, licence) and on its sub-page against docs/facts.json,
 // and no product on the page without a fact. The check's own self-test runs first (facts.mjs).
 for (const b of selfTest()) fail(b);
-const facts = loadFacts(root);
 for (const e of validateFacts(facts)) fail(e);
 // The facts feed a public README, so the page's own rules hold for their words too.
 const factsText = readFileSync(resolve(root, 'docs/facts.json'), 'utf8');
@@ -237,7 +279,7 @@ for (const b of termsSelfTest()) fail(b);
 }
 const termFinds = [];
 const readTerms = (name, text) => termFinds.push(...checkTerms(name, text).map((f) => sayTerm(name, f)));
-for (const file of [...pages.map((p) => p.file), '404.html', ...readdirSync(resolve(root, 'media')).filter((f) => f.endsWith('.vtt')).map((f) => `media/${f}`), 'docs/facts.json']) {
+for (const file of [...pages.map((p) => p.file), '404.html', ...readdirSync(resolve(root, 'media')).filter((f) => f.endsWith('.vtt')).map((f) => `media/${f}`), 'docs/facts.json', ...blogTexts]) {
   if (existsSync(resolve(root, file))) readTerms(file, readFileSync(resolve(root, file), 'utf8'));
 }
 

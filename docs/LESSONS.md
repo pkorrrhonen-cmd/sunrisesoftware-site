@@ -2,6 +2,30 @@
 
 Opitut virheet ja estosäännöt, jotta niitä ei toisteta. Uusin ensin.
 
+## 29.12.2026: väite termistä tehtiin lukematta sanaston riviä
+
+**Mitä tapahtui:** Blogin ensimmäisen kirjoituksen tarkastuksessa sessio kertoi Petrille, että `independent checker`
+pitää vaihtaa sanaston termiin `independent verifier`. Sanastossa ne ovat kaksi eri asiaa: ensimmäinen on malli, joka
+sulkee tai palauttaa tehtävän, toinen ohjelma, joka tarkistaa viennin tai kuitin. Sivukaista luki rivin ja huomasi
+virheen ennen kuin tekstiä muutettiin. Sessio oli päätellyt termin aamun README-työstä, ei sanastosta.
+
+**Estosääntö:**
+- Väite "sanasto sanoo toisin" tehdään vasta, kun sanaston rivi on luettu samassa sessiossa. Muisti aiemmasta
+  tekstistä ei ole lähde.
+- Kaistalle annettu korjaus termiin kirjoitetaan ehdolliseksi ("jos sanasto sanoo näin"), kuten tässä tehtiin: ehto
+  pysäytti virheen.
+
+## 29.12.2026: lause palautettiin sanatarkasti katsomatta, mihin se oli siirtynyt
+
+**Mitä tapahtui:** Petrin oma lause `Modern agents are already better at this than a few years back` palautettiin
+luonnokseen sellaisenaan. Raakatekstissä `this` viittasi edelliseen virkkeeseen, mutta luonnoksessa lause aloitti
+uuden osion, joten viittaus osoitti tyhjään. Sivukaista huomasi sen, ja Petri päätti uuden muodon laatikosta (BR.9).
+
+**Estosääntö:**
+- Kun lause siirretään tai palautetaan, luetaan sitä edeltävä virke uudessa paikassa: viittaava sana (this, it, that)
+  tarvitsee kohteensa samasta kappaleesta.
+- "Kirjoittajan lause pysyy" koskee sanoja, ei paikkaa: siirretty lause on muutos, joka näytetään kirjoittajalle.
+
 ## 29.12.2026: yhden laatikon valinta levisi jokaiselle pinnalle, eikä lausetta ollut hyväksytty
 
 **Mitä tapahtui:** Edellisen päivän kierroksella yksi laatikko kysyi lausetta yhteen paikkaan. Sessio kirjasi sen

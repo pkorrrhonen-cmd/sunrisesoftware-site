@@ -28,7 +28,7 @@ decision). A decision is never deleted: a wrong one is superseded and the file s
 | [adr.sws.016](adr.sws.016.md) | The site serves the SCC2 app icons under /scc/ | accepted |
 | [adr.sws.017](adr.sws.017.md) | The site answers for itself, with a 404 page and real icon files | accepted |
 | [adr.sws.018](adr.sws.018.md) | The site gains pages, and the front page keeps the short version | accepted |
-| [adr.sws.019](adr.sws.019.md) | The structured data names the products | accepted, amended 12.11.2026 |
+| [adr.sws.019](adr.sws.019.md) | The structured data names the products | accepted, amended 12.11.2026 and 29.12.2026 |
 | [adr.sws.020](adr.sws.020.md) | HomeTeam's plates show its design mockups | accepted |
 | [adr.sws.021](adr.sws.021.md) | ReviewGlass is shown by its own windows over a staged screen | accepted |
 | [adr.sws.022](adr.sws.022.md) | Atlas and Somnus are shown by the sf3d.fi lab's explainer videos | accepted |
@@ -40,3 +40,4 @@ decision). A decision is never deleted: a wrong one is superseded and the file s
 | [adr.sws.028](adr.sws.028.md) | The profile facts live in one block and are guarded on every page | accepted 29.12.2026 |
 | [adr.sws.029](adr.sws.029.md) | The public texts follow the shared glossary, and a phrase guard watches them | accepted 29.12.2026 |
 | [adr.sws.030](adr.sws.030.md) | A card site kept in another repository has its facts and its check here | accepted 29.12.2026 |
+| [adr.sws.031](adr.sws.031.md) | The site has a blog, written as Markdown and built by the repository's own script | accepted 29.12.2026 |

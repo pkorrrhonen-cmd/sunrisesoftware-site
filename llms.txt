@@ -1,0 +1,22 @@
+# Petri Korhonen, Sunrise Software
+
+> Full-stack AI Developer in Tampere, Finland. I build AI systems end to end and lead the work around them: people, agents and decisions in one place.
+
+## Pages
+
+- [Petri Korhonen, Full-stack AI Developer · Sunrise Software](https://sunrisesoftware.app/): Full-stack AI Developer in Tampere, Finland. I build AI systems end to end and lead the work around them: people, agents and decisions in one place.
+- [Silent context, third at Since AI 2026 · Petri Korhonen](https://sunrisesoftware.app/silent-context/): My entry in Elisa's challenge at Since AI 2026: an agent that binds every piece of maintenance advice to the words it came from. Third of fifteen.
+- [Atlas decision rooms: a second opinion from AI models · Petri Korhonen](https://sunrisesoftware.app/rooms/): Before I settle how my software is built, two AI models from two model families argue the decision blind, two judge models score the arguments, and I decide.
+- [ReviewGlass: a reading glass for AI coding sessions · Petri Korhonen](https://sunrisesoftware.app/reviewglass/): A Windows companion I built for my own Claude Code sessions: a glass that magnifies the pane I read, every session and the quota in one place, and the agent's edits as a live diff. Open source.
+- [HomeTeam: the application my family runs the week on · Petri Korhonen](https://sunrisesoftware.app/hometeam/): A family application I built for my own family: the day's tasks and the calendar in one Today view, and children's money that works like money, with a weekly allowance, a loan and a savings goal. In use since September 2026.
+
+## Blog
+
+What I build, how I lead the work, and what came of it. The deep versions are at sf3d.fi.
+
+- [What Atlas is, and why I had to build it](https://sunrisesoftware.app/blog/what-atlas-is/index.md): Atlas is the control plane of my software projects. I built it after I learned what AI coding agents do when they do not know how the product was meant to be built.
+
+## Elsewhere
+
+- [SF3D AI Lab](https://sf3d.fi/llms.txt): the deep versions, with their evidence
+- [GitHub](https://github.com/pkorrrhonen-cmd)

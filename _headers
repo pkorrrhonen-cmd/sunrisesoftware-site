@@ -36,6 +36,12 @@
   Content-Type: application/manifest+json
   Cache-Control: public, max-age=86400
 
+# The Markdown copies of the blog's posts (scripts/blog.mjs, adr.sws.031). The page is the
+# copy's canonical address, so a search engine shows the page and not the copy.
+/blog/:slug/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://sunrisesoftware.app/blog/:slug/>; rel="canonical"
+
 # SCC2 app icons (repo pkorrrhonen-cmd/scc2, scripts/kuvakkeet.mjs). Public because SCC2 sits
 # behind Cloudflare Access and Chrome downloads install icons without cookies (adr.sws.016).
 /scc/*
