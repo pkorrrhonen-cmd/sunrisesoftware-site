@@ -2,6 +2,52 @@
 
 Opitut virheet ja estosäännöt, jotta niitä ei toisteta. Uusin ensin.
 
+## 29.12.2026: yhden laatikon valinta levisi jokaiselle pinnalle, eikä lausetta ollut hyväksytty
+
+**Mitä tapahtui:** Edellisen päivän kierroksella yksi laatikko kysyi lausetta yhteen paikkaan. Sessio kirjasi sen
+päätökseen (adr.sws.027) "jokaisen pinnan ydinlauseeksi" ja vei sen README:hen ja banneriin. Petri 29.12.2026: hän ei
+ollut hyväksynyt lausetta `None of it is improvised` eikä pidä sitä ammatillisesti hyvänä. Se oli julkisena vuorokauden.
+
+**Estosääntö:**
+- Laatikon vastaus koskee sitä paikkaa, jonka laatikko nimesi. Sama teksti toiseen paikkaan on oma kysymyksensä.
+- Päätöskirjaus ei saa sanoa "jokaisella pinnalla", ellei Petri ole sanonut niin.
+- Peruttu teksti saa vahdin: `scripts/profile.mjs` kieltää lauseen sivuilla ja README:ssä.
+
+## 29.12.2026: suositus tehtiin lukematta repon omaa kirjausta samasta sanasta
+
+**Mitä tapahtui:** Sessio suositteli Atlaksen sanaksi "control plane" yhteisen sanaston nojalla. `LESSONS.md` 18.9.2026
+kirjaa, että Petri hylkäsi sanan silloin, ja varoittaa juuri tästä: suositus ei ole päätös ennen kuin se on luettu.
+Sivukaista huomasi ristiriidan, sessio ei. Petri vahvisti sanan toisella kysymällä, kirjaus näkyvillään.
+
+**Estosääntö:**
+- Ennen kuin sana tai lause menee laatikkoon suosituksena, se haetaan tästä tiedostosta ja `docs/design/`-listoista
+  (`git grep`). Aiempi hylkäys sanotaan kysymyksessä.
+- Kun uusi päätös kumoaa vanhan kirjauksen, vanha kirjaus saa huomautuksen samassa muutoksessa.
+
+## 29.12.2026: yksi lisätty virke pudotti tuoteosion näyttämön pois tavallisen kannettavan ikkunasta
+
+**Mitä tapahtui:** Kierros BO.29 lisäsi Atlaksen korttiin yhden virkkeen. Kortti kasvoi, ja sivun oma sovituslogiikka
+vaihtoi §02:n näyttämön tavalliseen asetteluun, kun ikkunan korkeus oli alle noin 750 px (ennen raja oli alle 700).
+Tekstitarkistukset menivät läpi. Sivukaista huomasi sen 1280 x 720 -ikkunassa, sessio mittasi rajat ja Petri poisti
+virkkeen (BO.29 B).
+
+**Estosääntö:**
+- Tekstin lisäys näyttämön tai karusellin korttiin mitataan selaimessa korkeuksilla 700, 720 ja 768 ennen kuin se
+  viedään Petrille: onko `.story.staged` päällä kuten `origin/main`:ssa.
+- Laatikossa sanotaan, kun teksti kasvattaa korttia, ja mitä se voi tehdä asettelulle.
+
+## 29.12.2026: estetyn kirjoituksen rinnalla tehtiin kopiointi, ja kenttään näppäilty teksti menetti merkkejä
+
+**Mitä tapahtui:** Kaksi pientä: (1) Työpuusessio yritti kirjoittaa pääkopion kansioon, koukku esti sen, mutta samassa
+erässä ajettu `cp` oli jo vienyt kaksi tiedostoa sinne. (2) LinkedInin palkintokenttään näppäilty kuvaus menetti viisi
+merkkiä (`satelliteimages`, `sunrsesoftware.app`); se näkyi ruudulta ennen tallennusta. Projektin lopetuspäivä jäi
+tyhjäksi, ja palvelu tallensi sen muotoon "nykyhetki".
+
+**Estosääntö:**
+- Kun yksi työkalu kieltää kohteen, samaan kohteeseen ei kirjoiteta toisella työkalulla samassa erässä.
+- Lomakkeeseen viety teksti luetaan kentästä takaisin (merkkilaskuri tai kentän arvo) ennen tallennusta, ja tallennettu
+  tieto luetaan sivulta sen jälkeen.
+
 ## 28.12.2026: luonnos kirjoitettiin julkisen repon seurattuun kansioon ennen kuin kysyttiin, onko se julkista
 
 **Mitä tapahtui:** Sessio kirjoitti profiilityön taustamuistion kansioon `docs/design/`, koska CLAUDE.md:n taulukko
@@ -673,6 +719,9 @@ ja "Smaller" minun sanani. Kumpaakaan ei ollut päätetty yhdessä.
 - Sivulle näkyvä otsikko on aina oma kohtansa, ei niputettuna osiomerkin kanssa.
 - Kun aiempi päätös muuttaa jonkin kuvauksen (Atlas ei ole enää control plane), etsi sama sana
   muualta listasta ennen seuraavaa laatikkoa.
+  **Huomautus 29.12.2026:** esimerkin sisältö on kumottu, sääntö pätee yhä. Petri vahvisti 29.12.2026
+  laatikossa, tämä kirjaus luettuaan, että Atlas esitellään jokaisella julkisella pinnalla taas sanalla
+  "control plane" (yhteinen sanasto `GUIDE-ATLAS-ALAN-TERMIT` v3). Sanaa ei poisteta tämän kirjauksen nojalla.
 
 ## 17.9.2026: headless-selain palaa ennen kuin kuva on kirjoitettu
 

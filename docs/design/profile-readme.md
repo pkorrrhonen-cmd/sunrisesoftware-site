@@ -45,7 +45,7 @@ rows say "the employer's applications".
 | GH.11 | ReviewGlass row | `Open source (Apache-2.0). A Windows 11 desktop companion for AI-assisted coding sessions: a magnifier glass over the session, a panel of every running session with the account quota, and later a live diff. Tauri v2, Rust core.` | open |
 | GH.12 | Ultra Gravel and Salpa Defence rows | Ultra Gravel's `Where` is `app` (no link); Salpa: `Demo running, product in design.` | open |
 | GH.13 | The second paragraph | `Two decades of extreme overclocking under the alias SF3D.` The README's own `Before software` says 2006 to 2016, and the page says ten years | open |
-| GH.14 | `How I work`, the first sentence | `The whole family is held in **Atlas**, a control plane of my own:` ("control plane" is the old Atlas word, LESSONS 18.9.2026; the page says "the backbone of the work") | open |
+| GH.14 | `How I work`, the first sentence | `The whole family is held in **Atlas**, a control plane of my own:` ("control plane" is the old Atlas word, LESSONS 18.9.2026; the page says "the backbone of the work". Note 29.12.2026: reversed, the README says "a control plane I built for it" since commit `40ac5bd`, Petri's decision per the shared glossary) | open |
 | GH.15 | `Infrastructure`, the Somnus line | `an always-on cognition layer for Quaesitor` (follows GH.6) | open |
 
 ## Decisions
@@ -244,3 +244,10 @@ the banner draws in its two embedded fonts with all twelve boxes. Not looked at:
 2. The Person in the structured data: `jobTitle` is `Founder`; no `description`, no `knowsAbout`.
 3. `/reviewglass/` says there is no installer or release; ReviewGlass's repository records a release on 27.12.2026.
 4. The SF3D AI Lab row says "a news feed assembled by agents"; the code has one news agent.
+
+## Note 29.12.2026 (session 16)
+
+The sentence `None of it is improvised ...` in rounds BM.1 and BN above was withdrawn by Petri on 29.12.2026: he had
+not approved it. The rows stay as the record of what was written on 28.12.2026. What the README and the banner say
+today is in adr.sws.027's amendment; the README was also brought onto the shared glossary's terms on the same day
+(profile commits `e286304`, `40ac5bd`, `228f690`).

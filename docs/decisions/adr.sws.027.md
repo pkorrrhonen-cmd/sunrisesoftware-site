@@ -49,3 +49,23 @@ file did not. Petri's aim: one line across the surfaces, readable by a person an
   drift between the surfaces as before. A guard for them is planned with Petri and is not part of this decision.
 - A count of systems, modules or decisions goes onto a surface only with its date, or not at all: the old banner
   showed September's counts for three months.
+
+## Amended 29.12.2026
+
+- **The core sentence is withdrawn.** Petri, 29.12.2026: he had not approved `None of it is improvised`, and it is not
+  a line he wants under his name. It stands on no surface. `scripts/profile.mjs` forbids it on every page and in the
+  profile README (adr.sws.028). The title of this decision keeps its words as the record of 28.12.2026; what the
+  surfaces share is the title, the founding year and the leading sentence.
+- **What GitHub says in its place**, in Petri's words: `The work is organized and controlled in Atlas, a control plane
+  I built for this purpose: plans, decisions, every change and logs in one place, and nothing is done without an audit
+  trail.` (profile commits `e286304` and `40ac5bd`). The banner's second line: `Plans, decisions and every change in
+  one place. Nothing is done without an audit trail.`
+- **Atlas is introduced as a control plane** on every surface (the shared glossary `GUIDE-ATLAS-ALAN-TERMIT`; Petri
+  confirmed it twice on 29.12.2026, the second time with `docs/LESSONS.md` of 18.9.2026 in front of him). This reverses
+  the wording choice of 18.9.2026 and of round GH.14.
+- **LinkedIn's headline** carries the day roles and `Founder, Sunrise Software` after the title. This is LinkedIn's
+  own form; on the site and on GitHub `Founder` still leads nowhere.
+- **The CASSINI team's models** are written `Mistral, Claude or GPT` on every surface.
+- **The page carries the decision since round BO** (session 16, `docs/design/profile-site.md`): the kicker, the footers,
+  the structured data, the hero's label, the titles and the descriptions.
+- **The guard this decision lacked** is adr.sws.028.
