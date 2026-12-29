@@ -3,12 +3,11 @@
   "checked": "2026-12-06",
   "profile": {
     "about": "The facts about the person and the company that every public surface shares (adr.sws.027, adr.sws.028). scripts/profile.mjs checks every page against them in CI, and the profile README with check-site --readme. An event's result is its placing in words, or null when it had none.",
-    "checked": "adr.sws.027 (the title, the year, the two sentences: Petri's decisions of 28.12.2026); the events from the front page's section 04 and docs/design/copy-v4-pages.md items 4.4 to 4.15 and 4.22 (29.12.2026)",
+    "checked": "adr.sws.027 (the title, the year, the leading sentence: Petri's decisions of 28.12.2026); the events from the front page's section 04 and docs/design/copy-v4-pages.md items 4.4 to 4.15 and 4.22 (29.12.2026)",
     "name": "Petri Korhonen",
     "title": "Full-stack AI Developer",
     "founded": 2025,
     "leading": "I build AI systems end to end and lead the work around them: people, agents and decisions in one place.",
-    "core": "None of it is improvised: the work runs inside a system that records every decision and every change, and that system is developed along with the products.",
     "events": [
       { "date": "2026-11-29", "name": "CASSINI Hackathon", "subject": "GridGuard", "result": "second place" },
       { "date": "2026-11-08", "name": "Since AI 2026", "subject": "Silent context", "result": "third of fifteen" },

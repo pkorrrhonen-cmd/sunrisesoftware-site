@@ -1,7 +1,7 @@
 // Dependency-free checks for the static site. Run: node scripts/check-site.mjs [--links] [--readme <path>]
 // CI runs it without --links (no network in the gate); --links HEAD-checks every external URL.
 // --readme <path> also compares the profile README with docs/facts.json: its product table (adr.sws.014)
-// and its title, founding year, sentences and events (adr.sws.028).
+// and its title, founding year, leading sentence and events (adr.sws.028).
 // Every page the sitemap names is checked: the front page and each sub-page (the SEED, section 5.8).
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { resolve, dirname, join } from 'node:path';
@@ -209,7 +209,7 @@ const subpages = Object.fromEntries(pages
 const factCheck = checkPages(facts, readFileSync(resolve(root, 'index.html'), 'utf8'), subpages);
 for (const f of factCheck.fails) fail(f);
 
-// 9a. The profile facts (adr.sws.028): the title, the founding year, the core sentence and the dated events
+// 9a. The profile facts (adr.sws.028): the title, the founding year, the leading sentence and the dated events
 // on every page against the "profile" block of docs/facts.json. Its failures begin with "profile:". The
 // self-test runs first (profile.mjs), and nothing is checked against a block that is not whole.
 for (const b of profileSelfTest()) fail(b);

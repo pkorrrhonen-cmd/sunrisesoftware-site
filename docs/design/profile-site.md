@@ -1,7 +1,9 @@
 # The site on the profile's line: round BO (session 16, 29.12.2026)
 
-adr.sws.027 (Petri, 28.12.2026) gives every public surface one title (`Full-stack AI Developer`), one founding year
-(2025) and one core sentence. The GitHub profile follows it since 28.12.2026; the site does not. This file lists every
+The core sentence (`None of it is improvised: ...`) was withdrawn on 29.12.2026, Petri's word.
+
+adr.sws.027 (Petri, 28.12.2026) gives every public surface one title (`Full-stack AI Developer`) and one founding
+year (2025). The GitHub profile follows both since 28.12.2026; the site does not. This file lists every
 place on the site that states the year, the title or the person's data, one numbered item each. The answers are recorded
 under it as they are taken. **No page is changed by this file.** The guard that keeps these facts together afterwards is
 proposed in adr.sws.028.
@@ -16,7 +18,7 @@ the lines of `docs/facts.json` are those of this branch, where the `profile` blo
 |---|---|---|
 | The five pages, `404.html`, `site.webmanifest` | the whole head, the structured data and the copy | the items below; the 404 page and the manifest state no year and no title |
 | The five share images | looked at as pictures | `images/og-cover.jpg` has `EST. 2024` drawn into it (BO.14); the four sub-pages' images carry no founding year and no title |
-| The profile README | the checkout at `3ff8988`, equal to its `origin/main` | the title, 2025, both sentences and the three events, as decided |
+| The profile README | the checkout at `3ff8988`, equal to its `origin/main` | the title, 2025, the leading sentence and the three events, as decided |
 | ReviewGlass | `origin/main` `b175463` (27.12.2026) after a fetch; its release list on GitHub | see BO.16 |
 | SF3D AI Lab | `origin/main` `2154aea` (23.12.2026), confirmed against the remote | one news agent: `worker/src/agent/run.ts` has one `runAgent`, which fetches the sources, scores the new items with one model and stores them; one schedule, `.github/workflows/news-agent.yml`; its ADR-0002 says "A Worker plus Haiku agent" |
 | schema.org | `award`, `jobTitle`, `knowsAbout`, `foundingDate` (V30.1, 16.9.2026) | `award`: "An award won by or for this item", a Text, used on Person among others, and it supersedes `awards`; `knowsAbout`: a topic known about, "suggesting possible expertise but not implying it"; `jobTitle`: a Text or a DefinedTerm; `foundingDate`: a Date |
@@ -67,7 +69,7 @@ its `BUILD_INFO.updated`: `check-site` fails when they differ. So BO.2 gives all
 ## B. What a reader sees
 
 adr.sws.019 lets the structured data say only what the page itself says. Today the visible page states neither the title
-nor the core sentence, so BO.5 and BO.6 also carry BO.4 and BO.9.
+nor the leading sentence, so BO.4 rests on BO.5, and BO.9 on BO.6.
 
 ### BO.5 The first cell of the hero's meta row
 
@@ -81,22 +83,20 @@ nor the core sentence, so BO.5 and BO.6 also carry BO.4 and BO.9.
     desktop and phone width.
   - **B:** `<div><b>Name</b>Petri Korhonen</div>`. Fits as it is, but the visible page then states no title.
 
-### BO.6 The core sentence on the visible page
+### BO.6 The leading sentence on the visible page
 
 - **Where:** `index.html:1082`, section 05, under the heading `How the work gets done.`
-- **Now:** no text: the heading is followed by the three rules. The core sentence is nowhere on the site.
-- **What the answer changes:** whether the site carries the sentence that adr.sws.027 puts "on every surface", and
-  whether a person can read it or only a machine.
-- **Proposals:** (every sentence is decided: adr.sws.027; the question is the place)
+- **Now:** no text: the heading is followed by the three rules. The leading sentence is nowhere on the site.
+- **What the answer changes:** whether a reader sees on the page that he builds AI systems and leads the work around
+  them, or meets it only in a search result, or not at all.
+- **Proposals:** (the sentence is decided: adr.sws.027, round BI.2; the question is whether it shows, and where)
   - **A (recommended):** a paragraph under the heading: `I build AI systems end to end and lead the work around them:
-    people, agents and decisions in one place. None of it is improvised: the work runs inside a system that records every
-    decision and every change, and that system is developed along with the products.` Stays: everything in the section.
-    `None of it` needs a sentence before it, and the leading sentence is that.
-  - **B:** in the hero, after the lede (`index.html:691`): `The world is open. Wherever better software is needed, from
-    audio to public health, I build it. None of it is improvised: the work runs inside a system that records every
-    decision and every change, and that system is developed along with the products.` Stays: the lede. The hero grows by
-    two or three lines.
-  - **C:** only in the structured data (BO.9). Against the last sentence of adr.sws.019, which would need an amendment.
+    people, agents and decisions in one place.` Stays: everything in the section.
+  - **B:** in the hero, as a line of its own under the lede (`index.html:691`), the same sentence. Stays: the lede, `The
+    world is open. Wherever better software is needed, from audio to public health, I build it.` The two lines then both
+    say `I build`.
+  - **C:** no visible sentence. Possible without amending adr.sws.019 only if BO.9 adds no description either (its C):
+    the structured data may not say what the page does not.
 
 ### BO.7 The browser title and the share titles
 
@@ -140,12 +140,11 @@ nor the core sentence, so BO.5 and BO.6 also carry BO.4 and BO.9.
 - **What the answer changes:** what a machine can say about Petri without reading the page's prose.
 - **Proposals:** (decided sentences only)
   - **A (recommended):** `"description": "Full-stack AI Developer in Tampere, Finland. I build AI systems end to end and
-    lead the work around them: people, agents and decisions in one place. None of it is improvised: the work runs inside
-    a system that records every decision and every change, and that system is developed along with the products.",`
-    (round BJ.2, the core sentence of adr.sws.027)
+    lead the work around them: people, agents and decisions in one place.",` (round BJ.2). Needs BO.6 A or B.
   - **B:** A, and after it `Twenty years in clinical physiotherapy. Twenty-five years of overclocking, ten of them
-    professionally under the alias SF3D.` (the README's second paragraph, round BL.1). The page itself says the twenty
-    years and the ten, not the twenty-five, so B needs that figure on the page too (adr.sws.019).
+    professionally under the alias SF3D.` (the README's second paragraph, round BL.1). Needs BO.6 A or B, and the
+    twenty-five years on the page too, which today says only the twenty and the ten (adr.sws.019).
+  - **C:** no description. The person then has the title, the topics and the results. Goes with BO.6 C.
 
 ### BO.10 What the person knows about
 
@@ -251,7 +250,7 @@ nor the core sentence, so BO.5 and BO.6 also carry BO.4 and BO.9.
 
 ### BO.17 ReviewGlass's state in `docs/facts.json`
 
-- **Where:** `docs/facts.json:104` and `docs/facts.json:105`
+- **Where:** `docs/facts.json:103` and `docs/facts.json:104`
 - **Now:** `"state": "Pre-alpha",` and `"detail": "daily use",`
 - **What was read on 29.12.2026:** ReviewGlass's own README on `origin/main` says "Status: pre-alpha. It is in daily use
   by its author." So the state holds after the release. (The next sentence there, "the first release is not out yet", is
@@ -259,13 +258,13 @@ nor the core sentence, so BO.5 and BO.6 also carry BO.4 and BO.9.
 - **What the answer changes:** the card on the front page (`index.html:902`), the status on `/reviewglass/`
   (`reviewglass/index.html:230`) and the README's row, which all follow this fact.
 - **Proposals:**
-  - **A (recommended):** both as they are; only the record of what was checked (`docs/facts.json:111`, still at commit
+  - **A (recommended):** both as they are; only the record of what was checked (`docs/facts.json:110`, still at commit
     `7136169`) moves to `b175463` and names the release.
   - **B:** `"detail": "first release 27 Dec 2026",`. Changes the status in all three places.
 
 ### BO.18 The SF3D AI Lab row
 
-- **Where:** `docs/facts.json:99`, and from it the profile README's row (`README.md:63` there)
+- **Where:** `docs/facts.json:98`, and from it the profile README's row (`README.md:63` there)
 - **Now:** `Research notes on multi-agent cognition running on AMD RDNA4 hardware: lab notes, negative results included, and a news feed assembled by agents.`
 - **What was read on 29.12.2026:** the code has one news agent. The page already says so (`index.html:893`: `an autonomous
   news agent under a hard cost cap`), so the row disagrees with both.

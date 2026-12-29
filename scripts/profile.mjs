@@ -1,5 +1,5 @@
-// The profile facts (adr.sws.027, adr.sws.028): the title, the founding year, the leading sentence, the
-// core sentence and the dated events, one place for all of them: the "profile" block of docs/facts.json.
+// The profile facts (adr.sws.027, adr.sws.028): the title, the founding year, the leading sentence
+// and the dated events, one place for all of them: the "profile" block of docs/facts.json.
 // check-site.mjs checks every page against it in CI and, with --readme, the profile README.
 //
 // Most of these checks forbid something, so they carry their own self-test below (CLAUDE.md, LESSONS
@@ -21,7 +21,7 @@ export function writtenDate(iso) {
 export function validateProfile(profile) {
   if (!profile) return ['docs/facts.json has no profile block (adr.sws.028)'];
   const errors = [];
-  for (const key of ['name', 'title', 'leading', 'core', 'checked']) {
+  for (const key of ['name', 'title', 'leading', 'checked']) {
     if (typeof profile[key] !== 'string' || !profile[key].trim()) errors.push(`facts profile: no ${key}`);
   }
   if (!Number.isInteger(profile.founded) || profile.founded < 2000 || profile.founded > 2100) errors.push('facts profile: founded is not a year');
@@ -84,6 +84,9 @@ const TITLE_RES = [
 // A placing in a competition: "second place", "third of fifteen".
 const PLACING_RE = /\b(?:first|second|third|fourth|fifth)\s+(?:place\b|of\s+(?:\d+|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty)\b)/gi;
 
+// Withdrawn 29.12.2026: these words stand on no surface, in capitals or not.
+const WITHDRAWN_RE = /none of it is improvised/gi;
+
 const around = (s, i, len) => squeeze(s.slice(Math.max(0, i - 40), i + len + 20));
 
 function wrongYears(s, profile) {
@@ -100,19 +103,22 @@ function wrongPlacings(s, profile) {
     return named.length > 0 && !named.some((e) => (e.result || '').toLowerCase() === m[0].toLowerCase());
   }).map((m) => around(s, m.index, m[0].length));
 }
-// A decided sentence is written whole. The leading sentence has one decided short form, which ends at
-// "around them." (round BJ.1, the bio and the banner's alt text).
-function brokenSentences(s, profile) {
+// The leading sentence is written whole, or in its one decided short form, which ends at "around them."
+// (round BJ.1, the bio and the banner's alt text).
+function brokenLeading(s, profile) {
   const broken = [];
-  const each = (opening, allowed) => {
-    for (let i = s.indexOf(opening); i >= 0; i = s.indexOf(opening, i + 1)) {
-      if (!allowed.some((a) => s.startsWith(a, i))) broken.push(squeeze(s.slice(i, i + 110)));
-    }
-  };
-  each(profile.core.split(':')[0], [profile.core]);
-  each(profile.leading.split(' and ')[0], [profile.leading, `${profile.leading.split(':')[0]}.`]);
+  const opening = profile.leading.split(' and ')[0];
+  const allowed = [profile.leading, `${profile.leading.split(':')[0]}.`];
+  for (let i = s.indexOf(opening); i >= 0; i = s.indexOf(opening, i + 1)) {
+    if (!allowed.some((a) => s.startsWith(a, i))) broken.push(squeeze(s.slice(i, i + 110)));
+  }
   return broken;
 }
+
+function withdrawnWords(s) {
+  return [...s.matchAll(WITHDRAWN_RE)].map((m) => around(s, m.index, m[0].length));
+}
+const withdrawn = (where, readings) => readings.map(withdrawnWords).reduce((a, b) => (b.length > a.length ? b : a)).map((x) => `${where}: a withdrawn sentence: "${x}"`);
 
 // The drift checks every surface gets: a page, the 404 page, the README. A page is given twice, with its
 // tags (for attributes and labels) and as a reader reads it (for a phrase split by a tag); each guard
@@ -122,7 +128,7 @@ function drift(where, readings, profile) {
     [wrongYears, (x) => `${where}: a founding year other than ${profile.founded}: "${x}"`],
     [wrongTitles, (x) => `${where}: a title other than "${profile.title}": "${x}"`],
     [wrongPlacings, (x) => `${where}: a placing the event in docs/facts.json does not have: "${x}"`],
-    [brokenSentences, (x) => `${where}: a decided sentence is not word for word: "${x}..."`],
+    [brokenLeading, (x) => `${where}: the leading sentence is not word for word: "${x}..."`],
   ];
   return guards.flatMap(([guard, say]) => readings.map((s) => guard(s, profile)).reduce((a, b) => (b.length > a.length ? b : a)).map(say));
 }
@@ -179,7 +185,6 @@ export function checkProfilePage(name, html, profile, kind) {
   if (kind === 'front') {
     if (!graph.some((x) => isA(x, 'Organization') && 'foundingDate' in x)) fails.push(`${name}: the structured data's Organization has no foundingDate`);
     if (!graph.some((x) => isA(x, 'Person') && x.name === profile.name && 'jobTitle' in x)) fails.push(`${name}: the structured data has no Person named ${profile.name} with a jobTitle`);
-    if (!squeeze(entities(copy)).includes(profile.core) && !text(copy).includes(profile.core)) fails.push(`${name}: the core sentence is nowhere on the page (adr.sws.027: on every surface): "${profile.core.slice(0, 60)}..."`);
     const items = [...copy.matchAll(/<li class="tl-item"[^>]*>([\s\S]*?)<\/li>/g)].map((m) => {
       const time = m[1].match(/<time datetime="([^"]+)"[^>]*>([^<]*)<\/time>/);
       if (time && /^\d{4}-\d{2}-\d{2}$/.test(time[1]) && squeeze(time[2]) !== writtenDate(time[1])) fails.push(`${name}: the event of ${writtenDate(time[1])} is shown as "${squeeze(time[2])}"`);
@@ -188,12 +193,15 @@ export function checkProfilePage(name, html, profile, kind) {
     fails.push(...checkEvents(name, items, profile));
   }
 
+  // The withdrawn words are forbidden in the whole file, comments and code included.
+  fails.push(...withdrawn(name, [squeeze(entities(html)), text(html)]));
+
   // Everything else on the page.
   fails.push(...drift(name, [squeeze(entities(copy)), text(copy)], profile));
   return [...new Set(fails)];
 }
 
-// The profile README: its opening, the year, the two decided sentences and the events of "## Recent".
+// The profile README: its opening, the year, the leading sentence and the events of "## Recent".
 export function checkProfileReadme(name, readme, profile) {
   const fails = [];
   const md = readme.replace(/\r\n/g, '\n');
@@ -202,7 +210,6 @@ export function checkProfileReadme(name, readme, profile) {
   if (!opening.startsWith(profile.title)) fails.push(`${name}: the opening does not start with "${profile.title}": "${opening.slice(0, 60)}..."`);
   if (![...s.matchAll(YEAR_RE)].some((m) => Number(m[1]) === profile.founded)) fails.push(`${name}: does not say the company was founded in ${profile.founded}`);
   if (!s.includes(profile.leading)) fails.push(`${name}: the leading sentence is missing: "${profile.leading.slice(0, 60)}..."`);
-  if (!s.includes(profile.core)) fails.push(`${name}: the core sentence is missing: "${profile.core.slice(0, 60)}..."`);
   const recent = (md.split(/^## Recent[ \t]*$/m)[1] || '').split(/^## /m)[0];
   const items = [...recent.matchAll(/^- (.+)$/gm)].map((m) => {
     const d = m[1].match(/^(\d{1,2}) ([A-Z][a-z]{2}) (\d{4}):/);
@@ -212,6 +219,7 @@ export function checkProfileReadme(name, readme, profile) {
   fails.push(...checkEvents(name, items, profile));
   // Line by line, so that "Founder ..." opening a paragraph is seen as an opening.
   for (const line of md.split('\n')) fails.push(...drift(name, [line], profile));
+  fails.push(...withdrawn(name, [s]));
   return [...new Set(fails)];
 }
 
@@ -224,7 +232,6 @@ export function profileSelfTest() {
   const profile = {
     name: 'Petri Korhonen', title: 'Full-stack AI Developer', founded: 2025,
     leading: 'I build AI systems end to end and lead the work around them: people, agents and decisions in one place.',
-    core: 'None of it is improvised: the work runs inside a system that records every decision and every change, and that system is developed along with the products.',
     checked: 'self-test',
     events: [
       { date: '2026-11-29', name: 'CASSINI Hackathon', subject: 'GridGuard', result: 'second place' },
@@ -242,9 +249,12 @@ export function profileSelfTest() {
     ['placing', (s) => wrongPlacings(s, profile),
       ['first place at the CASSINI Hackathon', 'CASSINI Hackathon: third of fifteen', 'second place at the AMD Developer Hackathon'],
       ['GridGuard, second place at the CASSINI Hackathon', 'the league table with SF3D in third place worldwide', 'ours was placed first', 'first of the teams on the challenge', 'the first 7 GHz processor', 'a second opinion']],
-    ['sentence', (s) => brokenSentences(s, profile),
-      ['None of it is improvised: the work runs inside a system that logs everything.', 'I build AI systems end to end and manage the work.', 'I build AI systems end to end and lead the work around them: MasterForge and more.'],
-      [`Text before. ${profile.core} Text after.`, profile.leading, 'I build AI systems end to end and lead the work around them. 20 years in clinics.', 'I build it.']],
+    ['leading sentence', (s) => brokenLeading(s, profile),
+      ['I build AI systems end to end and manage the work.', 'I build AI systems end to end and lead the work around them: MasterForge and more.'],
+      [`Text before. ${profile.leading} Text after.`, profile.leading, 'I build AI systems end to end and lead the work around them. 20 years in clinics.', 'I build it.']],
+    ['withdrawn words', withdrawnWords,
+      ['None of it is improvised: the work runs', 'And none of it is improvised.', 'NONE OF IT IS IMPROVISED'],
+      ['None of it is stored', 'an improvised fix', 'The work runs inside a system']],
   ];
   for (const [what, guard, mustHit, mustMiss] of guards) {
     for (const s of mustHit) if (guard(s).length === 0) broken.push(`profile ${what} guard broken: it does not catch "${s}"`);
@@ -253,11 +263,11 @@ export function profileSelfTest() {
 
   const graph = (org, person) => `<script type="application/ld+json">${JSON.stringify({ '@graph': [{ '@type': 'Organization', ...org }, { '@type': 'Person', name: 'Petri Korhonen', ...person }] })}</script>`;
   const item = (iso, shown, body) => `<li class="tl-item"><time datetime="${iso}">${shown}</time><article><h3>${body}</h3></article></li>`;
-  const front = `<head><title>T</title>${graph({ foundingDate: '2025' }, { jobTitle: 'Full-stack AI Developer', description: profile.core, award: ['GridGuard, second place at the CASSINI Hackathon'] })}<style>.est{}</style></head>
+  const front = `<head><title>T</title>${graph({ foundingDate: '2025' }, { jobTitle: 'Full-stack AI Developer', description: profile.leading, award: ['GridGuard, second place at the CASSINI Hackathon'] })}<style>.est{}</style></head>
 <body><div class="kicker" data-reveal>Sunrise Software · Est. 2025</div><div><b>Full-stack AI Developer</b>Petri Korhonen</div><ol>${item('2026-11-29', '29 Nov 2026', 'GridGuard, second place at the CASSINI Hackathon in Finland')}${item('2026-10-18', '18 Oct 2026', 'As Prescribed, for the AMD Developer Hackathon')}</ol>
 <div class="foot"><span>Sunrise Software Oy</span><span>Est. 2025</span></div></body>`;
   const sub = '<body><h1>A page</h1><div class="foot"><span>Sunrise Software Oy</span><span>Est. 2025</span></div></body>';
-  const readme = `![Petri Korhonen, Full-stack AI Developer: I build AI systems end to end and lead the work around them.](banner.svg)\n\n# Petri Korhonen\n\nFull-stack AI Developer in Tampere. ${profile.leading} The company I founded in 2025.\n\n${profile.core}\n\n## Recent\n\n- 29 Nov 2026: second place at the 12th CASSINI Hackathon with GridGuard.\n- 18 Oct 2026: As Prescribed, for the AMD Developer Hackathon.\n\n## Contact\n\n- mail\n`;
+  const readme = `![Petri Korhonen, Full-stack AI Developer: I build AI systems end to end and lead the work around them.](banner.svg)\n\n# Petri Korhonen\n\nFull-stack AI Developer in Tampere. ${profile.leading} The company I founded in 2025.\n\n## Recent\n\n- 29 Nov 2026: second place at the 12th CASSINI Hackathon with GridGuard.\n- 18 Oct 2026: As Prescribed, for the AMD Developer Hackathon.\n\n## Contact\n\n- mail\n`;
   const page = (kind) => (html) => checkProfilePage('page', html, profile, kind);
   const md = (s) => checkProfileReadme('README', s, profile);
   // [what, check, a good text, what to replace, with what, the words the one failure must carry]
@@ -281,7 +291,9 @@ export function profileSelfTest() {
     ['no jobTitle', page('front'), front, '"jobTitle"', '"x"', 'no Person named Petri Korhonen with a jobTitle'],
     ['Founder as the label', page('front'), front, '<b>Full-stack AI Developer</b>', '<b>Founder</b>', 'a title other than'],
     ['another title in an attribute', page('sub'), sub, '<h1>', '<img alt="Petri Korhonen, AI Developer"><h1>', 'a title other than'],
-    ['no core sentence', page('front'), front, `"description":${JSON.stringify(profile.core)}`, '"description":"x"', 'the core sentence is nowhere'],
+    ['withdrawn words in the structured data', page('front'), front, profile.leading, 'None of it is improvised.', 'a withdrawn sentence'],
+    ['withdrawn words in a comment', page('sub'), sub, '<h1>', '<!-- None of it is improvised --><h1>', 'a withdrawn sentence'],
+    ['withdrawn words split by a tag on a sub-page', page('sub'), sub, 'A page', 'None of it <b>is improvised</b>', 'a withdrawn sentence'],
     ['an award for an event without a placing', page('front'), front, '"GridGuard, second place at the CASSINI Hackathon"', '"As Prescribed, AMD Developer Hackathon"', "award \"As Prescribed"],
     ['a wrong placing on a sub-page', page('sub'), sub, 'A page', 'First place at the CASSINI Hackathon', 'a placing the event'],
     ['an event without a fact', page('front'), front, '</ol>', `${item('2026-12-01', '1 Dec 2026', 'Another')}</ol>`, 'has no fact'],
@@ -292,7 +304,7 @@ export function profileSelfTest() {
     ['another title opening the README', md, readme, 'Full-stack AI Developer in Tampere.', 'Builder in Tampere.', 'the opening does not start with'],
     ['the old year in the README', md, readme, 'founded in 2025', 'founded in 2024', 'a founding year other than 2025', 'does not say the company was founded in 2025'],
     ['no leading sentence in the README', md, readme, profile.leading, 'I lead.', 'the leading sentence is missing'],
-    ['no core sentence in the README', md, readme, profile.core, 'x', 'the core sentence is missing'],
+    ['withdrawn words in the README, broken over two lines', md, readme, '## Contact', 'None of it\nis improvised.\n\n## Contact', 'a withdrawn sentence'],
     ['a README event without its placing', md, readme, 'second place at', 'at', 'does not say "second place"'],
     ['a README without the Recent section', md, readme, '## Recent', '## News', 'no dated events were found'],
   ];
@@ -312,7 +324,7 @@ export function profileSelfTest() {
 
   if (validateProfile(profile).length) broken.push(`profile validation broken: it rejects a good block (${validateProfile(profile).join('; ')})`);
   if (validateProfile(undefined).length !== 1) broken.push('profile validation broken: it accepts facts without a profile block');
-  const bad = { ...profile, founded: '2025', core: '', events: [{ date: '29 Nov 2026', name: 'X', subject: 'Y', result: 'won' }] };
+  const bad = { ...profile, founded: '2025', leading: '', events: [{ date: '29 Nov 2026', name: 'X', subject: 'Y', result: 'won' }] };
   if (validateProfile(bad).length !== 4) broken.push(`profile validation broken: expected 4 errors, got ${validateProfile(bad).length} (${validateProfile(bad).join('; ')})`);
   return broken;
 }
