@@ -37,5 +37,6 @@ decision). A decision is never deleted: a wrong one is superseded and the file s
 | [adr.sws.025](adr.sws.025.md) | The typefaces are served from the site itself | accepted |
 | [adr.sws.026](adr.sws.026.md) | The page is a story scrolled through: glass, a product stage, a carousel and a timeline | accepted 6.12.2026, not built |
 | [adr.sws.027](adr.sws.027.md) | The public profile carries one title, one founding year and one core sentence | accepted 28.12.2026, amended 29.12.2026 (the core sentence withdrawn); on GitHub, and on the page since round BO |
-| [adr.sws.028](adr.sws.028.md) | The profile facts live in one block and are guarded on every page | proposed 29.12.2026 |
-| [adr.sws.029](adr.sws.029.md) | The public texts follow the shared glossary, and a phrase guard watches them | proposed 29.12.2026 |
+| [adr.sws.028](adr.sws.028.md) | The profile facts live in one block and are guarded on every page | accepted 29.12.2026 |
+| [adr.sws.029](adr.sws.029.md) | The public texts follow the shared glossary, and a phrase guard watches them | accepted 29.12.2026 |
+| [adr.sws.030](adr.sws.030.md) | A card site kept in another repository has its facts and its check here | accepted 29.12.2026 |

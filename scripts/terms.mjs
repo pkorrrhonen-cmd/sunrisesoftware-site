@@ -1,6 +1,6 @@
-// The shared glossary's phrase guard (adr.sws.029, proposed): expressions the public texts do not use, each
+// The shared glossary's phrase guard (adr.sws.029): expressions the public texts do not use, each
 // with the glossary's own term. check-site.mjs runs it over every page, the captions, docs/facts.json and,
-// with --readme, the profile README.
+// with --readme and --cards, the profile README and the English card sites. A finding fails the check.
 //
 // The glossary is Atlas's: the artifact GUIDE-ATLAS-ALAN-TERMIT. This file holds only the expressions a
 // machine can tell apart, never the table or its definitions. A bare word is not forbidden, because "value",
@@ -9,16 +9,20 @@
 // and whether a word is used in the right meaning, stays a reader's work.
 //
 // Alone:  node scripts/terms.mjs --self-test
-//         node scripts/terms.mjs <file> [<file> ...]     lists what it finds in any text, a draft too
+//         node scripts/terms.mjs <file> [<file> ...]     lists what it finds in any text, a draft too, and exits
+//                                                        with 1 when it finds something
 
 import { readFileSync } from 'node:fs';
 
 // The version the expressions below were read from. The newest one is read from Atlas by the slug.
 export const GLOSSARY = { slug: 'GUIDE-ATLAS-ALAN-TERMIT', version: 4, read: '2026-12-29' };
 
-// false: findings are printed and never change the exit code. It turns true when adr.sws.029 is accepted and
-// the texts are corrected.
-export const TERMS_FAIL = false;
+// true: a finding fails check-site and CI (adr.sws.029, accepted 29.12.2026). With false they would only be
+// printed; check-site tries the step on every run and fails when a finding does not (section 9b there).
+export const TERMS_FAIL = true;
+
+// The step between a finding and the exit code, one place for check-site and its own test of it.
+export const failTerms = (finds, fail) => { if (TERMS_FAIL) finds.forEach((f) => fail(f)); };
 
 // Between two words: any space, line break or hyphen. Between a word and its s: any apostrophe.
 const phrase = (source) => new RegExp(String.raw`\b(?:${source.replaceAll(' ', String.raw`[\s-]+`).replaceAll("'", "(?:'|\u2019|&rsquo;|&#39;)")})\b`, 'gi');
@@ -159,6 +163,7 @@ if (process.argv[1] && process.argv[1].endsWith('terms.mjs')) {
   for (const file of files) {
     const found = checkTerms(file.replaceAll('\\', '/'), readFileSync(file, 'utf8'));
     for (const f of found) console.log(sayTerm(file, f));
+    failTerms(found, () => { process.exitCode = 1; });
     console.log(`${file}: ${found.length} finding(s)`);
   }
 }

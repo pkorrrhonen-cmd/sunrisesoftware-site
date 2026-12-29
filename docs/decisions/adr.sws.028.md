@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| Status | proposed (session 16, 29.12.2026; waits for Petri) |
+| Status | accepted (Petri, 29.12.2026, session 16, decision box) |
 | Date | 2026-12-29 |
-| Decided by | not decided |
+| Decided by | Petri Korhonen |
 | Links | sws.site; the profile README (`pkorrrhonen-cmd/pkorrrhonen-cmd`) |
 | Builds on | adr.sws.014 (one source for the shared product facts), adr.sws.027 (the title, the year, the leading sentence) |
 
@@ -54,6 +54,6 @@ On 29.12.2026 the site still says 2024 in the kicker, in the footer of all five 
 - A fact changes in one place, and CI names every page that still says the old one.
 - A new page, such as a blog, is checked from the day the sitemap names it: its footer needs the year.
 - A new event goes into `docs/facts.json` in the same pull request as its entry in section 04, and then into the README.
-- `check-site` fails on today's pages, by intent, until round BO is applied (`docs/design/profile-site.md`). The guard
-  and the corrected pages therefore reach `main` in one pull request, or the guard after the pages.
+- `check-site` failed on the pages of that morning, by intent, until round BO was applied (`docs/design/profile-site.md`).
+  The guard and the corrected pages reached `main` in one pull request (PR #59, 29.12.2026).
 - If round BO chooses a kicker or a footer without the year, the check for that place changes with it.
