@@ -47,6 +47,13 @@ Tuotanto luettu kolmen minuutin sisällä: viisi live-sivua eroavat mainista vai
 Profiilin README:n tuotetaulukko kirjoitettiin heti perään `docs/facts.json`:sta ja vietiin (profiilin commit
 `3d00e62`); `check-site --readme` menee läpi sitä vasten.
 
+**Päätetty viennin jälkeen (laatikot):** adr.sws.028 ja adr.sws.029 hyväksytty, ja sanavahti kaataa nyt tarkistuksen
+(osoitettu kopiolla: kielletty ilmaus huonesivulla antaa paluuarvon 1). innovasystems.fi tuotiin hallintaan Petrin
+valitsemassa muodossa (adr.sws.030): lähde pysyy omassa repossaan, faktat ovat `docs/facts.json`:n lohkossa `cards` ja
+tarkistus `scripts/cards.mjs` ajetaan lipulla `--cards` sessiorutiinissa, ei CI:ssä. Kierroksesta BQ päätettiin BQ.1
+(Luviamon julkaisija on Innovasystems Oy) ja BQ.7 (tekoälyrobottien esto pois kortilta). Blogin kierros BP päätettiin
+yhtä kohtaa vaille, mitään ei rakennettu: ensimmäiset neljä kirjoitusta ovat Atlas-sarjan aiheet 1, 2, 3 ja 8.
+
 **Ei tarkistettu:** alasivut selaimessa pääsession omin silmin (sivukaista katsoi ne); sanaston muistista kirjatut
 lähdeviitteet; se, miltä uusi jakokuva näyttää palveluissa, jotka ovat tallentaneet vanhan.
 
