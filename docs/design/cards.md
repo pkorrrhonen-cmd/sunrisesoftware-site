@@ -301,3 +301,17 @@ stands there against the facts.
 - `/sitemap.xml` answers as XML, and `/favicon.ico` as an image
 
 `ai_crawlers` is a separate matter: it follows Petri's change in Cloudflare (BQ.7), not this deploy.
+
+## After the card's deploy (29.12.2026)
+
+A session in the card's repository made BQ.3, BQ.5 and BQ.6 and deployed the card on Petri's word (that repository's pull
+request 1026). Read from the live card afterwards by this repository's session:
+
+- both pages carry the Organization block, and Petri's founder entry has `"@id": "https://sunrisesoftware.app/#petri"` and the `url`
+- `/keksitty-osoite-tarkistus` and `/en/ei-ole-olemassa` answer 404 with the card's own page and its decided words
+- `/sitemap.xml` answers as `application/xml`, `/favicon.ico` as `image/vnd.microsoft.icon`
+- `docs/facts.json`: `structured_data` of the English page is `true`, and `check-site --cards` passes
+
+Open, found by that session: Cloudflare's e-mail protection rewrites the card's three visible addresses, and the card's content
+security policy blocks the script that restores them, so a visitor sees a placeholder where an address should be. It is a setting
+of the zone in Cloudflare. BQ.7, the block on AI crawlers, is still on.
