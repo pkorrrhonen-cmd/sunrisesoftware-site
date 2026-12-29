@@ -311,16 +311,17 @@ Numbers, dates and names are the same in the current and the proposed text.
 
 The room texts were decided on 13.11.2026 (rounds K to O), before the glossary. Each item says what changes in them.
 
-**Two things in the glossary need an answer before its words go to a page:**
+**Two things about the glossary to know before its words go to a page:**
 
 - **What the score is.** The glossary's row "score and bar" says `The judges' score for the room's choice`. The page's 0.15
   is not that. It is the weakest support: the lower of the two participants' own final weights, 0.45 from Claude and 0.15
   from GPT (SF3D AI Lab `origin/main`, `site/content/13-the-room-that-disagreed.md`; `docs/SEED-v5.3.0.md:189` says the
   same). The judge models score the arguments, which is another number. BO.24 therefore says on the page what the score is.
   The glossary's row should be corrected in Atlas; this repository cannot do it.
-- **"Control plane".** The glossary describes Atlas with these words. The site took them off on 18.9.2026
-  (`docs/LESSONS.md`, the entry "suositus ei ole päätös ennen kuin se on luettu ääneen"; `docs/design/copy-v3.md:69`). See
-  BO.31.
+- **"Control plane" is decided.** Petri, 29.12.2026 (round LI.3): Atlas is introduced on every surface as a control plane,
+  the glossary's row. The site took these words off on 18.9.2026 (`docs/LESSONS.md:674`, `docs/design/copy-v3.md:69`), so
+  both records get a note in the same change (BO.32), or a later session takes the words off again. The places are BO.22
+  (the lede), BO.31 and BO.33.
 
 ### BO.21 The page's description
 
@@ -346,11 +347,12 @@ The room texts were decided on 13.11.2026 (rounds K to O), before the glossary. 
   the list of words not used in public: panel as a name.
 - **What the answer changes:** the first paragraph of the page, and the only place where a decision room is defined.
 - **Proposals:**
-  - **A (recommended):** `When I have to decide how a feature or a part of my software is built, and the choice would be hard to undo, I ask a decision room: a structured debate between AI models from different model families about the decision I have made, scored by judge models. Two participant models get the facts and the options, but never my choice. Each seals its first vote before it reads the other's, they argue in rounds, and two judge models score the arguments. If the room disagrees with me, the decision comes back with its reasons, and I decide again. The rooms are part of Atlas, the shared record of everything I build.`
+  - **A (recommended):** `When I have to decide how a feature or a part of my software is built, and the choice would be hard to undo, I ask a decision room: a structured debate between AI models from different model families about the decision I have made, scored by judge models. Two participant models get the facts and the options, but never my choice. Each seals its first vote before it reads the other's, they argue in rounds, and two judge models score the arguments. If the room disagrees with me, the decision comes back with its reasons, and I decide again. The rooms are part of Atlas, the control plane and shared record of everything I build.`
     Stays: the order of the story and every fact. Goes: `my judging panel`, and the sentence that renamed the panel a room.
-  - **B:** `When I have to decide how a feature or a part of my software is built, and the choice would be hard to undo, I ask a decision room, a panel of AI models from two different model families that debates the decision and is scored by judge models. The two participant models get the facts and the options, but never my choice. Each seals its first vote before it reads the other's, they argue in rounds, and two judge models score the arguments. If the room disagrees with me, the decision comes back with its reasons, and I decide again. The rooms are part of Atlas, the shared record of everything I build.`
+  - **B:** `When I have to decide how a feature or a part of my software is built, and the choice would be hard to undo, I ask a decision room, a panel of AI models from two different model families that debates the decision and is scored by judge models. The two participant models get the facts and the options, but never my choice. Each seals its first vote before it reads the other's, they argue in rounds, and two judge models score the arguments. If the room disagrees with me, the decision comes back with its reasons, and I decide again. The rooms are part of Atlas, the control plane and shared record of everything I build.`
     Keeps `a panel of AI models` from the heading, which the glossary allows inside the definition.
-- `The shared record of everything I build` is one of the descriptions in BO.31 and follows its answer.
+- The last sentence introduces Atlas on this page: before it only the name stands, in the title and the subject mark. In
+  both proposals it says `control plane` (round LI.3); `shared record of everything I build` stays beside it, as today.
 
 ### BO.23 "How a room is built", the first paragraph
 
@@ -443,37 +445,71 @@ The room texts were decided on 13.11.2026 (rounds K to O), before the glossary. 
   - **A (recommended):** `Every repo carries a SEED (its project brief), a session changelog, machine-readable build info, lessons and decision records. Atlas mirrors them; the repo is the truth.`
   - **B:** as it is.
 
-### BO.31 What Atlas is called: the places, no proposal
+### BO.31 The Atlas plate on the front page
 
-Petri chooses one description; it is not proposed here. These are the places it would reach:
+- **Where:** `index.html:813`, the tagline under the name: the first text on the front page that says what Atlas is
+- **Now:** `The backbone of the work: every project, every partner and every decision in one place, so nothing drifts from what matters.`
+- **Glossary:** the proper name Atlas; decided in round LI.3.
+- **What the answer changes:** where the front page introduces Atlas, and whether the fact in `docs/facts.json:60` and the
+  README's product table change with it.
+- **Proposals:**
+  - **A (recommended):** `The control plane of the work: every project, every partner and every decision in one place, so nothing drifts from what matters.`
+    One expression changes, and the introduction is the first thing read after the name. `docs/facts.json:60` holds the
+    same sentence. It can stay, because the README introduces Atlas before its table and `check-site` does not compare
+    this sentence; if it changes, the README's table is written again and pushed.
+  - **B:** the tagline as it is, and the text under it (`index.html:814`) opens `Atlas is the control plane I built to run the work.`
+    in place of `Atlas is how the work is run.` The README's words, but the reader meets `backbone` first.
 
-| Where | Now |
-|---|---|
-| `index.html:813`, the plate's tagline | `The backbone of the work: every project, every partner and every decision in one place, so nothing drifts from what matters.` |
-| `index.html:814`, the plate's text | `Atlas is how the work is run.` and `It is also the library and the second memory: everything built, with the reasons behind it, kept beside the code.` |
-| `index.html:808`, a chip on the plate | `The library of everything built` |
-| `index.html:803`, the video's label | `every AI session forgets when it closes, so I built a notebook they all share.` The label repeats what the video says, so it changes with the video and not before it |
-| `rooms/index.html:234`, the lede | `the shared record of everything I build` |
-| `docs/facts.json:60`, and from it the profile README's row (`README.md:54` there) | the plate's tagline, word for word |
-| the profile README as pushed (`e286304`), `README.md:7` and `README.md:13` there | `a platform I built for this purpose` and `a workspace I built for it` |
+The other places on the pages that speak of Atlas:
 
-- **What the answer changes:** all of the above, `docs/design/copy-v3.md:101` and `docs/design/copy-v4-pages.md:348`. The
-  fact and the plate change together. If the chosen description has the words `control plane`, the lesson of 18.9.2026 is
-  amended in the same change, or the next session takes them off again.
+| Where | Now | Change |
+|---|---|---|
+| `index.html:814`, the plate's text | `Atlas is how the work is run.` and `It is also the library and the second memory: everything built, with the reasons behind it, kept beside the code.` | none with A: they go on from the tagline, which has introduced it |
+| `index.html:808`, a chip on the plate | `The library of everything built` | none: one of three chips on what it holds, not an introduction |
+| `index.html:804`, the video's caption | `Why I built Atlas · 1 min` | none: the video's title |
+| `index.html:803`, the video's label | see BO.33 | BO.33 |
+| `index.html:1091` and `index.html:1093`, section 05 | `committed drift and render baselines in Atlas` and `Atlas mirrors them; the repo is the truth.` | none: introduced earlier on the page |
+| `index.html:8` and `index.html:14`, the descriptions | `MasterForge, Luviamo, Somnus, Atlas and more.` | none: a list of names. They change by BO.8 |
+| The front page's structured data | Atlas is not in it | none (adr.sws.019: no entity for it) |
+| `rooms/index.html:7`, `:13`, `:18`, `:21`, `:24`, `:41`, `:232`, the titles, alt texts and subject mark | `Atlas decision rooms` and `Atlas · decision rooms` | none: the name only, no description |
+| `rooms/index.html:8`, `:14`, `:22`, `:42`, `:52`, the descriptions | Atlas is not named | none |
+| `/hometeam/`, `/silent-context/`, `/reviewglass/`, `404.html` | Atlas is not named | none |
 
 ### BO.32 The documents behind the room texts
 
 - **Where:** `docs/design/copy-v4-pages.md`, rows R.2, R.6, R.8 to R.11 and R.14; `docs/design/copy-v3.md:198` (BO.30);
-  `docs/SEED-v5.3.0.md:184`, `docs/SEED-v5.3.0.md:186`, `docs/SEED-v5.3.0.md:189` (`seats`, `the room's value`)
+  `docs/SEED-v5.3.0.md:184`, `docs/SEED-v5.3.0.md:186`, `docs/SEED-v5.3.0.md:189` (`seats`, `the room's value`);
+  for `control plane`: `docs/design/copy-v3.md:69` (a note) and `docs/design/copy-v3.md:101` (or `:102` with BO.31 B),
+  `docs/design/copy-v4-pages.md:1316` (BO.33), and `docs/LESSONS.md:674`, where the note says that round LI.3 changed the
+  word
 - **What the answer changes:** the record. No question of its own: each row follows its item above.
 
-### Outside the pages
+### BO.33 The Atlas video's label
 
-The profile README as pushed (`e286304`, 29.12.2026) has two expressions the glossary replaces. Both were being corrected in
-its own repository while this list was written, so they get no proposals here:
+- **Where:** `index.html:803` (`aria-label`)
+- **Now:** `Atlas in about a minute: every AI session forgets when it closes, so I built a notebook they all share. A partner and I each have our own AI, and both write to the same place. Click to play with sound.`
+- **Glossary:** the proper name Atlas; the README (`40ac5bd`) says `their own LLM agents` of the same thing.
+- **What the answer changes:** what a screen reader's user hears first about Atlas: the label comes before the plate's name
+  and tagline. A label describes the video and is not its transcript, so it may introduce Atlas in words the narration does
+  not have. The narration says `notebook` and `our own AI`, and it does not change.
+- **Proposals:**
+  - **A (recommended):** `Atlas, the control plane I built for my projects, in about a minute: every AI session forgets when it closes, so I built a notebook they all share. A partner and I each have our own LLM agents, and all of them write to the same place. Click to play with sound.`
+    `Notebook` stays, as the video's own picture of it. `Both` becomes `all of them`, because the agents are now many.
+  - **B:** `Atlas, the control plane I built for my projects, in about a minute: every AI session forgets when it closes, so I built a notebook they all share. A partner and I each have our own AI, and both write to the same place. Click to play with sound.`
+    Only the introduction is new; the partner's sentence stays in the video's words.
 
-- `README.md:17`: `one team room in Atlas`; the glossary's term is `team workspace`.
-- `README.md:19`: `a room of models from two vendors`; the glossary's term is `decision room`, defined at its first use.
+### The README's agreed wordings, looked for on the pages
+
+The profile README at `40ac5bd` (pushed 29.12.2026) follows the glossary. Its agreed wordings against the five pages:
+
+| The README's wording | On the pages |
+|---|---|
+| `team workspace` | the subject is not on any page |
+| `models from two model families` | no page speaks of models by their `vendor` (the word stands only on Salpa Defence's card, `index.html:935` and `:936`, for the supplier); the rooms page says `two model families`, `two different model families` and `two families` |
+| `a tamper-evident log: a Merkle tree, timestamped by three independent timestamp authorities` | the subject is not on any page. `Every room leaves a record` (`rooms/index.html:263`) is about the rooms' own records, and says nothing of a log |
+| `a one-file independent verifier` | the subject is not on any page |
+| `a model from another model family that sees only the evidence` | the subject is not on any page; `I read, decide and merge` (`index.html:1090`) is about pull requests |
+| `their own LLM agents` | one place, in other words: BO.33 |
 
 ---
 
@@ -499,7 +535,7 @@ its own repository while this list was written, so they get no proposals here:
 
 BO.1 to BO.4 are applied without a question. Then four at a time: BO.5 to BO.8, BO.9 to BO.12, BO.13 to BO.16, and
 BO.17 to BO.19 (its third line). BO.20 follows from the others. The glossary: BO.21, BO.22, BO.24 and BO.29, then BO.26 to
-BO.28 and BO.30. BO.23 and BO.25 have one proposal each and follow BO.21; BO.31 waits for the description; BO.32 follows.
+BO.28 and BO.30. BO.23 and BO.25 have one proposal each and follow BO.21. Atlas: BO.31 and BO.33. BO.32 follows from the others.
 
 ## Decisions
 
