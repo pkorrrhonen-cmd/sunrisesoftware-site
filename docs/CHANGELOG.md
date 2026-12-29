@@ -41,6 +41,10 @@ minuutin sisällä luettu: etusivu, `/blog/` ja `/blog/what-atlas-is/` eroavat p
 Markdown-kopio, syöte, `llms.txt`, `sitemap.xml` ja `robots.txt` ovat samat kuin päähaarassa; kopio vastaa tyypillä
 `text/markdown` ja canonical-otsakkeella; julkaistuilla sivuilla ei ole `noindex`-otsaketta.
 
+**Sessio suljettu 29.12.2026:** kuusi ehdotusta Atlaksen ehdotuskanavaan (adr.sws.027 muutettuna, 028, 029, 030, 031 ja
+adr.sws.019:n kaksi muutosta; tunnisteet `BUILD_INFO.json`:ssa), lopetuspaketti `SW-SIVUSTO-KETJUNVAIHTO-16` ja
+tilapeili v63. Moduulien ja järjestelmän kuvauksen päivitystä ei lähetetty, koska mallin nykyisiä kenttiä ei luettu.
+
 **Auki:** päätöshuonekirjoitus odottaa Petrin kolmea vastausta; sanaston kolme riviä Atlaksessa (score, SEED, control
 plane); Search Console ja Bing Webmaster Tools. Opit: `LESSONS.md`, kaksi kirjausta lisää 29.12.2026.
 

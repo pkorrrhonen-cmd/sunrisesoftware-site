@@ -249,7 +249,7 @@
       "Atlas board card Virustutka · v0.24 (now autumn season)"
     ]
   },
-  "atlas_status": "sw-sivusto.STATUS v59 (6.12.2026) read on 28.12.2026 through the OAuth connector; v60 is written at the close of session 15, once this record is in main. Before that: sw-sivusto.STATUS v58, 2026-12-06, through the OAuth connector: session 14, V7 complete and live with the §04 timeline (PR #55), on top of v57 (the wordings of §03, PR #53)",
+  "atlas_status": "sw-sivusto.STATUS v63 written at the close of session 16 (29.12.2026) through the OAuth connector, on top of v61 (the afternoon) and v62 (the blog live); the closing package is the artifact SW-SIVUSTO-KETJUNVAIHTO-16. Before that: v60 at the close of session 15, and sw-sivusto.STATUS v59 (6.12.2026) read on 28.12.2026 through the OAuth connector; v60 is written at the close of session 15, once this record is in main. Before that: sw-sivusto.STATUS v58, 2026-12-06, through the OAuth connector: session 14, V7 complete and live with the §04 timeline (PR #55), on top of v57 (the wordings of §03, PR #53)",
   "atlas_proposals_2026_11_15": {
     "read": "model sw-sivusto 15.11.2026: decisions adr.sws.001 and 002, modules sws.site and sws.deployment; no sws proposal in the channel (82 rows)",
     "creates": {
@@ -311,6 +311,7 @@
     "approved": "all six approved by Petri on 18.11.2026 13:14:13Z to 13:14:29Z (read with atlas_get_proposal the same hour)",
     "updates_18_11": "adr.sws.012 prop_0d6a4a63293141c9 (after its create prop_e3326417a5ba4383 and adr.sws.025's create), adr.sws.001 prop_6e566ec2f93d4258 (after adr.sws.025's create): the amendment by adr.sws.025 that PR #39 recorded in both files; pending"
   },
+  "atlas_proposals_2026_12_29": {"read":"atlas_list_proposals (pending) on 29.12.2026: one row for sw-sivusto, prop_b24f3a9a06b147c5 of 28.12.2026, the create of adr.sws.027, whose rationale still carries the sentence withdrawn on 29.12.2026","creates":{"adr.sws.027 (as amended 29.12.2026; replaces prop_b24f3a9a06b147c5, which is to be rejected)":"prop_71c21a578195416e","adr.sws.028":"prop_0d9cbb2b65e74e15","adr.sws.029":"prop_c47e0ae845f0434b","adr.sws.030":"prop_61a8554790314cae","adr.sws.031":"prop_33e1d9bfbe1b44b3"},"updates":{"adr.sws.019 (the two amendments of 29.12.2026: a product's publisher, the blog's BlogPosting)":"prop_d76bed641bd4411a"},"apply_order":"the creates in their number order, each after the ones it builds on; the update of adr.sws.019 in any order","status":"all six pending on 29.12.2026 (sent 18:08:41Z to 18:08:46Z, author code); Petri approves them in the viewer","source":"the decision files on main 3d8c6f9","not_sent":"an update of the module sws.site (the blog, seven pages), of sws.checks (the profile, phrase, card and blog guards) and of the system's description: the model's present fields were not read in this session, so nothing was written over them. The three proposals of 6.12.2026 are still pending."},
   "atlas_proposals_2026_12_06": {
     "read": "model sw-sivusto 6.12.2026 (atlas_get_system): the V6 description, the stack with self-hosted-fonts, modules sws.site, sws.deployment, sws.checks and sws.mockups; atlas_get_proposal read adr.sws.025's create and the two updates of 18.11.2026 as promoted (decided 22.11.2026 18:37:58Z to 18:38:04Z)",
     "creates": {
