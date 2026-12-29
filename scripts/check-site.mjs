@@ -1,11 +1,13 @@
 // Dependency-free checks for the static site. Run: node scripts/check-site.mjs [--links] [--readme <path>]
 // CI runs it without --links (no network in the gate); --links HEAD-checks every external URL.
-// --readme <path> also compares the profile README's product table with docs/facts.json (adr.sws.014).
+// --readme <path> also compares the profile README with docs/facts.json: its product table (adr.sws.014)
+// and its title, founding year, sentences and events (adr.sws.028).
 // Every page the sitemap names is checked: the front page and each sub-page (the SEED, section 5.8).
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadFacts, validateFacts, checkPages, selfTest, renderReadmeBlock, readmeBlock } from './facts.mjs';
+import { validateProfile, checkProfilePage, checkProfileReadme, profileSelfTest } from './profile.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://sunrisesoftware.app';
@@ -207,6 +209,20 @@ const subpages = Object.fromEntries(pages
 const factCheck = checkPages(facts, readFileSync(resolve(root, 'index.html'), 'utf8'), subpages);
 for (const f of factCheck.fails) fail(f);
 
+// 9a. The profile facts (adr.sws.028): the title, the founding year, the core sentence and the dated events
+// on every page against the "profile" block of docs/facts.json. Its failures begin with "profile:". The
+// self-test runs first (profile.mjs), and nothing is checked against a block that is not whole.
+for (const b of profileSelfTest()) fail(b);
+const profileErrors = validateProfile(facts.profile);
+for (const e of profileErrors) fail(e);
+if (profileErrors.length === 0) {
+  const surfaces = pages.filter((p) => existsSync(resolve(root, p.file))).map((p) => [p.file, p.file === 'index.html' ? 'front' : 'sub']);
+  if (existsSync(resolve(root, '404.html'))) surfaces.push(['404.html', 'bare']);
+  for (const [file, kind] of surfaces) {
+    for (const f of checkProfilePage(file, readFileSync(resolve(root, file), 'utf8'), facts.profile, kind)) fail(`profile: ${f}`);
+  }
+}
+
 // 9b. Optional: the profile README's generated product table equals what readme-facts.mjs would
 // write, and the README carries none of the forbidden strings. Not run in CI (the README is in
 // another repository); the session routine runs it against the profile checkout.
@@ -224,6 +240,7 @@ if (readmeAt > 0) {
     }
     for (const s of forbidden) if (readme.toLowerCase().includes(s.toLowerCase())) fail(`forbidden string in ${path}: "${s}"`);
     if (/—/.test(readme)) fail(`em dash in ${path}`);
+    if (profileErrors.length === 0) for (const f of checkProfileReadme(path, readme, facts.profile)) fail(`profile: ${f}`);
     readmeChecked = path;
   }
 }
@@ -260,3 +277,4 @@ if (failures.length) {
 }
 console.log(`${pages.length} page(s) ok (${pages.map((p) => p.path).join(', ')}): ${localCount} local files, revision ${buildInfo.updated}, version ${buildInfo.version}`);
 console.log(`facts ok: ${facts.groups.reduce((n, g) => n + g.products.length, 0)} products against docs/facts.json (checked ${facts.checked}), ${factCheck.notes.length} pending${readmeChecked ? `; ${readmeChecked} matches` : ''}`);
+console.log(`profile ok: "${facts.profile.title}", founded ${facts.profile.founded}, ${facts.profile.events.length} events on ${pages.length} page(s) and 404.html`);
