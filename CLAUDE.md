@@ -17,6 +17,7 @@ image), before editing copy or layout. V7 is live since 6.12.2026; the spec of V
 | Decisions | `docs/decisions/adr.sws.NNN.md`, one file per decision, Atlas record shape |
 | Mistakes and the rule each one produced | `docs/LESSONS.md` |
 | Working practices | this file |
+| Text drafts for the profiles | `docs/text base/` in the main checkout: kept on disk, ignored by git, never committed |
 
 The same fact lives in one place; everywhere else is a reference. When CLAUDE.md and the SEED
 disagree, CLAUDE.md wins on working practice and the SEED wins on the page.
@@ -63,7 +64,7 @@ The rules below hold once their decision is accepted; a `proposed` decision in
 - On-site copy: English, first person singular, no em dashes (commas, colons, or restructure),
   no hero statistics, no generic adjectives. Author name Petri Korhonen. The company name
   appears only in the footer, the meta row and the structured data.
-- The public profile carries one title (`Full-stack AI Developer`), one founding year (2025) and one core sentence on
+- The public profile carries one title (`Full-stack AI Developer`), one founding year (2025) and one leading sentence on
   every surface: the site, the profile README and LinkedIn (adr.sws.027). A text that already exists on a surface is
   rewritten against it: the current words, the proposal beside them, and what stays and what goes. A new visual for
   the profile takes its fonts, colours and box style from Atlas's current look, read from the Atlas repository before

@@ -3,6 +3,51 @@
 Sessiokohtainen muutosloki, uusin ensin. Tila on `BUILD_INFO.json`:ssa, avoimet asiat sen
 `next`-listassa, päätökset `decisions/`-kansiossa. Tämä tiedosto kertoo mitä tehtiin ja miksi.
 
+## Sessio 16 (29.12.2026): profiili sivulle (kierros BO), yhteinen sanasto, kaksi vahtia
+
+**Toimeksianto:** Petri: eilinen profiilityö viedään loppuun samana päivänä. Sivusto, GitHub-profiili ja LinkedIn
+kertovat saman tarinan samoilla sanoilla ("kun yksi muuttuu, kaikki muuttuu"), jotta hakukoneet ja tekoälyavustajat
+näkevät johdonmukaisuuden. Työtapa uusittiin: pääsessio ja kaksi sivukaistaa omissa työpuissaan, kullakin kirjallinen
+sopimus ja mitattavat valmiusehdot; kaistan raportti on väite, jonka pääsessio ajaa ja lukee itse ennen kuin se menee
+Petrille.
+
+**Päätetty:**
+- **Peruttu lause.** `None of it is improvised` ei ollut Petrin hyväksymä. Se poistettiin GitHubin README:stä ja
+  bannerista, ja adr.sws.027 sai muutoskirjauksen. Vahti kieltää sen sivuilla ja README:ssä.
+- **Yhteinen sanasto.** Jokainen julkinen pinta käyttää Atlaksen artefaktin `GUIDE-ATLAS-ALAN-TERMIT` termejä
+  (CLAUDE.md:n uusi sääntö). Atlas esitellään sanalla `control plane`: Petri vahvisti sen kahdesti, toisen kerran
+  18.9.2026 kirjaus näkyvillään, ja vanhat kirjaukset saivat huomautuksen.
+- **Kierros BO, 29 kohtaa laatikoissa** (`docs/design/profile-site.md`): vuosi 2025 ja nimike sivulle, otsikot ja
+  kuvaukset, henkilön kuvaus, aihepiirit, palkinnot ja osoitteet rakenteiseen dataan (LinkedIn mukaan), johtamislause
+  osioon 05, huonesivu sanaston termeille (decision room, participant model, judge model, score), ReviewGlassin
+  ensimmäinen julkaisu sen sivulle, alasivujen tekijälle nimi ja nimike, uusi jakokuva.
+- **BO.30:** SEED lähti etusivun lauseesta, koska SEED-tiedostoja ei enää käytetä muissa repoissa (paikalliset
+  työkopiot luettu: 33 reposta SEED on vain tässä). Tilalle `its working instructions for the agents`.
+- **BO.29 kahdesti:** lisätty virke pudotti §02:n näyttämön pois noin 700 - 750 px korkeista ikkunoista. Petri poisti
+  virkkeen, ja napin oma teksti on kirjattu poikkeus sanaston sääntöön (adr.sws.029).
+
+**Rakennettu:** viiden sivun tekstit, alatunnisteiden vuosi ja päiväys 29 Dec 2026, `sitemap.xml`, `docs/facts.json`
+(profiililohko, SF3D AI Labin rivi, Atlaksen lause, ReviewGlassin tarkistusmerkintä), `images/og-front.jpg` ja sen
+piirros `docs/mockups/og-front.html`, `scripts/profile.mjs` ja `scripts/terms.mjs` itsetesteineen, `check-site` ajaa
+molemmat. Päätösehdotukset adr.sws.028 ja adr.sws.029 odottavat Petrin hyväksyntää; sanavahti tulostaa osumat eikä
+vielä kaada tarkistusta.
+
+**Tämän repon ulkopuolella samana päivänä, Petrin sanalla:** GitHub-profiilin README ja banneri (profiilin commitit
+`e286304`, `40ac5bd`, `228f690`: lause vaihdettu, sanaston termit, LinkedIn-linkki); LinkedInin tekstit viety
+profiiliin; sanastoartefaktiin lisätty rivi `audit trail` (versio 4).
+
+**Tarkistettu:** `node scripts/check-site.mjs` palauttaa 0 (viisi sivua, 12 tuotetta, profiilivahti, sanavahdin osumia
+0 ja yksi nimetty poikkeus `media/rooms-en.vtt`); molemmat itsetestit; sivujen muutosrivit luettu päätöksiä vasten;
+etusivu selaimessa leveyksillä 1440 ja 375; näyttämö mitattu korkeuksilla 700, 720 ja 768. Faktat luettu lähteistä:
+ReviewGlassin julkaisu `v0.2.2` (27.12.2026, GitHubin julkaisulista), huoneen luku 0,15 (labran artikkelin lähde).
+
+**Ei tarkistettu:** alasivut selaimessa pääsession omin silmin (sivukaista katsoi ne); sanaston muistista kirjatut
+lähdeviitteet; se, miltä uusi jakokuva näyttää palveluissa, jotka ovat tallentaneet vanhan.
+
+**Auki:** blogi (kierros BP, selvitys ja mockup sivuhaarassa, ei päätetty), innovasystems.fi:n ylläpito tämän repon
+kautta, kahden sanastorivin korjaus Atlaksessa (score, SEED), huonevideon uusi puhe. Opit: `LESSONS.md`, neljä
+kirjausta 29.12.2026.
+
 ## Sessio 15 (28.12.2026): julkinen profiili yhdelle linjalle, GitHub-profiili uusittu
 
 **Toimeksianto:** Petri: sivusto, GitHub-profiili ja LinkedIn kuvasivat samaa tekijää kolmella nimikkeellä, kahdella

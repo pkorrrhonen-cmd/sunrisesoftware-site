@@ -7,7 +7,7 @@
 // every run, before it trusts a green result.
 //
 // What this cannot see: LinkedIn, the GitHub bio and repository fields, and text drawn into a picture
-// or a video (images/og-cover.jpg carries the founding year as pixels).
+// or a video (images/og-front.jpg carries the founding year as pixels).
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 

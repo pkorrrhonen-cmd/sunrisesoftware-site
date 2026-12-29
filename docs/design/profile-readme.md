@@ -244,3 +244,10 @@ the banner draws in its two embedded fonts with all twelve boxes. Not looked at:
 2. The Person in the structured data: `jobTitle` is `Founder`; no `description`, no `knowsAbout`.
 3. `/reviewglass/` says there is no installer or release; ReviewGlass's repository records a release on 27.12.2026.
 4. The SF3D AI Lab row says "a news feed assembled by agents"; the code has one news agent.
+
+## Note 29.12.2026 (session 16)
+
+The sentence `None of it is improvised ...` in rounds BM.1 and BN above was withdrawn by Petri on 29.12.2026: he had
+not approved it. The rows stay as the record of what was written on 28.12.2026. What the README and the banner say
+today is in adr.sws.027's amendment; the README was also brought onto the shared glossary's terms on the same day
+(profile commits `e286304`, `40ac5bd`, `228f690`).

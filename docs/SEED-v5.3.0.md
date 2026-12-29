@@ -181,12 +181,12 @@ A sub-page carries no hero statistics, no generic adjectives, and no product ver
 
 The vocabulary comes from Atlas `ATLAS-HUONEET-KAR-ARV-20261031` v1 (31.10.2026, 28 sources), which is the record of how the field reads what a room does. The page may use, and must use correctly:
 
-- **multi-agent debate** for the setting, and **model heterogeneity** for why the seats come from two model families
+- **multi-agent debate** for the setting, and **model heterogeneity** for why the participant models come from two model families
 - **blind sealed first votes**, revealed together, then rounds
-- **devil's advocate** and **dialectical inquiry** for the challenger's seat (Schweiger, Sandberg & Ragan 1986; Schwenk 1990; Nemeth, Brown & Rogers 2001)
+- **devil's advocate** and **dialectical inquiry** for the challenger (Schweiger, Sandberg & Ragan 1986; Schwenk 1990; Nemeth, Brown & Rogers 2001)
 - **LLM-as-a-judge** and **judge calibration** for the judge, with the known leniency and the narrowed scale said plainly
 - **pre-registration** for the plan locked before the room opens
-- **maximin** for the room's value, the lower of the seats' final weights
+- **maximin** for the room's score, the lower of the participant models' final weights
 - **sycophancy** and **conformity** for the failure the setting is built against
 
 The word **Delphi** does not go on the page until a source for it is recorded here, even though sealed first votes revealed together and iterated rounds are that method's shape (decided 11.11.2026).

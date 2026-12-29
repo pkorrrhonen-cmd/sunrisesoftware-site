@@ -14,7 +14,7 @@
 import { readFileSync } from 'node:fs';
 
 // The version the expressions below were read from. The newest one is read from Atlas by the slug.
-export const GLOSSARY = { slug: 'GUIDE-ATLAS-ALAN-TERMIT', version: 3, read: '2026-12-29' };
+export const GLOSSARY = { slug: 'GUIDE-ATLAS-ALAN-TERMIT', version: 4, read: '2026-12-29' };
 
 // false: findings are printed and never change the exit code. It turns true when adr.sws.029 is accepted and
 // the texts are corrected.
