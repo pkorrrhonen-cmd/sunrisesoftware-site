@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>document.documentElement.classList.add('js')</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup: the blog, items BP.1 to BP.21</title>
+<meta name="robots" content="noindex">
+<!-- A mockup for docs/design/blog-v1.md, not a page. Opens from the file system: the fonts are the repository's own files.
+     Tokens, type, sky, nav, title block, sections, evidence list, shore and script are copied from rooms/index.html; the glass and
+     its light bodies from index.html. Every sentence is one of this site's own (rooms, silent-context, reviewglass), with
+     its terms changed to the shared glossary's (blog-v1.md, section 6), or a marked placeholder. The glossary page's definitions are the
+     glossary's own, except where a mark says otherwise. Labels are proposals: BP.2, BP.5, BP.6, BP.8, BP.21. ?static stands still for a capture. -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='6'%20fill='%23F9F7F1'/%3E%3Cclippath%20id='h'%3E%3Crect%20x='0'%20y='0'%20width='32'%20height='19'/%3E%3C/clippath%3E%3Ccircle%20cx='16'%20cy='23'%20r='8'%20fill='%23E8A54E'%20clip-path='url(%23h)'/%3E%3Cline%20x1='5'%20y1='19'%20x2='27'%20y2='19'%20stroke='%2320303C'%20stroke-opacity='.5'%20stroke-width='1.5'/%3E%3C/svg%3E">
+<style>
+/* self-hosted from Google Fonts (OFL, fonts/OFL-*.txt), latin and latin-ext, adr.sws.025 */
+@font-face{font-family:'Familjen Grotesk';font-style:normal;font-weight:400 600;font-display:swap;src:url(../../fonts/familjen-grotesk-latin-ext-v11.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Familjen Grotesk';font-style:normal;font-weight:400 600;font-display:swap;src:url(../../fonts/familjen-grotesk-latin-v11.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Public Sans';font-style:normal;font-weight:300 600;font-display:swap;src:url(../../fonts/public-sans-latin-ext-v21.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Public Sans';font-style:normal;font-weight:300 600;font-display:swap;src:url(../../fonts/public-sans-latin-v21.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400 500;font-display:swap;src:url(../../fonts/jetbrains-mono-latin-ext-v24.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400 500;font-display:swap;src:url(../../fonts/jetbrains-mono-latin-v24.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+/* ---------- Palette A′ (adr.sws.010), copied from the front page; check-site keeps the copies honest ---------- */
+:root{
+  --base:#F9F7F1; --paper:#FFFDF9; --paper-2:#F1ECE3;
+  --text:#20303C; --text-2:#50606C; --text-meta:#66717B;
+  --rule:rgba(32,48,60,.10); --rule-strong:rgba(32,48,60,.22);
+  --sun:#E8A54E; --sun-deep:#C57A2C; --sun-ink:#9E5F1E; --sun-soft:rgba(232,165,78,.16);
+  --sea:#627F92; --sea-mid:#3D5A6C; --sea-shore:#6F8FA3; --sea-deep:#243B4A;
+  --live:#4E987C;
+  --display:'Familjen Grotesk',system-ui,sans-serif;   /* adr.sws.012 */
+  --sans:'Public Sans',system-ui,-apple-system,sans-serif;
+  --mono:'JetBrains Mono','SF Mono',Menlo,monospace;
+  --gutter:clamp(20px,4.5vw,64px);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --p:0;
+  --dawn:clamp(0, calc(1 - var(--p) * 2.2), 1);
+  --seao:clamp(0, calc((var(--p) - .74) / .26), 1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--sea-mid);scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{background:var(--base)}
+body{font-family:var(--sans);color:var(--text);line-height:1.55;font-size:16px;overflow-x:hidden}
+a{color:inherit}
+.skip{position:absolute;left:-999px;top:8px;z-index:100;background:var(--text);color:var(--base);padding:8px 12px;border-radius:4px;font:500 13px var(--sans)}
+.skip:focus{left:8px}
+.wrap{max-width:1220px;margin:0 auto;padding:0 var(--gutter);position:relative}
+::selection{background:var(--sun);color:var(--sea-deep)}
+:focus-visible{outline:2px solid var(--sun);outline-offset:3px;border-radius:4px}
+
+/* ---------- The sky ---------- */
+.sky{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:var(--base)}
+.sky-dawn{position:absolute;inset:0;opacity:var(--dawn);background:linear-gradient(180deg,#FBF4EA 0%,#F7ECDD 30%,rgba(232,234,232,.7) 60%,var(--base) 100%)}
+.orb{position:absolute;border-radius:50%;filter:blur(58px);opacity:var(--dawn);will-change:transform}
+.orb-1{width:720px;height:720px;left:8%;top:-22%;background:radial-gradient(circle,rgba(244,196,130,.40) 0%,transparent 64%);animation:drift1 24s ease-in-out infinite alternate}
+.orb-2{width:540px;height:540px;left:30%;top:-10%;background:radial-gradient(circle,rgba(244,180,120,.18) 0%,transparent 66%);animation:drift2 31s ease-in-out infinite alternate}
+.orb-3{width:960px;height:960px;left:-16%;top:-34%;background:radial-gradient(circle,rgba(255,222,176,.34) 0%,transparent 64%);animation:drift3 38s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(50px,40px) scale(1.06)}}
+@keyframes drift2{to{transform:translate(-40px,60px) scale(1.08)}}
+@keyframes drift3{to{transform:translate(60px,90px) scale(1.05)}}
+.sky-reading{position:absolute;left:50%;top:38%;width:1500px;height:1100px;border-radius:50%;transform:translate(-50%,-50%);
+  background:radial-gradient(ellipse at center,rgba(244,190,124,.22) 0%,rgba(240,176,120,.08) 38%,transparent 66%);filter:blur(44px);
+  opacity:calc(1 - var(--dawn));will-change:transform}
+.sky-cursor{position:absolute;left:0;top:0;width:880px;height:880px;border-radius:50%;background:radial-gradient(circle,rgba(244,190,124,.16) 0%,rgba(244,190,124,.05) 32%,transparent 62%);opacity:0;transform:translate(-50%,-50%);will-change:transform;transition:opacity .6s}
+.sky-sea{position:absolute;inset:0;opacity:var(--seao);background:linear-gradient(180deg,transparent 0%,rgba(111,143,163,.22) 55%,rgba(61,90,108,.45) 100%)}
+
+/* ---------- Nav: the wordmark goes home, one link back (the SEED, section 3.6) ---------- */
+nav{position:fixed;top:0;left:0;right:0;z-index:40;padding:18px 0;border-bottom:1px solid transparent;transition:background .5s,backdrop-filter .5s,padding .5s,border-color .5s,color .5s}
+nav.scrolled{background:rgba(249,247,241,.72);backdrop-filter:blur(14px) saturate(1.1);border-bottom-color:var(--rule);padding:11px 0}
+nav.on-sea{background:rgba(36,59,74,.5);color:var(--paper);border-bottom-color:rgba(255,253,249,.12)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.mark{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:500;font-size:18px;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+.sunmark{width:22px;height:22px;overflow:visible;flex:none}
+.sunmark .disc{fill:var(--sun);transform:translateY(calc(var(--p) * -11px));transition:transform .15s linear;filter:drop-shadow(0 0 calc(var(--p) * 7px) rgba(232,165,78,.9))}
+.sunmark .hz{stroke:currentColor;stroke-opacity:.45;stroke-width:1.2}
+.links{display:flex;gap:26px;align-items:center;font-size:13px;font-weight:500}
+.links a{text-decoration:none;opacity:.78;position:relative;transition:opacity .3s;white-space:nowrap}
+.links a::after{content:'';position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.links a:hover{opacity:1}.links a:hover::after{transform:none}
+
+/* ---------- Reveal ---------- */
+.js [data-reveal]{opacity:0;transform:translateY(20px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+[data-reveal].in{opacity:1;transform:none}
+.words .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em}
+.words .w>span{display:inline-block}
+.js .words .w>span{transform:translateY(112%);transition:transform .9s var(--ease)}
+.words.in .w>span{transform:none}
+
+/* ---------- The sub-page (the SEED, sections 2.1 and 3.6) ---------- */
+.page{position:relative;z-index:1;padding:clamp(120px,13vw,170px) 0 clamp(24px,4vw,48px)}
+.col{max-width:820px}
+.num{font:500 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--sun-ink);display:block;margin-bottom:16px}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(28px,3.4vw,48px);line-height:1.06;letter-spacing:-.03em;max-width:22ch;color:var(--text)}
+.lede{margin-top:20px;max-width:58ch;font-size:17px;font-weight:300;color:var(--text-2)}
+.status{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--text-2)}
+.status i{width:7px;height:7px;border-radius:50%;background:var(--sea);box-shadow:0 0 0 3px rgba(78,152,124,.18)}
+/* the body: short sections, a heading and one or two paragraphs each */
+.body{margin-top:clamp(48px,7vw,84px)}
+.body section{padding:28px 0 32px;border-top:1px solid var(--rule)}
+.body h2{font-family:var(--display);font-weight:400;font-size:clamp(22px,2.4vw,30px);line-height:1.12;letter-spacing:-.03em;max-width:30ch;margin-bottom:12px;color:var(--text)}
+.body p{max-width:62ch;color:var(--text-2);font-weight:300;font-size:16.5px}
+.body p+p{margin-top:12px}
+/* evidence: the name over the address, as the shore's link list, with one line under it */
+.evidence{padding-top:22px;border-top:1px solid var(--rule)}
+.evidence .lbl{font:500 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--text-meta)}
+.ev{display:grid;grid-template-columns:1fr 1fr;gap:4px 28px;margin-top:8px}
+.ev a{display:flex;flex-direction:column;gap:4px;padding:12px 0 14px;border-bottom:1px solid var(--rule);text-decoration:none;line-height:1.35}
+.ev a b{font-weight:500;font-size:15px;color:var(--text);transition:color .3s}
+.ev a small{font:11px var(--mono);letter-spacing:.06em;color:var(--sun-ink);overflow-wrap:anywhere}
+.ev a span{font-size:14px;font-weight:300;color:var(--text-2)}
+.ev a:hover b{color:var(--sun-ink)}
+
+/* ---------- The shore and the foot of a sub-page ---------- */
+.sea{position:relative;z-index:1;margin-top:clamp(40px,6vw,80px);padding:30vh 0 40px;color:var(--paper);overflow:hidden;
+  background:linear-gradient(180deg,rgba(36,59,74,0) 0%,rgba(111,143,163,.35) 22%,var(--sea-shore) 46%,var(--sea-mid) 100%)}
+.sea .glint{position:absolute;left:50%;height:2px;transform:translateX(-50%);filter:blur(.6px);pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,224,170,.7),transparent)}
+.sea .g1{top:12%;width:64vw;animation:glint 9s ease-in-out infinite alternate}
+.sea .g2{top:17%;width:38vw;animation:glint 12s ease-in-out infinite alternate-reverse;opacity:.6}
+.sea .g3{top:22%;width:80vw;animation:glint 15s ease-in-out infinite alternate;opacity:.4}
+@keyframes glint{from{transform:translateX(-56%) scaleX(.85);opacity:.35}to{transform:translateX(-44%) scaleX(1.05);opacity:.95}}
+.sea .sunpath{position:absolute;left:50%;top:0;width:34vw;height:100%;transform:translateX(-50%);pointer-events:none;background:linear-gradient(180deg,rgba(255,214,150,.0) 0%,rgba(255,214,150,.22) 40%,rgba(255,214,150,.10) 100%);filter:blur(30px)}
+.back-pill{position:relative;z-index:2;display:inline-flex;align-items:center;gap:10px;padding:11px 18px;border-radius:999px;background:var(--paper);color:var(--text);text-decoration:none;font:500 13px var(--sans);box-shadow:0 14px 30px -14px rgba(0,0,0,.45);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.back-pill:hover{transform:translateY(-2px);box-shadow:0 20px 36px -14px rgba(0,0,0,.5)}
+.back-pill .arr{transition:transform .35s var(--ease)}.back-pill:hover .arr{transform:translateX(-4px)}
+.sea .foot{position:relative;z-index:2;margin-top:clamp(32px,5vw,56px);padding-top:20px;border-top:1px solid rgba(255,253,249,.18);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:rgba(255,253,249,.6)}
+
+/* ---------- Responsive ---------- */
+@media(max-width:700px){.ev{grid-template-columns:1fr}}
+@media(max-width:420px){.mark .word{display:none}}
+
+/* ---------- Static capture and reduced motion ---------- */
+.static [data-reveal],.reduced [data-reveal]{opacity:1;transform:none;transition:none}
+.static .words .w>span,.reduced .words .w>span{transform:none;transition:none}
+.static .orb,.static .glint,.reduced .orb,.reduced .glint{animation:none}
+.static .sky-cursor,.reduced .sky-cursor,.static .sky-reading{display:none}
+.static .sky-dawn{bottom:auto;height:1200px;mask-image:linear-gradient(180deg,#000 70%,transparent 100%);-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent 100%)}
+.static .sky-sea{display:none}
+.static .orb{top:-200px}
+.static .sea{padding-top:260px}
+
+/* ---------- the glass's light bodies, from the front page ---------- */
+.lights{position:absolute;inset:0;pointer-events:none;z-index:0;overflow-x:clip}   /* the discs are wider than a phone: without the clip they widen the page */
+.lights i{position:absolute;border-radius:50%;filter:blur(64px);will-change:transform}
+.l-sun{width:560px;height:560px;left:2%;top:10%;background:radial-gradient(circle,rgba(244,172,92,.6) 0%,transparent 66%);animation:drift1 22s ease-in-out infinite alternate}
+.l-sea{width:520px;height:520px;left:34%;bottom:2%;background:radial-gradient(circle,rgba(98,146,178,.5) 0%,transparent 66%);animation:drift2 27s ease-in-out infinite alternate}
+
+/* ==================== the blog: everything above is the site's own, copied; everything below is the proposal ==================== */
+/* the mockup's own signs: never part of a page */
+.mk{position:relative;z-index:1;max-width:820px;margin-bottom:clamp(36px,5vw,56px);padding:12px 16px;border:1px dashed var(--rule-strong);border-radius:8px;font:12px/1.6 var(--mono);color:var(--text-2);overflow-wrap:anywhere}
+.mk a{color:var(--text)}
+.ph{padding:1px 5px;border-radius:4px;background:var(--sun-soft);box-shadow:inset 0 0 0 1px rgba(158,95,30,.28);color:var(--text-2);font-style:normal;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.part{position:relative;z-index:1;padding:clamp(56px,8vw,104px) 0;border-top:1px dashed var(--rule-strong)}
+.part>.wrap{z-index:1}
+.page.part{border-top:0;padding-top:clamp(104px,11vw,140px)}
+.links.two{gap:22px}
+
+/* (a) the index: one row a post, the date in the timeline's own mono, the title as the way in */
+.posts{list-style:none;margin-top:clamp(40px,6vw,64px);border-bottom:1px solid var(--rule)}
+.posts li{display:grid;grid-template-columns:148px minmax(0,1fr);gap:0 28px;padding:28px 0 30px;border-top:1px solid var(--rule)}
+.posts .when{font:12px/1.7 var(--mono);color:var(--text-meta);padding-top:5px}
+.posts h2{font-family:var(--display);font-weight:400;font-size:clamp(22px,2.4vw,30px);line-height:1.12;letter-spacing:-.03em;max-width:30ch}
+.posts h2 a{text-decoration:none;transition:color .3s}.posts h2 a:hover{color:var(--sun-ink)}
+.posts p{margin-top:12px;max-width:58ch;color:var(--text-2);font-weight:300;font-size:16.5px}
+.posts .dv{display:block;margin-top:12px;font:11px/1.6 var(--mono);letter-spacing:.06em;color:var(--text-2)}
+
+/* (b) the post */
+.post h1{max-width:24ch}
+.by{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:22px;font:12px/1.8 var(--mono);color:var(--text-2)}
+.post>.box{margin-top:clamp(36px,5vw,52px)}
+.body .box{margin-top:24px}
+.body section>.box+p{margin-top:24px}
+.src{padding:26px 0 30px;border-top:1px solid var(--rule)}
+.lbl{display:block;font:500 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--text-meta)}
+.src ul{list-style:none;margin-top:12px}
+.src li{padding:5px 0;font-size:15px;font-weight:300;color:var(--text-2);max-width:62ch}
+.deepv{padding:22px 0 34px;border-top:1px solid var(--rule)}
+.author{padding:26px 0 30px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.author b{display:block;margin-top:12px;font-family:var(--display);font-weight:500;font-size:22px;letter-spacing:-.02em}
+.author p{margin-top:6px;max-width:58ch;font-size:15.5px;font-weight:300;color:var(--text-2)}
+.author .go{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:12px;font:11px/1.6 var(--mono);letter-spacing:.06em;color:var(--sun-ink)}
+.allp{display:inline-block;margin-top:26px;font-size:15px;font-weight:500;color:var(--text);text-decoration:none;border-bottom:1px solid var(--sun-deep);padding-bottom:2px}
+
+/* the box: its words are the same in both variants */
+.box{position:relative;max-width:680px}
+.box .in{position:relative;z-index:5;padding:20px 24px 22px}   /* z 5: the text stands above the glass sheen (z 4), which otherwise lightens it */
+.box .lab{font:500 11px/1.5 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--sun-ink);margin-bottom:10px}
+.box p:not(.lab){max-width:60ch;font-size:16px;font-weight:400;color:var(--text)}
+.box.info p:not(.lab){font-size:15.5px;font-weight:300}
+.box .deep,.inl{font:11px/1.6 var(--mono);letter-spacing:.06em;color:var(--sun-ink);overflow-wrap:anywhere}
+.box .deep{display:inline-block;margin-top:14px;color:var(--text-2)}
+.box ul{list-style:none}
+.box li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:0 16px;align-items:baseline;padding:10px 0}
+.box li+li{border-top:1px solid var(--rule)}
+.box li b{font-family:var(--display);font-weight:400;font-size:28px;line-height:1;letter-spacing:-.03em;color:var(--text)}
+.box li span{font-size:15px;font-weight:300;color:var(--text)}
+.box.info .lab,.box.nums .lab{color:var(--sea-mid)}
+
+/* variant 2, the quiet ruled box: paper, a hairline, and a left rule whose colour names the box */
+.v2 .box,#look2:checked~.post .box{background:var(--paper);border:1px solid var(--rule);border-left:2px solid var(--sun-deep);border-radius:4px 12px 12px 4px}
+.v2 .box.info,#look2:checked~.post .box.info{border-left-color:var(--sea)}
+.v2 .box.nums,#look2:checked~.post .box.nums{border-left-color:var(--sea-deep)}
+/* variant 1, the site's glass card (the front page's .glass, its panel radius) */
+.v1 .box,#look1:checked~.post .box{position:relative;border-radius:20px;
+  background:linear-gradient(135deg,rgba(255,255,255,.74) 0%,rgba(255,253,249,.44) 100%);
+  -webkit-backdrop-filter:blur(22px) saturate(1.55);backdrop-filter:blur(22px) saturate(1.55);
+  box-shadow:0 54px 90px -50px rgba(36,59,74,.55),0 20px 38px -26px rgba(36,59,74,.26),inset 0 0 0 1px rgba(255,255,255,.72),inset 0 1px 0 0 #fff,0 0 0 1px rgba(32,48,60,.07)}
+.v1 .box::after,#look1:checked~.post .box::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:4;
+  background:linear-gradient(118deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,0) 26%,rgba(255,255,255,0) 74%,rgba(255,232,200,.26) 100%);opacity:.9}
+/* inside running text the glass keeps its near shadow only: the long one darkens the paragraph under the box below 4.5:1 */
+#look1:checked~.post .box{box-shadow:0 20px 38px -26px rgba(36,59,74,.26),inset 0 0 0 1px rgba(255,255,255,.72),inset 0 1px 0 0 #fff,0 0 0 1px rgba(32,48,60,.07)}
+
+/* the switch over the post: two radio buttons, no script */
+.look{position:absolute;opacity:0;width:1px;height:1px}
+.sw{display:inline-flex;margin:0 0 34px;padding:4px;border-radius:999px;background:var(--paper-2);box-shadow:inset 0 0 0 1px var(--rule)}
+.sw label{padding:8px 14px;border-radius:999px;font:12px/1.4 var(--mono);color:var(--text-2);cursor:pointer}
+#look1:checked~.sw label[for=look1],#look2:checked~.sw label[for=look2]{background:var(--paper);color:var(--text);box-shadow:0 1px 4px rgba(32,48,60,.18)}
+#look1:focus-visible~.sw label[for=look1],#look2:focus-visible~.sw label[for=look2]{outline:2px solid var(--sun-ink);outline-offset:2px}
+
+/* (c) the two variants side by side */
+.vars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,56px);align-items:start}
+.vars>div{position:relative;z-index:1;display:grid;gap:26px}
+.vars .box{max-width:none}
+#boxes{overflow-x:clip}.vars .lights{overflow:visible}   /* the light may run past its column, not past the page */
+.vars .v2{z-index:2}
+.vars .cap{font:12px/1.6 var(--mono);color:var(--text-2)}
+
+/* (d) the reference */
+.ref{max-width:820px}
+.ref .say{max-width:62ch;margin-bottom:34px;font-size:16.5px;font-weight:300;color:var(--text-2)}
+.inl{font-size:12.5px}
+
+/* (d) the glossary page: the index's row, the term where the date stands */
+#glossary-h{font-family:var(--display);font-weight:400;font-size:clamp(28px,3.4vw,48px);line-height:1.05;letter-spacing:-.035em}
+.terms{margin-top:clamp(36px,5vw,52px);border-bottom:1px solid var(--rule)}
+.terms>div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:0 28px;padding:20px 0 22px;border-top:1px solid var(--rule)}
+.terms dt{font-family:var(--display);font-weight:500;font-size:19px;line-height:1.3;letter-spacing:-.02em;color:var(--text)}
+.terms dd{grid-column:2;max-width:60ch;font-size:16px;font-weight:300;color:var(--text)}
+.terms .st{margin-top:8px;font:12px/1.65 var(--mono);color:var(--text-2);overflow-wrap:anywhere}
+.terms .st b{font-weight:500;color:var(--text)}.terms .st a{color:var(--text)}
+@media(max-width:700px){.terms>div{grid-template-columns:minmax(0,1fr);gap:6px}.terms dd{grid-column:1}}
+
+@media(max-width:899px){.vars{grid-template-columns:minmax(0,1fr);gap:56px}}
+@media(max-width:700px){
+  .posts li{grid-template-columns:minmax(0,1fr)}.posts .when{padding:0 0 10px}
+  .box .in{padding:18px 18px 20px}
+  .box li{grid-template-columns:minmax(0,1fr);gap:6px}
+  .links.two{gap:14px;font-size:12px}
+}
+.static .lights i,.reduced .lights i{animation:none}
+@media(prefers-reduced-motion:reduce){   /* the same rest without a script */
+  html{scroll-behavior:auto}
+  .orb,.glint,.lights i{animation:none!important}
+  *,*::before,*::after{transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true">
+  <div class="sky-dawn"></div>
+  <div class="orb orb-3"></div><div class="orb orb-1"></div><div class="orb orb-2"></div>
+  <div class="sky-reading" id="readingLight"></div>
+  <div class="sky-cursor" id="cursorLight"></div>
+  <div class="sky-sea"></div>
+</div>
+
+<a class="skip" href="#main">Skip to content</a>
+<nav id="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="mark" href="../../index.html" aria-label="Sunrise Software, the front page">
+      <svg class="sunmark" viewBox="0 0 24 24" aria-hidden="true">
+        <defs><clipPath id="aboveHorizon"><rect x="0" y="0" width="24" height="15"/></clipPath></defs>
+        <g clip-path="url(#aboveHorizon)"><circle class="disc" cx="12" cy="21" r="5.6"/></g>
+        <line class="hz" x1="1" y1="15" x2="23" y2="15"/>
+      </svg>
+      <span class="word">Sunrise Software</span>
+    </a>
+    <div class="links two">
+      <a href="#index">← All posts</a>
+      <a href="../../index.html">← Back to the front page</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<!-- ============ (a) the index ============ -->
+<section class="page part" id="index" aria-labelledby="index-h">
+  <div class="wrap">
+    <p class="mk">[mockup a: the blog index, BP.1 to BP.3. Go to <a href="#post">b, a post</a>, <a href="#boxes">c, the boxes</a>, <a href="#reference">d, the reference</a> and <a href="#glossary">its glossary page</a>]</p>
+    <div class="col">
+      <header class="title">
+        <h1 id="index-h">Blog</h1>
+        <p class="lede"><span class="ph">[placeholder: the opening line, BP.1]</span></p>
+      </header>
+      <ol class="posts">
+        <li data-reveal><span class="when"><span class="ph">[placeholder: date]</span></span><div>
+          <h2><a href="#post">Before I settle how my software is built, I ask a panel of AI models for a second opinion.</a></h2>
+          <p>A decision room is a structured debate between AI models from different model families, scored by judge models. If it disagrees with me, the decision comes back with its reasons, and I decide again.</p>
+          <span class="dv">The deep version: sf3d.fi</span></div></li>
+        <li data-reveal><span class="when"><span class="ph">[placeholder: date]</span></span><div>
+          <h2><a href="#post">An agent that knows where its advice came from.</a></h2>
+          <p>I built it alone over three days with AI tools, for Elisa's challenge at Since AI 2026 in Turku.</p></div></li>
+        <li data-reveal><span class="when"><span class="ph">[placeholder: date]</span></span><div>
+          <h2><a href="#post">A glass for reading what the AI agent writes, while it is writing.</a></h2>
+          <p>I built it for my own daily use, and the code is open.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ (b) one post, every block of the template ============ -->
+<section class="part" id="post" aria-labelledby="post-h">
+  <div class="wrap">
+    <p class="mk">[mockup b: one post with every block of the template, BP.5. The switch changes the look of its boxes, BP.7]</p>
+    <input class="look" type="radio" name="look" id="look2" checked aria-label="Mockup: ruled boxes">
+    <input class="look" type="radio" name="look" id="look1" aria-label="Mockup: glass boxes">
+    <div class="sw"><label for="look2">ruled</label><label for="look1">glass</label></div>
+    <article class="col post">
+      <header class="title">
+        <span class="num">Blog · Atlas</span>
+        <h1 id="post-h">Before I settle how my software is built, I ask a panel of AI models for a second opinion.</h1>
+        <p class="lede">When I have to decide how a feature or a part of my software is built, and the choice would be hard to undo, I ask a decision room: a structured debate between AI models from different model families, scored by judge models.</p>
+        <p class="by"><span>Petri Korhonen</span><span>Published <span class="ph">[placeholder: date]</span></span><span>Updated <span class="ph">[placeholder: date]</span></span></p>
+      </header>
+
+<aside class="box short" aria-labelledby="short-b"><div class="in">
+  <p class="lab" id="short-b">In short</p>
+  <p>Two participant models, AI models from two different model families, get the facts and the options, but never my choice. Each commits to a sealed first vote before it reads the other's, they argue in rounds, and two separate judge models score the arguments, not the votes. If the decision room disagrees with me, the decision comes back with its reasons, and I decide again.</p>
+</div></aside>
+      <div class="body">
+        <section data-reveal>
+          <h2>How a decision room is built</h2>
+          <p>A decision room is a multi-agent debate with rules against the way such debates go wrong. Language models in a debate tend to agree with each other instead of checking each other, which the field calls sycophancy and conformity, and published comparisons find that a debate often does no better than asking one model several times, with mixed model families doing better. So the two participant models come from two families, Claude and GPT, and each commits to a sealed first vote before it can read the other's; the votes are revealed together.</p>
+
+<aside class="box info" aria-labelledby="info-b"><div class="in">
+  <p class="lab" id="info-b">Good to know</p>
+  <p>The decision room does not average the support its participant models give. It reads each option at the model that supports it least and picks the option whose weakest support is highest. That is the maximin rule (Wald, 1950): one enthusiastic participant model cannot carry an option the other barely accepts, and a low score is the decision room saying it is unsure.</p>
+  <a class="deep" href="https://sf3d.fi/blog/the-room-that-disagreed">sf3d.fi/blog/the-room-that-disagreed</a>
+</div></aside>
+        </section>
+        <section data-reveal>
+          <h2>The decision room in the video</h2>
+          <p>On 17 Oct 2026 I decided which secret scanner the security gate of my coding workbench should use, and from which release. The room had the scanner's releases page fetched and found that the release I had chosen did not exist yet, only a release candidate. It chose the same scanner on a condition: pin the release candidate and its rule file together, and let the gate refuse anything it cannot read.</p>
+        </section>
+        <section data-reveal>
+          <h2>What the record shows, and what it cannot</h2>
+          <p>Every decision room leaves a record, and every decision it checks is counted.</p>
+
+<aside class="box nums" aria-labelledby="nums-b"><div class="in">
+  <p class="lab" id="nums-b">In numbers</p>
+  <ul>
+    <li><b aria-hidden="true">90</b><span>By 13 Nov 2026 the decision rooms had checked 335 of my decisions and disagreed with me on 90, about one in four.</span></li>
+    <li><b aria-hidden="true">0.15</b><span>Its score was only 0.15, far under the bar of 0.6 written down before the room ran, so I read it as a warning rather than as the room knowing better.</span></li>
+  </ul>
+  <a class="deep" href="https://sf3d.fi/blog/the-room-that-disagreed">sf3d.fi/blog/the-room-that-disagreed</a>
+</div></aside>
+          <p>Until the outcomes come in, meaning what actually happened after each decision, a decision room is a second opinion I can show, not one I can prove right.</p>
+        </section>
+        <div class="deepv"><span class="lbl">The deep version</span>
+<div class="ev">
+  <a href="https://sf3d.fi/blog/the-room-that-disagreed"><b>The Room That Disagreed With Me</b><small>sf3d.fi/blog/the-room-that-disagreed</small><span>The decision room in the video, its arithmetic and its record, 24 Oct 2026</span></a>
+  <a href="https://sf3d.fi/blog/decision-rooms-in-a-minute"><b>Decision Rooms in a Minute</b><small>sf3d.fi/blog/decision-rooms-in-a-minute</small><span>Another decision room in one minute, 25 Oct 2026</span></a>
+</div>
+        </div>
+        <div class="src"><span class="lbl">Sources</span>
+          <ul><li>Wald, 1950. <span class="ph">[placeholder: title and address of the source]</span></li><li><span class="ph">[placeholder: the next source, with its address and the date it was read]</span></li></ul>
+        </div>
+        <div class="author"><span class="lbl">Written by</span>
+          <b>Petri Korhonen</b>
+          <p><span class="ph">[placeholder: title and one sentence, BP.11]</span></p>
+          <div class="go"><a href="../../index.html">sunrisesoftware.app</a><a href="https://github.com/pkorrrhonen-cmd">github.com/pkorrrhonen-cmd</a></div>
+        </div>
+      </div>
+      <a class="allp" href="#index">← All posts</a>
+    </article>
+  </div>
+</section>
+
+<!-- ============ (c) the box set in two variants ============ -->
+<section class="part" id="boxes" aria-label="Mockup c: the boxes in two variants">
+  <div class="wrap">
+    <p class="mk">[mockup c: the summary, info and numbers box in two variants, BP.6 and BP.7]</p>
+    <div class="vars">
+      <div class="v1"><div class="lights" aria-hidden="true"><i class="l-sun"></i><i class="l-sea"></i></div>
+<p class="cap">[variant 1: the front page's glass card]</p>
+<aside class="box short" aria-labelledby="short-v1"><div class="in">
+  <p class="lab" id="short-v1">In short</p>
+  <p>Two participant models, AI models from two different model families, get the facts and the options, but never my choice. Each commits to a sealed first vote before it reads the other's, they argue in rounds, and two separate judge models score the arguments, not the votes. If the decision room disagrees with me, the decision comes back with its reasons, and I decide again.</p>
+</div></aside>
+<aside class="box info" aria-labelledby="info-v1"><div class="in">
+  <p class="lab" id="info-v1">Good to know</p>
+  <p>The decision room does not average the support its participant models give. It reads each option at the model that supports it least and picks the option whose weakest support is highest. That is the maximin rule (Wald, 1950): one enthusiastic participant model cannot carry an option the other barely accepts, and a low score is the decision room saying it is unsure.</p>
+  <a class="deep" href="https://sf3d.fi/blog/the-room-that-disagreed">sf3d.fi/blog/the-room-that-disagreed</a>
+</div></aside>
+<aside class="box nums" aria-labelledby="nums-v1"><div class="in">
+  <p class="lab" id="nums-v1">In numbers</p>
+  <ul>
+    <li><b aria-hidden="true">90</b><span>By 13 Nov 2026 the decision rooms had checked 335 of my decisions and disagreed with me on 90, about one in four.</span></li>
+    <li><b aria-hidden="true">0.15</b><span>Its score was only 0.15, far under the bar of 0.6 written down before the room ran, so I read it as a warning rather than as the room knowing better.</span></li>
+  </ul>
+  <a class="deep" href="https://sf3d.fi/blog/the-room-that-disagreed">sf3d.fi/blog/the-room-that-disagreed</a>
+</div></aside>
+      </div>
+      <div class="v2">
+<p class="cap">[variant 2: a quiet ruled box, the light sibling of sf3d.fi's]</p>
+<aside class="box short" aria-labelledby="short-v2"><div class="in">
+  <p class="lab" id="short-v2">In short</p>
+  <p>Two participant models, AI models from two different model families, get the facts and the options, but never my choice. Each commits to a sealed first vote before it reads the other's, they argue in rounds, and two separate judge models score the arguments, not the votes. If the decision room disagrees with me, the decision comes back with its reasons, and I decide again.</p>
+</div></aside>
+<aside class="box info" aria-labelledby="info-v2"><div class="in">
+  <p class="lab" id="info-v2">Good to know</p>
+  <p>The decision room does not average the support its participant models give. It reads each option at the model that supports it least and picks the option whose weakest support is highest. That is the maximin rule (Wald, 1950): one enthusiastic participant model cannot carry an option the other barely accepts, and a low score is the decision room saying it is unsure.</p>
+  <a class="deep" href="https://sf3d.fi/blog/the-room-that-disagreed">sf3d.fi/blog/the-room-that-disagreed</a>
+</div></aside>
+<aside class="box nums" aria-labelledby="nums-v2"><div class="in">
+  <p class="lab" id="nums-v2">In numbers</p>
+  <ul>
+    <li><b aria-hidden="true">90</b><span>By 13 Nov 2026 the decision rooms had checked 335 of my decisions and disagreed with me on 90, about one in four.</span></li>
+    <li><b aria-hidden="true">0.15</b><span>Its score was only 0.15, far under the bar of 0.6 written down before the room ran, so I read it as a warning rather than as the room knowing better.</span></li>
+  </ul>
+  <a class="deep" href="https://sf3d.fi/blog/the-room-that-disagreed">sf3d.fi/blog/the-room-that-disagreed</a>
+</div></aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ (d) the reference to sf3d.fi ============ -->
+<section class="part" id="reference" aria-label="Mockup d: the reference to sf3d.fi">
+  <div class="wrap">
+    <p class="mk">[mockup d, first half: the reference to sf3d.fi, BP.8: first as a link in the text, then as the block after the body]</p>
+    <div class="ref">
+      <p class="say">That is the maximin rule (Wald, 1950): one enthusiastic participant model cannot carry an option the other barely accepts, and a low score is the decision room saying it is unsure. <a class="inl" href="https://sf3d.fi/blog/the-room-that-disagreed">sf3d.fi/blog/the-room-that-disagreed</a></p>
+      <div class="deepv"><span class="lbl">The deep version</span>
+<div class="ev">
+  <a href="https://sf3d.fi/blog/the-room-that-disagreed"><b>The Room That Disagreed With Me</b><small>sf3d.fi/blog/the-room-that-disagreed</small><span>The decision room in the video, its arithmetic and its record, 24 Oct 2026</span></a>
+  <a href="https://sf3d.fi/blog/decision-rooms-in-a-minute"><b>Decision Rooms in a Minute</b><small>sf3d.fi/blog/decision-rooms-in-a-minute</small><span>Another decision room in one minute, 25 Oct 2026</span></a>
+</div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="part" id="glossary" aria-labelledby="glossary-h">
+  <div class="wrap">
+    <p class="mk">[mockup d, second half: the glossary page, BP.21, one row a term: the term, its meaning, the state of its source]</p>
+    <div class="col">
+      <header class="title">
+        <span class="num">Blog</span>
+        <h2 id="glossary-h">Glossary</h2>
+        <p class="lede"><span class="ph">[placeholder: the opening line, BP.21]</span></p>
+      </header>
+      <dl class="terms">
+        <div id="term-decision-room"><dt>decision room</dt><dd>A structured debate between AI models from different model families about a decision already made, scored by judge models.</dd><dd class="st"><b>Checked</b> Multi-agent debate, Du et al., 2023, <a href="https://arxiv.org/abs/2305.14325">arXiv:2305.14325</a>; several models as evaluators, Verga et al., 2024, <a href="https://arxiv.org/abs/2404.18796">arXiv:2404.18796</a></dd></div>
+        <div id="term-participant-model"><dt>participant model</dt><dd>One of the models that argues in a decision room.</dd><dd class="st">Own term, no source in the field</dd></div>
+        <div id="term-sealed-first-vote"><dt>sealed first vote</dt><dd>The vote a model commits to before it sees anyone else's, so the first opinions stay independent.</dd><dd class="st"><b>Checked</b> Independent first-round estimates, Dalkey and Helmer, 1963, Management Science 9(3)</dd></div>
+        <div id="term-judge-model"><dt>judge model</dt><dd>A separate model that scores the arguments, not the votes.</dd><dd class="st"><b>Checked</b> LLM-as-a-judge, a survey, Gu et al., 2024, <a href="https://arxiv.org/abs/2411.15594">arXiv:2411.15594</a>. The original study: source to be checked</dd></div>
+        <div id="term-challenger"><dt>challenger</dt><dd>A participant whose job is to argue against the leading option.</dd><dd class="st">Source to be checked</dd></div>
+        <div id="term-score-and-bar"><dt>score and bar</dt><dd>The support the room's choice gets from the participant model that supports it least, read against a bar written down before the room ran. <span class="ph">[mockup: not the glossary's wording, see blog-v1.md, 6.3]</span></dd><dd class="st">Own term, no source in the field</dd></div>
+        <div id="term-maximin-rule"><dt>maximin rule</dt><dd>Choose the option whose worst case is the least bad.</dd><dd class="st"><b>Checked</b> Wald, 1950, Statistical Decision Functions</dd></div>
+        <div id="term-pre-registration"><dt>pre-registration</dt><dd>Writing down the prediction and the bar before the run, so the result cannot move them.</dd><dd class="st"><b>Checked</b> The term, Federation of Finnish Learned Societies. The study: source to be checked</dd></div>
+        <div id="term-outcome"><dt>outcome</dt><dd>What actually happened after a decision, recorded when it is known.</dd><dd class="st">Own term, no source in the field</dd></div>
+      </dl>
+      <a class="allp" href="#index">← All posts</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ The shore ============ -->
+<footer class="sea">
+  <div class="sunpath"></div><div class="glint g1"></div><div class="glint g2"></div><div class="glint g3"></div>
+  <div class="wrap">
+    <a class="back-pill" href="../../index.html"><span class="arr">←</span> Back to the front page</a>
+    <div class="foot"><span>Sunrise Software Oy · Tampere, Finland</span><span>[placeholder: the year]</span></div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const html = document.documentElement;
+  const STATIC = /static/.test(location.search);
+  const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (STATIC) html.classList.add('static');
+  if (REDUCED) html.classList.add('reduced');
+  const MOVE = !STATIC && !REDUCED;
+  const FINE = matchMedia('(pointer: fine)').matches;
+
+  /* ---------- word reveals ---------- */
+  document.querySelectorAll('[data-split]').forEach(el => {
+    const words = el.textContent.trim().split(/\s+/);
+    el.innerHTML = words.map(w => `<span class="w"><span>${w}</span></span>`).join(' ');
+    el.querySelectorAll('.w > span').forEach((s, i) => { s.style.transitionDelay = `${Math.min(i, 14) * 45}ms`; });
+  });
+
+  const revealables = document.querySelectorAll('[data-reveal]');
+  if (!MOVE) revealables.forEach(el => el.classList.add('in'));
+  else {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
+    const firstScreen = () => {
+      revealables.forEach(el => {
+        if (el.classList.contains('in')) return;
+        const r = el.getBoundingClientRect();
+        if (r.top < innerHeight * 0.94 && r.bottom > 0) { el.classList.add('in'); io.unobserve(el); }
+      });
+    };
+    revealables.forEach(el => io.observe(el));
+    requestAnimationFrame(firstScreen);
+    addEventListener('load', firstScreen);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) firstScreen(); });
+  }
+
+  /* ---------- scroll: progress, nav, the reading light ---------- */
+  const nav = document.getElementById('nav');
+  const reading = document.getElementById('readingLight');
+  const parts = Array.from(document.querySelectorAll('.title, .body section'));
+  let ticking = false, rx = 0.5, ry = 0.4, rtx = 0.5, rty = 0.4, rraf = null;
+  function readingStep() {
+    rx += (rtx - rx) * 0.05; ry += (rty - ry) * 0.05;
+    reading.style.transform = `translate(calc(${(rx * 100).toFixed(2)}vw - 50%), calc(${(ry * 100).toFixed(2)}vh - 50%))`;
+    if (Math.abs(rtx - rx) > 0.001 || Math.abs(rty - ry) > 0.001) rraf = requestAnimationFrame(readingStep); else rraf = null;
+  }
+  function update() {
+    ticking = false;
+    const max = html.scrollHeight - innerHeight;
+    const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+    html.style.setProperty('--p', p.toFixed(4));
+    nav.classList.toggle('scrolled', scrollY > 30);
+    nav.classList.toggle('on-sea', p > 0.92);
+    if (!MOVE) return;
+    /* the reading light: aim the sun at the part whose middle is nearest the reader's eye line */
+    const vh = innerHeight;
+    let best = null, bestD = 1e9;
+    for (const s of parts) {
+      const r = s.getBoundingClientRect();
+      const mid = r.top + Math.min(r.height, vh) / 2;
+      const d = Math.abs(mid - vh * 0.42);
+      if (d < bestD) { bestD = d; best = { r, s }; }
+    }
+    if (best) {
+      const heading = best.s.querySelector('h2, h1');
+      const hr = heading ? heading.getBoundingClientRect() : best.r;
+      rtx = Math.min(0.78, Math.max(0.22, (hr.left + hr.width * 0.5) / innerWidth));
+      rty = Math.min(0.85, Math.max(0.15, (hr.top + hr.height * 0.5) / vh));
+      if (!rraf) rraf = requestAnimationFrame(readingStep);
+    }
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  update();
+  if (STATIC) html.style.setProperty('--p', '0');
+
+  /* ---------- the warmth that follows the cursor, over the title block ---------- */
+  const light = document.getElementById('cursorLight');
+  if (MOVE && light && FINE) {
+    let tx = innerWidth * 0.4, ty = innerHeight * 0.4, x = tx, y = ty, raf = null;
+    const step = () => {
+      x += (tx - x) * 0.06; y += (ty - y) * 0.06;
+      light.style.transform = `translate(${x - 440}px, ${y - 440}px)`;
+      if (Math.abs(tx - x) > 0.3 || Math.abs(ty - y) > 0.3) raf = requestAnimationFrame(step); else raf = null;
+    };
+    addEventListener('mousemove', e => {
+      tx = e.clientX; ty = e.clientY;
+      light.style.opacity = scrollY < innerHeight * 0.9 ? 1 : 0;
+      if (!raf) raf = requestAnimationFrame(step);
+    }, { passive: true });
+    step();
+  }
+})();
+</script>
+</body>
+</html>

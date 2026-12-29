@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Blog · Petri Korhonen</title>
+    <link>https://sunrisesoftware.app/blog/</link>
+    <description>What I build, how I lead the work, and what came of it. The deep versions are at sf3d.fi.</description>
+    <language>en</language>
+    <atom:link href="https://sunrisesoftware.app/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>What Atlas is, and why I had to build it</title>
+      <link>https://sunrisesoftware.app/blog/what-atlas-is/</link>
+      <guid isPermaLink="true">https://sunrisesoftware.app/blog/what-atlas-is/</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Atlas is the control plane of my software projects. I built it after I learned what AI coding agents do when they do not know how the product was meant to be built.</description>
+    </item>
+  </channel>
+</rss>

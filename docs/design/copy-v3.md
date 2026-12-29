@@ -29,7 +29,7 @@ no generic adjectives, the company name only in 0.3, 0.9 and the footer.
 | 0.1 | Browser title | `Petri Korhonen, Full-stack AI Developer · Sunrise Software` | OK; changed 29.12.2026 (BO.7, `profile-site.md`) |
 | 0.2 | Meta description (search and link previews) | `Full-stack AI Developer in Tampere, Finland. I build AI systems end to end and lead the work around them: people, agents and decisions in one place.` | OK (edit 18.9.); changed 29.12.2026 (BO.8, `profile-site.md`) |
 | 0.3 | Nav wordmark | `Sunrise Software` | OK |
-| 0.4 | Nav links | `Products · Approach · Contact` (Cabinet dropped from the nav; the cabinet follows the products in the same section) | OK (edit 18.9.) |
+| 0.4 | Nav links | `Products · Approach · Contact` (Cabinet dropped from the nav; the cabinet follows the products in the same section) | OK (edit 18.9.); now `Products · Recent · Approach · Blog · Contact`, `Blog` added 29.12.2026 (BP.19a, `blog-v1.md`) |
 | 0.5 | Nav primary button | `GitHub ↗` | OK |
 | 0.6 | Hero kicker (small line above the headline) | `Sunrise Software · Tampere, Finland · Est. 2025` (no company form) | OK (edit 18.9.); changed 29.12.2026 (BO.1, adr.sws.027, `profile-site.md`) |
 | 0.7 | **Headline** (the coloured clause is the emphasis) | `Understand the human first. **Then build the better product for them.**` (Petri's direction 18.9.: software for people, understanding the user, twenty years with people, not coding in a basement; version A1 chosen) | OK (edit 18.9.) |
@@ -196,6 +196,7 @@ Each row has: year, name, status tag, one-line description, drawer paragraph, fa
 | 5.9 | Method: Gate | `CI is the gate, not the prompt: lint, types and tests in every repo, committed drift and render baselines in Atlas, a security lens on a schedule.` | OK |
 | 5.10 | Method: Run | `Cloudflare Pages, Workers, D1 and R2 for the web; Hetzner for Python engines and routing; a home AMD box for local inference; Tailscale between them.` | OK |
 | 5.11 | Method: Record | `Every repo carries its working instructions for the agents, a session changelog, machine-readable build info, lessons and decision records. Atlas mirrors them; the repo is the truth.` | OK; changed 29.12.2026 (BO.30, `profile-site.md`) |
+| 5.12 | The line under the method cells | `I write about this work, one subject at a time.` and the link `Read the blog →` to `/blog/` | OK (Petri 29.12.2026, BP.19b and BP.19c, `blog-v1.md`) |
 
 ## 6. §05 Correspondence and footer
 

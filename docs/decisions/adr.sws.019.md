@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | accepted (Petri, 11.11.2026, round 1 of the status review); amended 12.11.2026 (round H, a sub-page's own video) and 29.12.2026 (round BQ, a product's publisher) |
+| Status | accepted (Petri, 11.11.2026, round 1 of the status review); amended 12.11.2026 (round H, a sub-page's own video) and 29.12.2026 (round BQ, a product's publisher; round BP.13, the blog) |
 | Date | 2026-11-11 |
 | Decided by | Petri Korhonen |
 | Amends | the decision of 18.9.2026, "JSON-LD for Organization and Person only" (SEED v3.0.0 section 5.3) |
@@ -89,3 +89,17 @@ whose addresses they are. `author` stays the Person.
 
 The first is Luviamo: its publisher is Innovasystems Oy, and the plate ends `Built for Nordic small businesses and published by
 Innovasystems Oy.` The other four applications are published by Sunrise Software Oy as before.
+
+## Amendment, 29.12.2026: the blog
+
+Decided by Petri in round BP.13 of `docs/design/blog-v1.md`, in his chosen words:
+
+> A blog post carries its own BlogPosting and the blog its own Blog; both point at #petri, #org and #website.
+
+So these two are entities a page under `/blog/` may carry although the front page does not know them. The author's name and
+address are written out beside the pointer, because a search engine reads one page at a time. A post's dates are the ones it
+shows, and `check-site` compares them (adr.sws.031). They carry no view count, no rating and no version, for the same reason as the
+rest of this decision.
+
+How it is built is the session's own detail: a post points at `#website` through its `Blog`, and the publisher's name is written out
+as the author's is.

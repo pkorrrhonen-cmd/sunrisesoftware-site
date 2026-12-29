@@ -125,7 +125,7 @@ Software for people, built by someone who spent twenty years understanding them.
 ```
 /                               the front page (V5's architecture, with §04 added)
 ├─ SKY (fixed layer)            dawn gradient + drifting orbs; the reading light; the sea rising at the end
-├─ NAV (fixed, blur on scroll)  Sunrise Software · Products · Recent · Approach · Contact · GitHub ↗
+├─ NAV (fixed, blur on scroll)  Sunrise Software · Products · Recent · Approach · Blog · Contact · GitHub ↗
 ├─ SUN RAIL (fixed, wide)  v5   the chapters as ticks, the sun at the reader's place (section 3.7)
 ├─ HERO                         kicker · headline · lede · meta row · portrait cutout
 ├─ §01 The connection           title · intro · four disciplines
@@ -135,7 +135,7 @@ Software for people, built by someone who spent twenty years understanding them.
 │                               ReviewGlass, HomeTeam, Salpa Defence, SpectralForge
 ├─ §04 Recent            NEW    v5 the timeline: dated entries, newest first, each with a picture; an entry may lead to its own page
 ├─ Before the software · SF3D   claim · lead · button "Open the cryo chamber" · the chamber (unfolds)
-├─ §05 Approach                 title · three rules · the creed · method (Build, Gate, Run, Record)
+├─ §05 Approach                 title · three rules · the creed · method (Build, Gate, Run, Record) · the line to the blog
 ├─ §06 Correspondence           "Let's talk." · body · email · link list
 └─ FOOTER (inside the shore)    company · Est. 2025 · Revised <date>
 
@@ -143,6 +143,8 @@ Software for people, built by someone who spent twenty years understanding them.
 /reviewglass/            NEW    ReviewGlass: the video or the mockup, what it does, the open repository
 /silent-context/         NEW    Silent context and Since AI 2026: what it does, the vertical video, the repository
 /hometeam/               NEW    HomeTeam: what the family application does, where it runs
+/blog/                   NEW    The blog (adr.sws.031, 29.12.2026): an index and dated posts at /blog/<slug>/, written as
+                                Markdown under docs/blog/ and built by scripts/blog.mjs; the spec is docs/design/blog-v1.md
 
 /404.html                NEW    served for every unknown address
 /favicon.ico /icon-192.png /icon-512.png /icon-maskable-512.png /apple-touch-icon.png /site.webmanifest

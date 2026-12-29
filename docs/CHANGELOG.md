@@ -3,6 +3,42 @@
 Sessiokohtainen muutosloki, uusin ensin. Tila on `BUILD_INFO.json`:ssa, avoimet asiat sen
 `next`-listassa, päätökset `decisions/`-kansiossa. Tämä tiedosto kertoo mitä tehtiin ja miksi.
 
+## Sessio 16, blogi (29.12.2026): sivusto sai blogin ja ensimmäisen kirjoituksen (kierrokset BP ja BR)
+
+**Toimeksianto:** Petri: sivustolta puuttuu blogi, jossa hän kertoo järjestelmistään ja työstään. sf3d.fi on syvä pää,
+Sunrisen blogi on luettava versio, ja tekoälyhaun pitää voida lukea ja lainata sitä. Suunta tarkentui päivän aikana
+(Atlaksen artefakti `SW-SIVUSTO-BLOGI-ATLAS-KAARI-HANDOFF` v1): kirjoitukset seuraavat Atlaksen kaarta ajassa, ja
+ensimmäinen kertoo, mikä Atlas on ja miksi se piti rakentaa.
+
+**Päätetty (laatikoissa, `docs/design/blog-v1.md` ja adr.sws.031):**
+- **Kierros BP, 21 kohtaa:** nimi `Blog`, osoitteet `/blog/` ja `/blog/<osoite>/`, kirjoitus Markdown-lähteenä
+  `docs/blog/`-kansiossa, sivut kirjoittaa repon oma skripti (ei build-vaihetta), laatikot `In short`,
+  `Good to know`, `In numbers`, `The deep version` ja `Sources`, päivät `Published` ja `Updated`, Markdown-kopio
+  jokaisesta kirjoituksesta, `llms.txt`, syöte, rakenteinen data `BlogPosting` (adr.sws.019:n muutos).
+- **Kierros BR, 15 kohtaa** ensimmäisestä kirjoituksesta: vain HomeTeam nimeltä, vuosiluvut pois alusta, viimeinen
+  vuosi ja muu työ näkyviin, otsikko ja osoite, lista sallitaan `Good to know` -laatikossa (BR.6), laatikon lähde voi
+  olla oma kirjaus sanoin (BR.15), julkaisupäivä on yhdistämispäivä (BR.14).
+- **BP.19:** etusivun navigaatioon `Blog` ennen Contactia ja osion §05 loppuun rivi
+  `I write about this work, one subject at a time.` linkkeineen `Read the blog →`.
+
+**Rakennettu:** `scripts/blog.mjs` (jäsennin, sivut, syöte, sivukartan rivit, `llms.txt`, itsetesti) ja
+`scripts/blog-frame.html`; `blog/index.html`, `blog/feed.xml`, `blog/what-atlas-is/` (sivu ja Markdown-kopio);
+`docs/blog/what-atlas-is.md`; `llms.txt`; `robots.txt`:n Content-Signal-rivi; `_headers`; `check-site` tuntee
+blogin säännöt, ja `draft: true` yhdessäkin lähteessä kaataa tarkistuksen; etusivun kaksi lisäystä; SEEDin
+sivukartta. Toinen kirjoitus (päätöshuone) on luonnoksena omassa paikallisessa haarassaan eikä tässä viennissä.
+
+**Tarkistettu:** `node scripts/check-site.mjs` palauttaa 0 (seitsemän sivua); `blog.mjs --check` ja kolme itsetestiä
+läpi; sanavahti 0 löydöstä. Kirjoituksen luvut ja faktat luettu lähteistä 29.12.2026: Atlaksen kalibraatio (442 ja
+236), artefaktien määrä, hackathon-sijoitukset etusivulta ja `docs/facts.json`:sta, sf3d.fi:n kolme artikkelia sen
+`llms.txt`:stä. Etusivu ja kirjoitus katsottu 1024 ja 375 px:n leveydellä: ei vaakavieritystä, §02:n näyttämö päällä.
+
+**Ei tarkistettu:** Cloudflaren otsakkeet Markdown-kopiolle (näkyvät vasta esikatseluosoitteessa); neljän lähdeviitteen
+tiedot; varmistuskerroksen lauseet sen suunnitelmaa vasten; §05:n otsakkeiden kontrasti, jonka sivukaista mittasi
+alle rajan jo julkaistulla sivulla (`BUILD_INFO.next`).
+
+**Auki:** päätöshuonekirjoitus odottaa Petrin kolmea vastausta; sanaston kolme riviä Atlaksessa (score, SEED, control
+plane); Search Console ja Bing Webmaster Tools. Opit: `LESSONS.md`, kaksi kirjausta lisää 29.12.2026.
+
 ## Sessio 16 (29.12.2026): profiili sivulle (kierros BO), yhteinen sanasto, kaksi vahtia
 
 **Toimeksianto:** Petri: eilinen profiilityö viedään loppuun samana päivänä. Sivusto, GitHub-profiili ja LinkedIn
