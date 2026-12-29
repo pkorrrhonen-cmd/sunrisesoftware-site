@@ -41,6 +41,12 @@ profiiliin; sanastoartefaktiin lisätty rivi `audit trail` (versio 4).
 etusivu selaimessa leveyksillä 1440 ja 375; näyttämö mitattu korkeuksilla 700, 720 ja 768. Faktat luettu lähteistä:
 ReviewGlassin julkaisu `v0.2.2` (27.12.2026, GitHubin julkaisulista), huoneen luku 0,15 (labran artikkelin lähde).
 
+**Viety:** PR #59 yhdistettiin Petrin sanalla 29.12.2026 klo 11:34:56Z (squash `0c6bfaa`), CI ja Cloudflare vihreällä.
+Tuotanto luettu kolmen minuutin sisällä: viisi live-sivua eroavat mainista vain analytiikkarivillä, jokaisessa
+`data-revised="2026-12-29"`, uusi jakokuva vastaa (200, 104 306 tavua), sivukartassa viisi päiväystä 2026-12-29.
+Profiilin README:n tuotetaulukko kirjoitettiin heti perään `docs/facts.json`:sta ja vietiin (profiilin commit
+`3d00e62`); `check-site --readme` menee läpi sitä vasten.
+
 **Ei tarkistettu:** alasivut selaimessa pääsession omin silmin (sivukaista katsoi ne); sanaston muistista kirjatut
 lähdeviitteet; se, miltä uusi jakokuva näyttää palveluissa, jotka ovat tallentaneet vanhan.
 
