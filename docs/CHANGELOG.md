@@ -36,6 +36,11 @@ läpi; sanavahti 0 löydöstä. Kirjoituksen luvut ja faktat luettu lähteistä 
 tiedot; varmistuskerroksen lauseet sen suunnitelmaa vasten; §05:n otsakkeiden kontrasti, jonka sivukaista mittasi
 alle rajan jo julkaistulla sivulla (`BUILD_INFO.next`).
 
+**Viety tuotantoon:** PR #64 (squash `4918f52`) yhdistettiin Petrin sanalla 29.12.2026 klo 18.02.59 UTC. Kahden
+minuutin sisällä luettu: etusivu, `/blog/` ja `/blog/what-atlas-is/` eroavat päähaarasta vain analytiikkarivillä;
+Markdown-kopio, syöte, `llms.txt`, `sitemap.xml` ja `robots.txt` ovat samat kuin päähaarassa; kopio vastaa tyypillä
+`text/markdown` ja canonical-otsakkeella; julkaistuilla sivuilla ei ole `noindex`-otsaketta.
+
 **Auki:** päätöshuonekirjoitus odottaa Petrin kolmea vastausta; sanaston kolme riviä Atlaksessa (score, SEED, control
 plane); Search Console ja Bing Webmaster Tools. Opit: `LESSONS.md`, kaksi kirjausta lisää 29.12.2026.
 
