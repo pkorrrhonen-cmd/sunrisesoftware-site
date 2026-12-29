@@ -8,7 +8,7 @@ import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadFacts, validateFacts, checkPages, selfTest, renderReadmeBlock, readmeBlock } from './facts.mjs';
 import { validateProfile, checkProfilePage, checkProfileReadme, profileSelfTest } from './profile.mjs';
-import { checkTerms, sayTerm, termsSelfTest, GLOSSARY, TERMS_FAIL } from './terms.mjs';
+import { checkTerms, sayTerm, termsSelfTest, EXCEPTIONS, GLOSSARY, TERMS_FAIL } from './terms.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://sunrisesoftware.app';
@@ -284,7 +284,7 @@ for (const n of factCheck.notes) console.log(n);
 
 if (TERMS_FAIL) termFinds.forEach(fail);
 else for (const f of termFinds) console.log(f);
-console.log(`terms: ${termFinds.length} finding(s) against ${GLOSSARY.slug} v${GLOSSARY.version}${TERMS_FAIL ? '' : ', shown only: they do not fail the check (adr.sws.029, proposed)'}`);
+console.log(`terms: ${termFinds.length} finding(s) against ${GLOSSARY.slug} v${GLOSSARY.version}, excepted by name: ${EXCEPTIONS.map((e) => e.file).join(', ') || 'none'}${TERMS_FAIL ? '' : ', shown only: they do not fail the check (adr.sws.029, proposed)'}`);
 
 if (failures.length) {
   console.error(`\n${failures.length} check(s) failed:`);

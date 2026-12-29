@@ -559,6 +559,10 @@ Recorded here as they are taken, one row per answer.
 | BO.22 | The rooms page's lede | decided 29.12.2026: **A**, the text in the item above word for word: the glossary's definition first, and at the end `The rooms are part of Atlas, the control plane and shared record of everything I build.` |
 | BO.23 | "How a room is built", the first paragraph | decided 29.12.2026: the proposal in the item above word for word |
 | BO.24 | The room's score | decided 29.12.2026: **A**, the paragraph in the item above word for word (the page says that the score is the weakest support), and `Its score was only 0.15, far under the bar of 0.6 written down before the room ran, so I read it as a warning rather than as the room knowing better.` |
+| BO.25 | The challenger | decided 29.12.2026: the proposal in the item above word for word: `a third participant model`, `both of the others`, `one of the two` |
+| BO.26 | The video's label and its description | decided 29.12.2026: **A**, in both places: `A video: a decision about which secret scanner a security gate should use, the decision room it went to blind, two AI models voting and arguing in two rounds, the room's answer on a condition, the code that followed it, and the decisions the rooms had checked by 24 Oct 2026.` |
+| BO.27 | Atlas Connect in the video's caption | decided 29.12.2026: **A**, `One room in two minutes: R-G of 17 Oct 2026, replayed from its own record at four times speed, with the real room in Atlas Connect, the phone app for partners and me. Recorded 24 Oct 2026; the narration is my voice, generated from my script.` |
+| BO.28 | The video itself, its captions and its posters | decided 29.12.2026: **A**, all stay as published. `media/rooms-en.vtt` is a named exception in the guard (adr.sws.029) |
 | LI.3 | What Atlas is introduced as, on every surface | decided 29.12.2026: `control plane`; confirmed a second time with the lesson of 18.9.2026 in view. On the rooms page the wording is BO.22's; the front page's (BO.31, BO.33) are still open |
 
 The pages change once, when the whole round is decided and Petri has given the word.

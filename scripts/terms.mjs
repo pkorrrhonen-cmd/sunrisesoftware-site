@@ -40,6 +40,16 @@ const EVERYWHERE = [
 const ON_ROOMS = [['seat', phrase('seats?(?! programs?)'), 'participant model']];
 const aboutRooms = (name, s) => /\brooms\b/.test(name) || phrase('decision rooms?').test(s);
 
+// Named exceptions (adr.sws.029): a file, why, and exactly the expressions it may keep, in their order. One more
+// of them is still a finding, and so is an exception the file no longer needs.
+export const EXCEPTIONS = [
+  {
+    file: 'media/rooms-en.vtt',
+    why: 'published with its video on sf3d.fi on 24 Oct 2026, before the glossary; captions follow the voice (round BO.28)',
+    said: ['seats', 'judging model', 'seat', 'judging model'],
+  },
+];
+
 // ---------- Reading ----------
 
 // Blanks keep the length and the line breaks, so a finding's place is its place in the file.
@@ -58,7 +68,7 @@ function readings(name, raw) {
   return [s.replace(markup, blank), code + blank(s.slice(at))];
 }
 
-// Every finding of one text: { line, said, term }, in the order of the text.
+// Every finding of one text: { line, said, term }, in the order of the text; a needless exception has no line.
 export function checkTerms(name, raw) {
   const found = [];
   const rules = [...EVERYWHERE, ...(aboutRooms(name, raw) ? ON_ROOMS : [])];
@@ -67,9 +77,17 @@ export function checkTerms(name, raw) {
       for (const m of s.matchAll(re)) found.push({ at: m.index, line: s.slice(0, m.index).split('\n').length, said: m[0].replace(/\s+/g, ' '), term });
     }
   }
-  return found.sort((a, b) => a.at - b.at).map(({ line, said, term }) => ({ line, said, term }));
+  const kept = EXCEPTIONS.filter((e) => name === e.file || name.endsWith(`/${e.file}`)).flatMap((e) => e.said);
+  const left = found.sort((a, b) => a.at - b.at).filter((f) => {
+    const i = kept.indexOf(f.said);
+    if (i >= 0) kept.splice(i, 1);
+    return i < 0;
+  });
+  return [...left.map(({ line, said, term }) => ({ line, said, term })), ...kept.map((said) => ({ line: null, said, term: null }))];
 }
-export const sayTerm = (name, f) => `terms: ${name}:${f.line}: "${f.said}": the glossary's term is "${f.term}"`;
+export const sayTerm = (name, f) => (f.line === null)
+  ? `terms: ${name}: the exception for "${f.said}" is no longer needed (EXCEPTIONS in scripts/terms.mjs)`
+  : `terms: ${name}:${f.line}: "${f.said}": the glossary's term is "${f.term}"`;
 
 // ---------- The self-test ----------
 
@@ -109,13 +127,20 @@ export function termsSelfTest() {
   for (const what of Object.keys(mustHit)) if (!all.some(([w]) => w === what)) broken.push(`terms self-test broken: the rule "${what}" is gone`);
 
   // Whole texts: [what, name, text, the findings expected, as "line said"].
+  const keptText = 'it seats two\na judging model\nthe weaker seat\na fast judging model';
   const cases = [
     ['a phrase split by a tag and a line', 'a/index.html', '<p>\nmy <b>judging</b>\npanel</p>', ['2 judging panel']],
     ['an attribute and the structured data', 'a/index.html', '<img alt="a judging model">\n<script type="application/ld+json">{"d":"two judging models"}</script>', ['1 judging model', '2 judging models']],
     ['a comment and a style are not text', 'a/index.html', '<!-- judging panel --><style>/* team room */</style><p>text</p>', []],
     ['one place is reported once', 'a/index.html', '<p title="x">a team room</p>', ['1 team room']],
     ['a seat where the text is about the rooms', 'a/index.html', '<h1>Decision rooms</h1>\n<p>two seats</p>', ['2 seats']],
-    ['a seat where the name says it', 'media/rooms-en.vtt', 'The weaker seat', ['1 seat']],
+    ['a seat where the name says it', 'media/rooms-xx.vtt', 'The weaker seat', ['1 seat']],
+    ['the excepted captions as published', 'media/rooms-en.vtt', keptText, []],
+    ['the excepted captions by a full path', 'C:/site/media/rooms-en.vtt', keptText, []],
+    ['one seat more than was published', 'media/rooms-en.vtt', `${keptText}\na seat`, ['5 seat']],
+    ['another expression in the excepted captions', 'media/rooms-en.vtt', `${keptText}\nthe judging panel`, ['5 judging panel']],
+    ['an exception no longer needed', 'media/rooms-en.vtt', keptText.replace('a judging model', 'a judge model'), ['null judging model']],
+    ['the same words in another file', 'media/rooms-xx.vtt', keptText, ['1 seats', '2 judging model', '3 seat', '4 judging model']],
     ['a seat anywhere else', 'a/index.html', '<p>a car with two seats</p>', []],
     ['a plain text', 'README.md', 'one\r\ntwo in one team\r\nroom', ['2 team room']],
   ];

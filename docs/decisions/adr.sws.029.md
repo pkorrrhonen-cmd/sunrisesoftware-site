@@ -44,6 +44,12 @@ window.
   LinkedIn.
 - **Its self-test is in the same file** and `check-site` runs it first on every run: each rule has strings it must catch,
   no rule may catch any of the strings in their right meaning, and a rule without a string of its own fails the test.
+- **One named exception: `media/rooms-en.vtt`** (Petri, round BO.28, 29.12.2026). The captions belong to a video published
+  on sf3d.fi on 24.10.2026, before the glossary, and captions follow the voice: words the narration does not say would be
+  wrong captions. The exception (`EXCEPTIONS` in `scripts/terms.mjs`) names the file, the reason and the four expressions it
+  keeps (`seats`, `judging model`, `seat`, `judging model`). Any other finding in the file still shows, and so does an
+  exception the file no longer needs. The posters' `2 seats` is drawn text, which the guard does not read. A new video
+  follows the glossary and gets no exception.
 - **In the first step it only shows.** `check-site` prints the findings with file, line and the right term, and its result
   does not change. When this decision is accepted and round BO's glossary items are on the pages, `TERMS_FAIL` in
   `scripts/terms.mjs` turns to `true` and a finding fails CI. Only a broken self-test fails from the start.
@@ -64,9 +70,8 @@ window.
 
 ## Consequences
 
-- On 29.12.2026 the guard finds 21 places in this repository: 17 in `rooms/index.html` and 4 in `media/rooms-en.vtt`.
-- The captions can change only with the narration. If round BO keeps the video as it is (BO.28 A), `media/rooms-en.vtt`
-  gets a named exception in `scripts/terms.mjs` before `TERMS_FAIL` turns to `true`.
+- On 29.12.2026 the guard finds 17 places in this repository, all in `rooms/index.html`, beside the four excepted ones. The
+  texts decided in round BO (BO.21 to BO.26) take all 17 away.
 - A blog page is read from the day the sitemap names it. Mockups and documents are not read, as they are not public texts of
   the site.
 - A word that comes to be used wrongly gets a rule and its strings in the same change.
