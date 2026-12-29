@@ -35,22 +35,24 @@ here follow in the same session.
 ### BQ.1 Whose product Luviamo is
 
 **Decided 29.12.2026: the publisher is Innovasystems Oy.** The structured data says only what the page says (adr.sws.019), so
-the Luviamo plate has to name the company too. Its words are open: **BQ.1b** below.
+the Luviamo plate names the company too, in the words of **BQ.1b** below. The change was made in this repository the same day.
 
 - **Card:** `Our first product is Luviamo` (en), `Ensimmäinen tuotteemme on Luviamo` (fi), and `brand` in the structured data.
   luviamo.app's footer names the same company.
-- **This site, now, in two places of the structured data:**
+- **This site, before the change, in two places of the structured data:**
   - `index.html:84`, Luviamo's publisher is Sunrise Software Oy: `"publisher": { "@id": "https://sunrisesoftware.app/#org" }`
   - `index.html:56`, Sunrise Software Oy's own `sameAs` has `"https://luviamo.app/"`, which says that the address is that company's
 - **Where the change is made:** this repository.
 - **The structured data that follows from the decision:**
   - `"publisher": { "@type": "Organization", "name": "Innovasystems Oy", "url": "https://innovasystems.fi/" }`
-  - `"https://luviamo.app/"` leaves the `sameAs` of Sunrise Software Oy. Found only now, so it is confirmed with BQ.1b.
+  - `"https://luviamo.app/"` leaves the `sameAs` of Sunrise Software Oy (confirmed by Petri with BQ.1b).
   - `author` stays Petri.
 
 #### BQ.1b The words on the Luviamo plate
 
-- **Now** (`index.html:777`): `Ideate, plan, produce, publish, track: one platform that learns the brand voice and carries it through the whole lifecycle, publishing to Facebook, Instagram and newsletters. Built for Nordic small businesses.`
+**Decided 29.12.2026: A.**
+
+- **Before** (`index.html:777`): `Ideate, plan, produce, publish, track: one platform that learns the brand voice and carries it through the whole lifecycle, publishing to Facebook, Instagram and newsletters. Built for Nordic small businesses.`
 - **What the answer changes:** the plate's last sentence, or its button row. Nothing else on the page.
 - **Proposals:**
   - **A (recommended):** the last sentence becomes `Built for Nordic small businesses and published by Innovasystems Oy.`
@@ -59,7 +61,7 @@ the Luviamo plate has to name the company too. Its words are open: **BQ.1b** bel
   - **C:** the text stays, and a quiet label comes beside the button, as on the Atlas plate: `Published by Innovasystems Oy`
 - **Measured in copies of the page** (29.12.2026; the plates' text heights in px, and whether the stage of section 02 is on):
 
-  | Window | Now | A | B | C | Stage |
+  | Window | Before | A | B | C | Stage |
   |---|---|---|---|---|---|
   | 1024 x 700 | 320 | 320 | 343 | 340 | off in all four, as today |
   | 1024 x 720, 1024 x 768 | 316 | 339 | 339 | 336 | on in all four |
@@ -73,6 +75,8 @@ the Luviamo plate has to name the company too. Its words are open: **BQ.1b** bel
   publisher in `docs/facts.json`, so nothing follows there from this repository.
 
 ### BQ.2 Petri's role on the card
+
+**Decided 29.12.2026: A, as it is.** The difference from the profile's title is intended.
 
 - **Now:** `Founder · development, technology and data protection` (en), `Perustaja · kehitys, teknologia ja tietosuoja` (fi).
   The profile's title is `Full-stack AI Developer`, and `Founder` leads nowhere on the site and on GitHub (adr.sws.027). That
@@ -95,10 +99,12 @@ the Luviamo plate has to name the company too. Its words are open: **BQ.1b** bel
 - **Proposals:**
   - **A (recommended):** two fields are added: `"@id": "https://sunrisesoftware.app/#petri", "url": "https://sunrisesoftware.app/"`
   - **B:** three fields are added: `"@id": "https://sunrisesoftware.app/#petri", "url": "https://sunrisesoftware.app/", "jobTitle": "Full-stack AI Developer"`.
-    Fits only with BQ.2 B, or the card gives him two roles.
+    Fitted only with BQ.2 B. BQ.2 was decided A, so with this the card would give him two roles.
   - **C:** as it is.
 
 ### BQ.4 What Luviamo is called on the card
+
+**Decided 29.12.2026: A, as it is.** The different words for the product are intended.
 
 - **Now:** `Our first product is Luviamo, a marketing workspace for small and mid-sized businesses.` (en),
   `Ensimmäinen tuotteemme on Luviamo, markkinoinnin työtila pienille ja keskisuurille yrityksille.` (fi). The README's table says
@@ -123,6 +129,8 @@ the Luviamo plate has to name the company too. Its words are open: **BQ.1b** bel
   - **B:** as it is.
 
 ### BQ.6 Addresses that do not exist answer with the front page
+
+**Decided 29.12.2026: A, the three files.** Not done: it is a task for the card's own repository, see below.
 
 - **Now:** every unknown address gives the Finnish front page with status 200, `/favicon.ico` and `/sitemap.xml` included. This
   site had the same fault and corrected it (adr.sws.017).
@@ -167,19 +175,31 @@ panel, and no file changes. The result is read afterwards with `check-site --car
 
 ## The order of the questions
 
-Two boxes. **First:** BQ.1b (with the `sameAs` line), BQ.2, BQ.4, BQ.6. **Second:** BQ.3, which rests on BQ.2, then BQ.5, which carries
+Two boxes. **First**, answered 29.12.2026: BQ.1b (with the `sameAs` line), BQ.2, BQ.4, BQ.6. **Second:** BQ.3, which rests on BQ.2, then BQ.5, which carries
 BQ.3's answer, and BQ.8.
 
 ## Decisions
 
 | Item | About | Decision |
 |---|---|---|
-| BQ.1 | Whose product Luviamo is | decided 29.12.2026 (Petri, decision box): the publisher is **Innovasystems Oy**. The front page's structured data changes, and the plate names the company. The plate's words are BQ.1b |
-| BQ.1b | The words on the Luviamo plate | open |
-| BQ.2 | Petri's role on the card | not asked yet |
+| BQ.1 | Whose product Luviamo is | decided 29.12.2026 (Petri, decision box): the publisher is **Innovasystems Oy**. The front page's structured data changes, and the plate names the company |
+| BQ.1b | The words on the Luviamo plate | decided 29.12.2026 (Petri, decision box): **A**, `Built for Nordic small businesses and published by Innovasystems Oy.` With it, `https://luviamo.app/` leaves Sunrise Software Oy's `sameAs` |
+| BQ.2 | Petri's role on the card | decided 29.12.2026 (Petri, decision box): **A**, as it is. An intended difference: the line says how two founders divide the work in that company |
 | BQ.3 | The person in the structured data | not asked yet |
-| BQ.4 | What Luviamo is called on the card | not asked yet |
+| BQ.4 | What Luviamo is called on the card | decided 29.12.2026 (Petri, decision box): **A**, as it is. An intended difference: the surfaces say the same thing in different words |
 | BQ.5 | Structured data on the English page | not asked yet |
-| BQ.6 | Addresses that do not exist | not asked yet |
+| BQ.6 | Addresses that do not exist | decided 29.12.2026 (Petri, decision box): **A**, three files. To be made in the card's repository |
 | BQ.7 | AI crawlers | decided 29.12.2026 (Petri, decision box): **the block goes**. Petri makes the change in Cloudflare; not done yet, so `ai_crawlers` is `blocked` |
 | BQ.8 | The picture of a shared link | not asked yet |
+
+## Tasks in the card's own repository
+
+Made there and deployed by hand. Nothing of this is done yet. `check-site --cards` does not read these three files, so each is
+read from its live address after the deploy.
+
+- **BQ.6, three files:**
+  - `404.html`, one page in both languages and in the card's own style. Heading `Sivua ei löydy. Page not found.`, text
+    `Tässä osoitteessa ei ole mitään. There is nothing at this address.`, links `Etusivulle` to `/` and `Front page in English` to
+    `/en/`. Done when a made-up address answers 404 with this page.
+  - `sitemap.xml` with `https://innovasystems.fi/` and `https://innovasystems.fi/en/`. Done when it answers as XML.
+  - `favicon.ico`, drawn from the icon the card has. Done when it answers as an image.

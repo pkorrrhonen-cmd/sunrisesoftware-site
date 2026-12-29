@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | accepted (Petri, 11.11.2026, round 1 of the status review); amended 12.11.2026 (round H, a sub-page's own video) |
+| Status | accepted (Petri, 11.11.2026, round 1 of the status review); amended 12.11.2026 (round H, a sub-page's own video) and 29.12.2026 (round BQ, a product's publisher) |
 | Date | 2026-11-11 |
 | Decided by | Petri Korhonen |
 | Amends | the decision of 18.9.2026, "JSON-LD for Organization and Person only" (SEED v3.0.0 section 5.3) |
@@ -76,3 +76,16 @@ A sub-page about something that is code rather than a service describes it as a
 front page's graph gains the same entity in the same pull request, so the rule that a sub-page names
 nothing the front page does not know still holds for everything but the video. The first is Silent
 context: `/silent-context/` carries `WebPage`, `SoftwareSourceCode` and `VideoObject`.
+
+## Amendment, 29.12.2026: the publisher can be another company
+
+Decided by Petri in round BQ of `docs/design/cards.md` (BQ.1, BQ.1b), after Luviamo's own page and the card of its company were
+read against this site: both name Innovasystems Oy, while this site's data named Sunrise Software Oy.
+
+A product's `publisher` is the company that publishes it. When that is not Sunrise Software Oy, it is written as an
+`Organization` with its own `name` and `url`, and the product's plate names the company in its text, because the structured
+data still says only what the page says. The product's address then leaves the `sameAs` of Sunrise Software Oy, as that list says
+whose addresses they are. `author` stays the Person.
+
+The first is Luviamo: its publisher is Innovasystems Oy, and the plate ends `Built for Nordic small businesses and published by
+Innovasystems Oy.` The other four applications are published by Sunrise Software Oy as before.
