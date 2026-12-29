@@ -62,6 +62,13 @@ päällä ikkunoissa 1280 x 720 ja 1366 x 700. Kortin tarkistus lukee nyt myös 
 (tekoälyrobottien esto pois) on Petrin teko Cloudflaressa. Blogin kierros BP päätettiin loppuun (BP.21: sanastosivu
 myöhemmin), ja blogin kehys ja ensimmäinen luonnos ovat sivuhaarassa odottamassa Petrin lukemista.
 
+**Kortti viety ja Cloudflare korjattu:** kortin omat muutokset (BQ.3, BQ.5, BQ.6) vietiin sen repossa Petrin sanalla, ja
+ne luettiin live-kortilta: molemmilla kielillä rakenteinen data ja Petrin tunniste, tuntematon osoite vastaa 404,
+sivukartta ja kuvake vastaavat. Kortilta löytyi vika: Cloudflaren sähköpostisuojaus piilotti kolme osoitetta
+paikkamerkin taakse. Petrin sanalla Cloudflaren hallintapaneelissa innovasystems.fi:lle: sähköpostisuojaus pois,
+tekoälyrobottien koulutus- ja agenttikäytäntö sallivaksi (BQ.7). Luettu jälkeenpäin: `robots.txt`:ssä ei ole kieltoja,
+GPTBot ja ClaudeBot saavat vastauksen 200, osoitteet näkyvät. Fakta `ai_crawlers` on `allowed`.
+
 **Ei tarkistettu:** alasivut selaimessa pääsession omin silmin (sivukaista katsoi ne); sanaston muistista kirjatut
 lähdeviitteet; se, miltä uusi jakokuva näyttää palveluissa, jotka ovat tallentaneet vanhan.
 
