@@ -312,6 +312,16 @@ request 1026). Read from the live card afterwards by this repository's session:
 - `/sitemap.xml` answers as `application/xml`, `/favicon.ico` as `image/vnd.microsoft.icon`
 - `docs/facts.json`: `structured_data` of the English page is `true`, and `check-site --cards` passes
 
-Open, found by that session: Cloudflare's e-mail protection rewrites the card's three visible addresses, and the card's content
-security policy blocks the script that restores them, so a visitor sees a placeholder where an address should be. It is a setting
-of the zone in Cloudflare. BQ.7, the block on AI crawlers, is still on.
+Found by that session: Cloudflare's e-mail protection rewrote the card's three visible addresses, and the card's content
+security policy blocks the script that restores them, so a visitor saw a placeholder where an address should be.
+
+## The zone's settings in Cloudflare (29.12.2026, on Petri's word)
+
+- **BQ.7:** in `AI Crawler and Agent access policies`, `Training` went from `Disallow` to `Allow (do not block)`, and `Agents` from
+  `Block on pages with ads` to `Allow (do not block)`. After the first of the two the managed block still told the assistants'
+  own fetchers (`Claude-User`, `ChatGPT-User`, `Perplexity-User`) to stay away, so the second followed. `Search` was `Allow`
+  already. `Bot Preference Sync` stays on.
+- **`Email Address Obfuscation`** is off, as on this site's own zone (adr.sws.023).
+- **Read afterwards:** `/robots.txt` is the card's own three lines (`User-agent: *`, `Allow: /`, the sitemap), a request that names
+  `GPTBot` or `ClaudeBot` answers 200, the zone has no custom or rate limiting rule, and both pages serve the three addresses as
+  written. `ai_crawlers` in `docs/facts.json` is `allowed`, and `check-site --cards` fails if the block returns.
