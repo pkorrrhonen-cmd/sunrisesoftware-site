@@ -54,6 +54,14 @@ tarkistus `scripts/cards.mjs` ajetaan lipulla `--cards` sessiorutiinissa, ei CI:
 (Luviamon julkaisija on Innovasystems Oy) ja BQ.7 (tekoälyrobottien esto pois kortilta). Blogin kierros BP päätettiin
 yhtä kohtaa vaille, mitään ei rakennettu: ensimmäiset neljä kirjoitusta ovat Atlas-sarjan aiheet 1, 2, 3 ja 8.
 
+**Kierros BQ kokonaan (laatikot) ja Luviamon julkaisija sivulle:** Luviamon kortin viimeinen virke on
+`Built for Nordic small businesses and published by Innovasystems Oy.`, rakenteinen data nimeää julkaisijaksi
+Innovasystems Oy:n, ja `luviamo.app` poistui Sunrise Softwaren omista osoitteista (BQ.1, BQ.1b). Näyttämö mitattu
+päällä ikkunoissa 1280 x 720 ja 1366 x 700. Kortin tarkistus lukee nyt myös sen `robots.txt`:n ja vertaa sitä faktaan
+(`ai_crawlers`). Kortin omat muutokset (BQ.3, BQ.5, BQ.6) tehdään sen omassa repossa omassa sessiossaan; BQ.7
+(tekoälyrobottien esto pois) on Petrin teko Cloudflaressa. Blogin kierros BP päätettiin loppuun (BP.21: sanastosivu
+myöhemmin), ja blogin kehys ja ensimmäinen luonnos ovat sivuhaarassa odottamassa Petrin lukemista.
+
 **Ei tarkistettu:** alasivut selaimessa pääsession omin silmin (sivukaista katsoi ne); sanaston muistista kirjatut
 lähdeviitteet; se, miltä uusi jakokuva näyttää palveluissa, jotka ovat tallentaneet vanhan.
 

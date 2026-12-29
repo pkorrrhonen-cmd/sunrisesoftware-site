@@ -401,9 +401,9 @@ Every page: `<meta name="description">` written for that page, canonical to its 
 Structured data (adr.sws.019, amending the decision of 18.9.2026) in the front page's `@graph`:
 
 - `WebSite` with `name`, `url` and `publisher` pointing at the Organization
-- `Organization` as today, with `sameAs` naming `masterforge.app`, `luviamo.app`, `virustutka.app`, `ultragravel.app`, `tilastosilta.fi`, `sf3d.fi` and the GitHub profile
+- `Organization` as today, with `sameAs` naming `masterforge.app`, `virustutka.app`, `ultragravel.app`, `tilastosilta.fi`, `sf3d.fi` and the GitHub profile; not `luviamo.app`, which is Innovasystems Oy's (round BQ.1, 29.12.2026)
 - `Person` as today
-- one `SoftwareApplication` per product anyone can open (five: MasterForge, Luviamo, Virustutka, Ultra Gravel, TilastoSilta), each with `name`, `url`, the page's own one-line description, `applicationCategory`, `operatingSystem`, `author` pointing at the Person and `publisher` pointing at the Organization
+- one `SoftwareApplication` per product anyone can open (five: MasterForge, Luviamo, Virustutka, Ultra Gravel, TilastoSilta), each with `name`, `url`, the page's own one-line description, `applicationCategory`, `operatingSystem`, `author` pointing at the Person and `publisher` pointing at the Organization, except Luviamo's, which is Innovasystems Oy with its own address, as the plate says (adr.sws.019, amended 29.12.2026)
 - SF3D AI Lab as a `WebSite`, because it is a research lab site and not an application
 - `logo` on the Organization, the sun mark at `/icon-512.png`
 

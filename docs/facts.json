@@ -24,7 +24,7 @@
         "deploy": "by hand with wrangler to the Cloudflare Pages project innovasystems",
         "pages": [
           { "lang": "fi", "url": "https://innovasystems.fi/", "structured_data": true },
-          { "lang": "en", "url": "https://innovasystems.fi/en/", "structured_data": false }
+          { "lang": "en", "url": "https://innovasystems.fi/en/", "structured_data": true }
         ],
         "company": {
           "name": "Innovasystems Oy",
@@ -38,7 +38,8 @@
           "name": "Petri Korhonen",
           "role": { "fi": "Perustaja · kehitys, teknologia ja tietosuoja", "en": "Founder · development, technology and data protection" }
         },
-        "checked": "both live pages read in full and compared with the source folder at origin/main f29b452: the same but for the e-mail addresses, which Cloudflare hides in the served text (29.12.2026)"
+        "ai_crawlers": "blocked",
+        "checked": "both live pages read in full and compared with the source folder at origin/main f29b452: the same but for the e-mail addresses, which Cloudflare hides in the served text. /robots.txt: a block Cloudflare adds in front of the card's own rules turns GPTBot and ClaudeBot away (29.12.2026); round BQ.7 decided that it goes, and ai_crawlers turns to allowed when the live file has been read without it. Read again after the card's deploy of 29.12.2026 (round BQ.3, BQ.5 and BQ.6, the card repository's pull request 1026): both pages carry the Organization block, the founder entry for Petri has @id https://sunrisesoftware.app/#petri and the url, an unknown address answers 404 with the card's own page, /sitemap.xml answers as XML and /favicon.ico as an icon"
       }
     ]
   },
