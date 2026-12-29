@@ -543,3 +543,10 @@ Recorded here as they are taken, one row per answer.
 
 | # | Question | Decision |
 |---|---|---|
+| BO.5 | The first cell of the hero's meta row | decided 29.12.2026: **A**, `<div><b>Full-stack AI Developer</b>Petri Korhonen</div>` |
+| BO.6 | The leading sentence on the visible page | decided 29.12.2026: **A**, a paragraph under the heading of section 05: `I build AI systems end to end and lead the work around them: people, agents and decisions in one place.` |
+| BO.7 | The browser title and the share titles | decided 29.12.2026: **A**, in all three: `Petri Korhonen, Full-stack AI Developer · Sunrise Software` |
+| BO.9 | The person's description in the structured data | decided 29.12.2026: **A**, `Full-stack AI Developer in Tampere, Finland. I build AI systems end to end and lead the work around them: people, agents and decisions in one place.` |
+| LI.3 | What Atlas is introduced as, on every surface | decided 29.12.2026: `control plane`; confirmed a second time with the lesson of 18.9.2026 in view. The wordings on the pages (BO.22, BO.31, BO.33) are still open |
+
+The pages change once, when the whole round is decided and Petri has given the word.
