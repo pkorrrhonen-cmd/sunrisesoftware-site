@@ -551,6 +551,10 @@ Recorded here as they are taken, one row per answer.
 | BO.10 | What the person knows about | decided 29.12.2026: **A**, `"knowsAbout": ["Software development with AI agents", "Digital health software", "Clinical physiotherapy", "Extreme overclocking"]` |
 | BO.11 | The two hackathon results | decided 29.12.2026: **A**, `"award": ["Second place, 12th CASSINI Hackathon, Espoo, 29 Nov 2026 (Team GridGuard)", "Third of fifteen, Since AI 2026, Turku, 8 Nov 2026 (Silent context)"]` |
 | BO.12 | The person's other addresses | decided 29.12.2026: LinkedIn joins, `"sameAs": ["https://github.com/pkorrrhonen-cmd", "https://www.linkedin.com/in/petri-korhonen-8ab890434/", "https://sf3d.fi/"]`. The addresses are in the `profile` block of `docs/facts.json`, and the guard asks for each of them |
+| BO.13 | The portrait's alt text | decided 29.12.2026: **A**, `alt="Petri Korhonen, Full-stack AI Developer, arms folded, in a dark polo shirt"` |
+| BO.14 | The front page's share image | decided 29.12.2026: **A**, the same words with `TAMPERE, FINLAND · EST. 2025`. Drawn the same day: source `docs/mockups/og-front.html`, picture `images/og-front.jpg`. Petri looks at it before `index.html:15` and `index.html:23` point to it; until then the page shows `images/og-cover.jpg` |
+| BO.15 | The author on the sub-pages | decided 29.12.2026: **A**, on all four: `"author": { "@type": "Person", "@id": "https://sunrisesoftware.app/#petri", "name": "Petri Korhonen", "jobTitle": "Full-stack AI Developer", "url": "https://sunrisesoftware.app/" }` |
+| BO.16 | `/reviewglass/`, "Where it stands" | decided 29.12.2026: **A**, `Pre-alpha: I use it every day. Its first release, a Windows installer that is not code-signed, came out on 27 Dec 2026.` |
 | LI.3 | What Atlas is introduced as, on every surface | decided 29.12.2026: `control plane`; confirmed a second time with the lesson of 18.9.2026 in view. The wordings on the pages (BO.22, BO.31, BO.33) are still open |
 
 The pages change once, when the whole round is decided and Petri has given the word.
