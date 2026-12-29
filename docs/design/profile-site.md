@@ -289,6 +289,8 @@ nor the leading sentence, so BO.4 rests on BO.5, and BO.9 on BO.6.
   (authoritative)" and contradicts adr.sws.027 on both the title and the year.
 - **Decided:** `company · Est. 2025 · Revised <date>`; `The footer line inside the shore: company · Est. 2025 · Revised
   date, mono.` (adr.sws.027)
+- **Open since 29.12.2026:** SEED files are no longer in use elsewhere (BO.30), which also concerns this file's own name
+  and place. The two facts above hold in any case.
 - **Proposal for the third line:** `Role:       Full-stack AI Developer; founded Sunrise Software Oy, Tampere, Finland, in
   2025`. The two facts are decided, the wording of the line is not.
 
@@ -437,6 +439,8 @@ The room texts were decided on 13.11.2026 (rounds K to O), before the glossary. 
 
 ### BO.30 SEED on the front page
 
+**Open: neither proposal below was taken** (29.12.2026, see Decisions). A new one comes separately.
+
 - **Where:** `index.html:1093`
 - **Now:** `Every repo carries a SEED, a session changelog, machine-readable build info, lessons and decision records. Atlas mirrors them; the repo is the truth.`
 - **Glossary:** the proper names: SEED is allowed and is defined at its first use.
@@ -563,6 +567,18 @@ Recorded here as they are taken, one row per answer.
 | BO.26 | The video's label and its description | decided 29.12.2026: **A**, in both places: `A video: a decision about which secret scanner a security gate should use, the decision room it went to blind, two AI models voting and arguing in two rounds, the room's answer on a condition, the code that followed it, and the decisions the rooms had checked by 24 Oct 2026.` |
 | BO.27 | Atlas Connect in the video's caption | decided 29.12.2026: **A**, `One room in two minutes: R-G of 17 Oct 2026, replayed from its own record at four times speed, with the real room in Atlas Connect, the phone app for partners and me. Recorded 24 Oct 2026; the narration is my voice, generated from my script.` |
 | BO.28 | The video itself, its captions and its posters | decided 29.12.2026: **A**, all stay as published. `media/rooms-en.vtt` is a named exception in the guard (adr.sws.029) |
-| LI.3 | What Atlas is introduced as, on every surface | decided 29.12.2026: `control plane`; confirmed a second time with the lesson of 18.9.2026 in view. On the rooms page the wording is BO.22's; the front page's (BO.31, BO.33) are still open |
+| BO.29 | The decision rooms on the front page | decided 29.12.2026: **A**, added to the end of the Atlas plate's text: `A choice that would be hard to undo goes to a decision room: a structured debate between AI models from different model families, scored by judge models.` |
+| BO.30 | SEED on the front page | **open**: neither A nor B (29.12.2026). Petri: "SEED tiedostot ei enää ole olleet käytössä pitkään aikaan - tämä pitää korvata alan termillä tai nykyisellä rakenteella." Of the local checkouts only this repository still has a SEED file. A new proposal follows the field's term or the structure in use. The same holds for BO.19 and for the glossary's SEED row, which is corrected in Atlas |
+| BO.31 | The Atlas plate on the front page | decided 29.12.2026: **A**, `The control plane of the work: every project, every partner and every decision in one place, so nothing drifts from what matters.` The same sentence goes to `docs/facts.json` and the README's product table, so that the surfaces say the same (see the tasks below) |
+| BO.33 | The Atlas video's label | decided 29.12.2026: **A**, `Atlas, the control plane I built for my projects, in about a minute: every AI session forgets when it closes, so I built a notebook they all share. A partner and I each have our own LLM agents, and all of them write to the same place. Click to play with sound.` |
+| LI.3 | What Atlas is introduced as, on every surface | decided 29.12.2026: `control plane`; confirmed a second time with the lesson of 18.9.2026 in view. The wordings on the pages are BO.22, BO.31 and BO.33 |
 
 The pages change once, when the whole round is decided and Petri has given the word.
+
+### Tasks for the change itself
+
+Beside the pages' own texts:
+
+- `docs/facts.json:61`: Atlas's `text` becomes BO.31's sentence, in the same change as the plate. Then
+  `node scripts/readme-facts.mjs <profile checkout>/README.md` writes the README's product table, which is pushed in the
+  profile's own repository, and `check-site --readme` is run against it.
